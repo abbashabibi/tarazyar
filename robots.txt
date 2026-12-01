@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abbashabibi.github.io/tarazyar/sitemap.xml
