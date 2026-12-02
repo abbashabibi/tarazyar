@@ -16,19 +16,19 @@
     <meta name="application-name" content="ترازیار" />
     <meta name="robots" content="index, follow" />
     <!-- canonical: replace with the final public address -->
-    <link rel="canonical" href="https://abbashabibi.github.io/tarazyar/" />
+    <link rel="canonical" href="https://tarazyar.ir/" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233B2FC9'/%3E%3Cstop offset='1' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Crect x='6' y='40' width='36' height='4' rx='2'/%3E%3Crect x='9' y='28' width='8' height='14' rx='4'/%3E%3Crect x='20' y='20' width='8' height='22' rx='4'/%3E%3Crect x='31' y='13' width='8' height='29' rx='4'/%3E%3Cpath d='M35 1l1.4 3.6L40 6l-3.6 1.4L35 11l-1.4-3.6L30 6l3.6-1.4z'/%3E%3C/g%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="ترازیار" />
     <meta property="og:title" content="ترازیار | مشاور هوشمند کنکور ۱۴۰۶" />
     <meta property="og:description" content="تراز تو، مسیر تو. برنامه‌ریزی هفتگی، درصدگیری با نمره منفی، تخمین رتبه، تراز و معدل نهایی، دفتر اشتباهات و مرور هوشمند؛ رایگان برای همه رشته‌ها." />
-    <meta property="og:url" content="https://abbashabibi.github.io/tarazyar/" />
+    <meta property="og:url" content="https://tarazyar.ir/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="ترازیار | مشاور هوشمند کنکور ۱۴۰۶" />
     <meta name="twitter:description" content="برنامه‌ریزی کنکور، تخمین رتبه، درصدگیری و تحلیل آزمون؛ رایگان برای تجربی، ریاضی، انسانی، هنر و زبان." />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"WebApplication","name":"ترازیار","alternateName":"Tarazyar","url":"https://abbashabibi.github.io/tarazyar/","description":"مشاور هوشمند کنکور برای همه رشته‌ها: برنامه‌ریزی، تخمین رتبه، درصدگیری با نمره منفی، تراز و معدل نهایی.","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"fa","isAccessibleForFree":true,"offers":[
+      {"@context":"https://schema.org","@type":"WebApplication","name":"ترازیار","alternateName":"Tarazyar","url":"https://tarazyar.ir/","description":"مشاور هوشمند کنکور برای همه رشته‌ها: برنامه‌ریزی، تخمین رتبه، درصدگیری با نمره منفی، تراز و معدل نهایی.","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"fa","isAccessibleForFree":true,"offers":[
         {"@type":"Offer","name":"رایگان","description":"درصدگیری با نمره منفی، تخمین تراز و رتبه، تایمر پومودورو، ثبت مطالعه، برنامه هفتگی خودکار؛ همیشه رایگان","price":"0","priceCurrency":"IRR"},
         {"@type":"Offer","name":"پرو ماهانه","description":"۱۴۹٬۰۰۰ تومان در ماه","price":"1490000","priceCurrency":"IRR","priceSpecification":{"@type":"UnitPriceSpecification","price":"1490000","priceCurrency":"IRR","billingDuration":"P1M"}},
         {"@type":"Offer","name":"پرو سه‌ماهه","description":"۳۹۹٬۰۰۰ تومان برای سه ماه (۱۱٪ تخفیف)","price":"3990000","priceCurrency":"IRR","priceSpecification":{"@type":"UnitPriceSpecification","price":"3990000","priceCurrency":"IRR","billingDuration":"P3M"}},
@@ -37,7 +37,7 @@
       ]}
     </script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Organization","name":"ترازیار","alternateName":"Tarazyar","url":"https://abbashabibi.github.io/tarazyar/","slogan":"تراز تو، مسیر تو"}
+      {"@context":"https://schema.org","@type":"Organization","name":"ترازیار","alternateName":"Tarazyar","url":"https://tarazyar.ir/","slogan":"تراز تو، مسیر تو"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -55,6 +55,10 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <link rel="stylesheet" href="hark-charts.css" />
     <style>
+      /* hidden always wins: author display values must never reveal a closed sheet, overlay or view */
+      [hidden] { display: none !important; }
+      dialog:not([open]) { display: none !important; }
+      .x-sheet[hidden], .x-focus[hidden], .x-toast[hidden], .x-view[hidden], .x-a2hs[hidden] { display: none !important; visibility: hidden; pointer-events: none; }
       :root {
         --sans: Vazirmatn, "Vazir", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, "Segoe UI", system-ui, sans-serif;
         --x-indigo: light-dark(#3B2FC9, #8f88ff);
@@ -273,6 +277,10 @@
       .x-opt s, .x-banner s, .x-paysum s { color: var(--text-secondary); font-weight: var(--weight-regular); margin-inline-end: 4px; }
       .x-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; border-radius: var(--r-m); background: color-mix(in srgb, var(--x-amber) 18%, var(--fill-tertiary)); }
       .x-banner p { flex: 1; min-width: 220px; font: var(--type-body); }
+      a.x-opt { text-decoration: none; }
+      .x-pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+      .x-pair > .x-card { display: grid; gap: 12px; align-content: start; }
+      .x-howto { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; font: var(--type-body); line-height: 1.8; }
       .x-paysum { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-s); background: var(--fill-tertiary); }
       .x-paysum small { display: block; color: var(--text-secondary); font: var(--type-caption); }
       .x-msg--ok { color: light-dark(#007a4b, #3fd296); font: var(--type-label); }
@@ -281,6 +289,98 @@
       #sheet-in > * + * { margin-top: 12px; }
       .x-field textarea.x-invite { direction: rtl; text-align: start; min-height: 96px; font: var(--type-small); }
       .x-yes { color: light-dark(#007a4b, #3fd296); font-weight: var(--weight-medium); }
+      /* badges, quiz, report */
+      .x-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--fill-system-red); color: #fff; font: var(--type-caption); line-height: 1; }
+      .x-tab, .x-sheet__grid button { position: relative; }
+      .x-tab .x-count { position: absolute; inset-block-start: 4px; inset-inline-start: calc(50% + 6px); }
+      .x-sheet__grid .x-count { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; }
+      .x-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+      .x-badges div { padding: 10px 8px; border-radius: var(--r-s); background: var(--fill-primary-on); text-align: center; font: var(--type-caption); color: var(--text-secondary); }
+      .x-badges div b { display: block; font: var(--type-label); color: var(--text-primary); margin-bottom: 2px; }
+      .x-badges div[data-off] { opacity: 0.5; }
+      .x-badges div:not([data-off]) { box-shadow: inset 0 0 0 1.5px var(--x-amber); }
+      .x-q { font: var(--type-heading); line-height: 1.8; }
+      .x-qopts { display: grid; gap: 8px; }
+      .x-qopts button { min-height: var(--tap); padding: 10px 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); text-align: start; cursor: pointer; }
+      .x-qopts button[aria-pressed="true"] { border-color: var(--x-indigo-fill); box-shadow: inset 0 0 0 1.5px var(--x-indigo-fill); }
+      .x-qopts button[data-r="ok"] { border-color: var(--fill-system-green); box-shadow: inset 0 0 0 1.5px var(--fill-system-green); }
+      .x-qopts button[data-r="bad"] { border-color: var(--fill-system-red); box-shadow: inset 0 0 0 1.5px var(--fill-system-red); }
+      .x-report { width: 100%; min-height: 220px; padding: 12px 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-small); line-height: 1.9; direction: rtl; white-space: pre-wrap; resize: vertical; }
+
+      /* ---------- fallbacks for older Android WebViews (Telegram in-app browser) ---------- */
+      /* no light-dark() (Chrome < 123): every token takes its light value */
+      @supports not (color: light-dark(#000, #fff)) {
+        :root {
+          /* hark.css */
+          --text-primary: #1d1d1f;
+          --text-secondary: #636366;
+          --text-tertiary: #1d1d1f4d;
+          --text-primary-on: #f5f5f7;
+          --text-secondary-on: #aeaeb2;
+          --fill-primary: #1d1d1f;
+          --fill-primary-on: #f5f5f7;
+          --fill-secondary: #1d1d1f80;
+          --fill-tertiary: #e8e8ea;
+          --fill-segment: #3a3a3c;
+          --fill-system-red: #da2f35;
+          --transparent-primary: #1d1d1f4d;
+          --stroke-primary: #1d1d1f24;
+          --stroke-secondary: #1d1d1f12;
+          --stroke-primary-on: #f5f5f71a;
+          --stroke-composer: #f5f5f780;
+          --hover-wash: #1d1d1f0d;
+          --hover-wash-primary-on: #f9f9fa26;
+          --mat-regular: rgba(255, 255, 255, 0.56);
+          --mat-thin: rgba(255, 255, 255, 0.22);
+          --mat-agent: rgba(255, 255, 255, 0.84);
+          /* hark-charts.css */
+          --chart-ink: #1d1d1f;
+          --chart-ink-2: #1d1d1f80;
+          --chart-ink-3: #1d1d1f4d;
+          --chart-reference: #1d1d1f24;
+          --chart-grid: #1d1d1f12;
+          --chart-good: #607868;
+          --chart-bad: #9c635e;
+          --chart-1: #b1bcd2;
+          --chart-2: #607868;
+          --chart-3: #dbb691;
+          --chart-4: #a79fb8;
+          --chart-5: #d9c489;
+          --chart-6: #7e9c9b;
+          --chart-7: #c9a3a8;
+          /* this page */
+          --x-indigo: #3B2FC9;
+        }
+        :root, :root[data-theme] { color-scheme: light; }
+        html, body { background: #fff; color: #1d1d1f; }
+        .x-tag--good, .x-msg--ok, .x-yes { color: #007a4b; }
+        .x-b--danger, .x-msg--bad { color: #b3261e; }
+        .theme-btn::before { background: linear-gradient(to right, currentColor 50%, transparent 50%); }
+      }
+      /* no color-mix() (Chrome < 111): plain rgba / precomputed light values */
+      @supports not (color: color-mix(in srgb, red 50%, blue)) {
+        :root {
+          --x-brand-wash: rgba(59, 47, 201, 0.12);
+          --mat-inverse: rgba(29, 29, 31, 0.86);
+        }
+        .x-streak { background: rgba(245, 158, 11, 0.18); }
+        .x-card--brand { background: linear-gradient(135deg, #3B2FC9, #296DB9); }
+        .x-kpi--amber { background: rgb(234, 220, 198); }
+        .x-tag--bad { background: rgba(218, 47, 53, 0.14); }
+        .x-tag--good { background: rgba(0, 166, 101, 0.14); }
+        .x-tag--amber { background: rgba(245, 158, 11, 0.2); }
+        .x-blk[data-k="test"] { border-inline-start-color: rgb(40, 116, 184); }
+        .x-heat i[data-l="1"], .x-legend i:nth-of-type(2) { background: rgb(168, 218, 214); }
+        .x-heat i[data-l="2"], .x-legend i:nth-of-type(3) { background: rgb(105, 203, 193); }
+        .x-heat i[data-l="3"], .x-legend i:nth-of-type(4) { background: rgb(43, 102, 187); }
+        .x-plan--pick { background: rgb(220, 219, 232); }
+        .x-banner { background: rgb(234, 219, 194); }
+      }
+      /* no inset shorthands (Chrome < 87) */
+      @supports not (inset: 0) {
+        .x-tabbar { left: 0; right: 0; }
+        .x-sheet { top: 0; right: 0; bottom: 0; left: 0; }
+      }
     </style>
   </head>
   <body>
@@ -341,6 +441,7 @@
               <div><h3>معدل نهایی و سوابق تحصیلی</h3><p>نمرات امتحان نهایی پایه یازدهم و دوازدهم را وارد کن تا معدل وزنی و تراز سوابق تقریبی‌ات را ببینی.</p></div>
               <div><h3>دفتر اشتباهات و مرور هوشمند</h3><p>هر تست غلط را با نوع اشتباه ثبت کن تا برای حل دوباره یادآوری شود. هر مبحث خوانده‌شده خودکار در روز ۱، ۷ و ۳۰ برای مرور برمی‌گردد؛ جعبه لایتنر برای لغت عربی و زبان، دین و زیست.</p></div>
               <div><h3>تایمر پومودورو و حالت تمرکز</h3><p>تایمر ۲۵/۵، میز مطالعه تمام‌صفحه با حلقه هدف روزانه و خلاصه جلسه: مدت خالص، تعداد تست و درصد درستی.</p></div>
+              <div><h3>آزمونک، XP و نشان‌ها</h3><p>آزمونک زمان‌دار با کارنامه نمره منفی؛ غلط‌ها خودکار به دفتر غلط می‌روند. هر دقیقه مطالعه و هر مرور XP می‌دهد؛ زنجیره روزانه و ۱۲ نشان برای پیوستگی.</p></div>
               <div><h3>تحلیل و گزارش مشاور</h3><p>نقشه فعالیت روزانه، بهترین ساعات بازدهی، درصد اجرای برنامه و گزارش هفتگی مشاور با سه اقدام مشخص برای هفته بعد.</p></div>
             </div>
           </section>
@@ -378,6 +479,7 @@
             <article class="x-card"><div class="x-card__top"><h3>ساعت مطالعه این هفته</h3><span class="x-muted" id="wk-total"></span></div><div class="x-chart"><canvas id="ch-week" role="img" aria-label="ساعت مطالعه هر روز در هفت روز اخیر"></canvas></div></article>
             <article class="x-card"><div class="x-card__top"><h3>درصدهای آخرین آزمون</h3><span class="x-muted" id="last-test-name"></span></div><div id="dash-last"></div></article>
           </div>
+          <article class="x-card" id="dash-game"></article>
           <article class="x-card" id="dash-reviews"></article>
         </section>
 
@@ -420,8 +522,15 @@
 
         <section class="x-view" id="v-review" hidden aria-labelledby="review-title">
           <div class="x-vh"><div><h2 id="review-title">مرور هوشمند</h2><p>مرور ۱-۷-۳۰ خودکار و جعبه لایتنر پنج‌خانه برای دروس حفظی.</p></div></div>
+          <article class="x-card" id="sm2-card"></article>
           <article class="x-card" id="rev-card"></article>
           <article class="x-card" id="leitner"></article>
+        </section>
+
+        <section class="x-view" id="v-quiz" hidden aria-labelledby="quiz-title">
+          <div class="x-vh"><div><h2 id="quiz-title">آزمونک</h2><p>چند تست کوتاه با زمان؛ کارنامه با نمره منفی و غلط‌ها مستقیم در دفتر غلط.</p></div></div>
+          <article class="x-card" id="quiz-card"></article>
+          <article class="x-card" id="quiz-hist"></article>
         </section>
 
         <section class="x-view" id="v-errors" hidden aria-labelledby="errors-title">
@@ -459,7 +568,9 @@
 
         <section class="x-view" id="v-advisor" hidden aria-labelledby="adv-title">
           <div class="x-vh"><div><h2 id="adv-title">مشاور</h2><p>پیشنهادهای شخصی از روی داده‌های خودت.</p></div></div>
+          <article class="x-card" id="adv-smart"></article>
           <article class="x-card x-card--brand" id="adv-report"></article>
+          <article class="x-card" id="adv-week"></article>
           <article class="x-card" id="adv-recs"></article>
           <article class="x-card" id="adv-survey"></article>
           <article class="x-card">
@@ -505,7 +616,7 @@
           <div class="x-banner" role="note">
             <span class="x-pro">تخفیف افتتاحیه</span>
             <p><b>۳۰٪ روی پلن تا روز کنکور برای ۱۰۰۰ کاربر اول:</b> <s>۹۹۰٬۰۰۰</s> <b>۶۹۳٬۰۰۰ تومان</b></p>
-            <button class="x-b x-b--primary" type="button" data-act="buy" data-p="k">استفاده از تخفیف</button>
+            <a class="x-b x-b--primary" href="https://t.me/TarazyarBot?start=buy_kn" target="_blank" rel="noopener">استفاده از تخفیف</a>
           </div>
           <div class="x-plans">
             <article class="x-plan">
@@ -526,10 +637,11 @@
             <article class="x-plan x-plan--pick">
               <div class="x-plan__head"><h3>پرو</h3><span class="x-tag x-tag--brand">پیشنهاد ما</span></div>
               <div class="x-opts">
-                <button class="x-opt" type="button" data-act="buy" data-p="m"><span>ماهانه</span><b>۱۴۹٬۰۰۰ تومان</b></button>
-                <button class="x-opt" type="button" data-act="buy" data-p="q"><span>سه‌ماهه <small>۱۱٪ تخفیف</small></span><b>۳۹۹٬۰۰۰ تومان</b></button>
-                <button class="x-opt x-opt--best" type="button" data-act="buy" data-p="k"><span>تا روز کنکور <span class="x-pro">بهترین ارزش</span></span><b><s>۹۹۰٬۰۰۰</s> ۶۹۳٬۰۰۰ تومان</b></button>
+                <a class="x-opt" href="https://t.me/TarazyarBot?start=buy_m1" target="_blank" rel="noopener"><span>ماهانه</span><b>۱۴۹٬۰۰۰ تومان</b></a>
+                <a class="x-opt" href="https://t.me/TarazyarBot?start=buy_m3" target="_blank" rel="noopener"><span>سه‌ماهه <small>۱۱٪ تخفیف</small></span><b>۳۹۹٬۰۰۰ تومان</b></a>
+                <a class="x-opt x-opt--best" href="https://t.me/TarazyarBot?start=buy_kn" target="_blank" rel="noopener"><span>تا روز کنکور <span class="x-pro">بهترین ارزش</span></span><b><s>۹۹۰٬۰۰۰</s> ۶۹۳٬۰۰۰ تومان</b></a>
               </div>
+              <p class="x-muted">خرید در ربات تلگرام <span dir="ltr">@TarazyarBot</span> انجام می‌شود.</p>
               <p class="x-muted">همه امکانات رایگان، به‌علاوه:</p>
               <ul>
                 <li>آزمون نامحدود با نمودار روند و تحلیل خودکار</li>
@@ -551,7 +663,28 @@
                 <li>بررسی هفتگی گزارش مطالعه توسط مشاور</li>
                 <li>تنظیم برنامه اختصاصی</li>
               </ul>
-              <button class="x-b x-b--primary" type="button" data-act="buy" data-p="a">انتخاب پرو + مشاور</button>
+              <a class="x-b x-b--primary" href="https://t.me/TarazyarBot?start=advisor" target="_blank" rel="noopener">انتخاب پرو + مشاور</a>
+            </article>
+          </div>
+
+          <div class="x-pair">
+            <article class="x-card">
+              <h3>خرید در ۳ قدم</h3>
+              <ol class="x-howto">
+                <li>در ربات پلن را انتخاب کن.</li>
+                <li>کارت‌به‌کارت کن و عکس رسید را بفرست.</li>
+                <li>بعد از تأیید، لینک فعال‌سازی برایت می‌آید.</li>
+              </ol>
+              <div class="x-row"><a class="x-b" href="https://t.me/TarazyarBot" target="_blank" rel="noopener">پشتیبانی در تلگرام</a></div>
+            </article>
+            <article class="x-card" id="activate">
+              <h3>وارد کردن کد فعال‌سازی</h3>
+              <p class="x-muted">با زدن لینک فعال‌سازی ربات، اشتراک خودکار فعال می‌شود؛ یا کد را اینجا بچسبان.</p>
+              <form class="x-form" data-form="code" style="grid-template-columns:1fr auto">
+                <label class="x-field"><span>کد فعال‌سازی</span><input name="code" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TZ1.…" /></label>
+                <button class="x-b x-b--primary" type="submit">فعال‌سازی</button>
+              </form>
+              <p id="code-msg" role="status" aria-live="polite"></p>
             </article>
           </div>
 
@@ -587,7 +720,7 @@
             <h3>پرسش‌های اشتراک</h3>
             <details class="x-acc"><summary>آیا ابزارهای رایگان همیشه رایگان می‌مانند؟</summary><div>بله.</div></details>
             <details class="x-acc"><summary>لغو اشتراک چطور است؟</summary><div>هر وقت بخواهی؛ تمدید خودکار ندارد.</div></details>
-            <details class="x-acc"><summary>پرداخت چطور است؟</summary><div>درگاه پرداخت آنلاین به‌زودی؛ فعلاً با کد فعال‌سازی.</div></details>
+            <details class="x-acc"><summary>پرداخت چطور است؟</summary><div>در ربات تلگرام <span dir="ltr">@TarazyarBot</span> پلن را انتخاب کن، کارت‌به‌کارت کن و رسید را بفرست؛ بعد از تأیید، لینک فعال‌سازی می‌گیری.</div></details>
             <details class="x-acc"><summary>داده‌هایم چه می‌شود؟</summary><div>روی همین دستگاه می‌ماند و با خروجی داده منتقل می‌شود.</div></details>
           </article>
         </section>
@@ -606,13 +739,21 @@
             <div class="x-row"><button class="x-b" type="button" data-act="import">بارگذاری ورودی</button></div>
           </article>
           <article class="x-card">
+            <h3>کد پشتیبان <span class="x-lockmark x-pro">پرو</span></h3>
+            <p class="x-muted">همه داده‌هایت در یک کد کوتاه‌شده؛ کپی کن و در تلگرام برای خودت بفرست. روی دستگاه دیگر همین‌جا بچسبان و بازگردانی کن.</p>
+            <div class="x-row"><button class="x-b x-b--primary" type="button" data-act="backup-make">ساخت و کپی کد پشتیبان</button></div>
+            <label class="x-field"><span>کد پشتیبان</span><textarea id="backup-box" dir="ltr" spellcheck="false" autocomplete="off" aria-label="کد پشتیبان"></textarea></label>
+            <div class="x-row"><button class="x-b" type="button" data-act="backup-restore">بازگردانی از کد</button></div>
+            <p id="backup-msg" role="status" aria-live="polite"></p>
+          </article>
+          <article class="x-card">
             <h3>داده نمونه و بازنشانی</h3>
             <div class="x-row">
               <button class="x-b x-b--soft" type="button" data-act="demo-on">بارگذاری داده نمونه</button>
               <button class="x-b" type="button" data-act="demo-off">پاک کردن داده‌ها (پروفایل می‌ماند)</button>
               <button class="x-b x-b--danger" type="button" data-act="reset">بازنشانی کامل</button>
             </div>
-            <div class="x-row"><button class="x-b" type="button" data-act="go" data-v="home">درباره ترازیار و پرسش‌های متداول</button></div>
+            <div class="x-row"><button class="x-b" type="button" data-act="go" data-v="home">درباره ترازیار و پرسش‌های متداول</button><a class="x-b" href="https://t.me/TarazyarBot" target="_blank" rel="noopener">پشتیبانی در تلگرام</a></div>
           </article>
         </section>
       </main>
@@ -628,7 +769,7 @@
       <button class="x-tab" type="button" data-act="go" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>برنامه</button>
       <button class="x-tab" type="button" data-act="go" data-v="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M10 2h4" /></svg>مطالعه</button>
       <button class="x-tab" type="button" data-act="go" data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>آزمون</button>
-      <button class="x-tab" type="button" data-act="more" id="tab-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="2" /><rect x="14" y="4" width="6" height="6" rx="2" /><rect x="4" y="14" width="6" height="6" rx="2" /><rect x="14" y="14" width="6" height="6" rx="2" /></svg>بیشتر</button>
+      <button class="x-tab" type="button" data-act="more" id="tab-more"><span class="x-count x-hidden" id="tab-rev-count"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="2" /><rect x="14" y="4" width="6" height="6" rx="2" /><rect x="4" y="14" width="6" height="6" rx="2" /><rect x="14" y="14" width="6" height="6" rx="2" /></svg>بیشتر</button>
     </nav>
 
     <div class="x-sheet" id="more" hidden data-act="close-more">
@@ -636,7 +777,8 @@
         <div class="x-card__top"><b style="font:var(--type-heading)">بخش‌های دیگر</b><button class="x-icon" type="button" data-act="close-more" aria-label="بستن">✕</button></div>
         <div class="x-sheet__grid">
           <button type="button" data-act="go" data-v="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M9 12l2 2 4-4" /></svg>مباحث</button>
-          <button type="button" data-act="go" data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5" /></svg>مرور هوشمند<span class="x-lockmark" aria-label="پرو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span></button>
+          <button type="button" data-act="go" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5" /></svg>آزمونک</button>
+          <button type="button" data-act="go" data-v="review"><span class="x-count x-hidden" id="more-rev-count"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5" /></svg>مرور هوشمند<span class="x-lockmark" aria-label="پرو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span></button>
           <button type="button" data-act="go" data-v="errors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9l6 6M15 9l-6 6" /></svg>دفتر اشتباهات<span class="x-lockmark" aria-label="پرو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span></button>
           <button type="button" data-act="go" data-v="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" /><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1" /></svg>ابزارها</button>
           <button type="button" data-act="go" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9" /></svg>تحلیل</button>
@@ -662,6 +804,29 @@
     <script>
 (function () {
 "use strict";
+/* ---------- safeguard: never leave every view hidden ---------- */
+function tzSafeShow(force) {
+  try {
+    var views = document.querySelectorAll(".x-view"), home = document.getElementById("v-home"), any = false, i;
+    for (i = 0; i < views.length; i++) if (!views[i].hidden) any = true;
+    if (force || !any) {
+      for (i = 0; i < views.length; i++) views[i].hidden = views[i] !== home;
+      if (home) home.hidden = false;
+      var onb = document.getElementById("onb");
+      if (onb) { onb.hidden = false; onb.classList.remove("x-hidden"); }
+    }
+  } catch (e) {}
+}
+window.addEventListener("error", function () { tzSafeShow(false); });
+window.addEventListener("load", function () { tzSafeShow(false); });
+/* ---------- Telegram Mini App: optional, only when its object is already present ---------- */
+try {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    if (typeof tg.ready === "function") tg.ready();
+    if (typeof tg.expand === "function") tg.expand();
+  }
+} catch (e) {}
 /* ---------- helpers ---------- */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -811,7 +976,7 @@ var BREAKS = ["چند دقیقه کش‌وقوس و حرکت گردن", "یک ل
 /* ---------- state ---------- */
 var S = blank();
 function blank() {
-  return { v: 1, profile: null, prefs: { examJ: [1406, 2, 17], pomo: 25, brk: 5, lng: 15, breakTips: true }, sessions: [], plan: null, planHist: [], tests: [], topics: {}, reviews: [], errors: [], cards: [], survey: {}, gpa: { w12: 60, g: {} }, tools: { w: 60, region: 2, kT: 6500, sT: 6000, rank: 2000 }, tipShift: 0 };
+  return { v: 1, profile: null, prefs: { examJ: [1406, 2, 17], pomo: 25, brk: 5, lng: 15, breakTips: true }, sessions: [], plan: null, planHist: [], tests: [], topics: {}, reviews: [], errors: [], cards: [], survey: {}, gpa: { w12: 60, g: {} }, tools: { w: 60, region: 2, kT: 6500, sT: 6000, rank: 2000 }, tipShift: 0, sm2: [], quizzes: [], xpLog: [] };
 }
 var UI = { view: "home", topicSub: null, trend: null, tool: "pct", addDay: -1, sel: null, flash: null, flip: false };
 function examIso() { var e = S.prefs.examJ; return jToIso(e[0], e[1], e[2]); }
@@ -846,7 +1011,7 @@ function scheduleReviews(sub, topic, d) {
 function addSession(o) {
   var s = { id: uid(), d: o.d || today(), h: o.h == null ? new Date().getHours() : o.h, sub: o.sub || "", topic: o.topic || "", min: Math.max(1, Math.round(o.min)), kind: o.kind || "study", tests: o.tests || 0, correct: o.correct || 0, src: o.src || "manual" };
   S.sessions.push(s);
-  if (s.sub && s.topic) { var t = topicObj(s.sub, s.topic); if (t.st < 1) t.st = 1; scheduleReviews(s.sub, s.topic, s.d); }
+  if (s.sub && s.topic) { var t = topicObj(s.sub, s.topic); if (t.st < 1) t.st = 1; scheduleReviews(s.sub, s.topic, s.d); sm2Add(s.sub, s.topic, s.d); }
   return s;
 }
 function dueReviews() { var t = today(); return S.reviews.filter(function (r) { return !r.done && r.due <= t; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; }); }
@@ -1167,7 +1332,7 @@ function renderStudy() {
 function renderSessions() {
   var l = S.sessions.slice().sort(function (a, b) { return a.d === b.d ? b.h - a.h : a.d < b.d ? 1 : -1; }).slice(0, 15);
   var el = $("#sess-list"); if (!el) return;
-  el.innerHTML = l.length ? l.map(function (s) { return '<li><span class="x-list__main"><b>' + esc(s.sub || "بدون درس") + (s.topic ? " · " + esc(s.topic) : "") + "</b><small>" + jShort(s.d) + " · ساعت " + fa(s.h) + " · " + (s.tests ? fa(s.tests) + " تست، " + fa(s.correct) + " درست · " : "") + ({ timer: "تایمر", plan: "برنامه", manual: "دستی", demo: "نمونه" }[s.src] || "") + '</small></span><b>' + fa(s.min) + '′</b><button class="x-handle" type="button" data-act="sess-del" data-id="' + s.id + '" aria-label="حذف جلسه">✕</button></li>'; }).join("") : '<li style="display:block">' + empty("هنوز جلسه‌ای ثبت نشده", "تایمر را روشن کن یا یک جلسه دستی ثبت کن.") + "</li>";
+  el.innerHTML = l.length ? l.map(function (s) { return '<li><span class="x-list__main"><b>' + esc(s.sub || "بدون درس") + (s.topic ? " · " + esc(s.topic) : "") + "</b><small>" + jShort(s.d) + " · ساعت " + fa(s.h) + " · " + (s.tests ? fa(s.tests) + " تست، " + fa(s.correct) + " درست · " : "") + ({ timer: "تایمر", plan: "برنامه", manual: "دستی", demo: "نمونه", quiz: "آزمونک" }[s.src] || "") + '</small></span><b>' + fa(s.min) + '′</b><button class="x-handle" type="button" data-act="sess-del" data-id="' + s.id + '" aria-label="حذف جلسه">✕</button></li>'; }).join("") : '<li style="display:block">' + empty("هنوز جلسه‌ای ثبت نشده", "تایمر را روشن کن یا یک جلسه دستی ثبت کن.") + "</li>";
 }
 
 /* ---------- tests ---------- */
@@ -1391,17 +1556,57 @@ function renderAdvisor() {
 }
 
 /* ---------- subscription ---------- */
-var SUB = { plan: "free", until: null, trialEnd: null, trialUsed: false, ref: "TZ" + Math.random().toString(36).slice(2, 6).toUpperCase() };
+/* SUB.pro = {code, plan, exp}; exp is "YYYYMMDD". PRO_OK is set only after the code's signature is verified in this session. */
+var SUB = { pro: null, trialStart: null, trialEnd: null, trialUsed: false, ref: "TZ" + Math.random().toString(36).slice(2, 6).toUpperCase() };
+var PRO_OK = false;
 var PLAN_NAME = { free: "رایگان", trial: "پرو آزمایشی", pro: "پرو", pro_advisor: "پرو + مشاور" };
-var PRICES = {
-  m: { name: "پرو ماهانه", price: 149000, note: "۳۰ روز دسترسی کامل پرو" },
-  q: { name: "پرو سه‌ماهه", price: 399000, note: "۹۰ روز · ۱۱٪ تخفیف نسبت به ماهانه" },
-  k: { name: "پرو تا روز کنکور", price: 693000, was: 990000, note: "تخفیف افتتاحیه ۳۰٪ برای ۱۰۰۰ کاربر اول" },
-  a: { name: "پرو + مشاور", price: 890000, note: "ماهانه · ظرفیت محدود" }
-};
+var PUBKEY = { kty: "EC", crv: "P-256", x: "hiTniEDQ1z1U-_RrNYvKu9VDtJgUajxB-FzlQc4QUzQ", y: "kjG9QJFQen-uLT_n4nVlw-feZBBpWzYyI8lfW8Vc_VQ", ext: true };
+var MSG_BAD = "کد نامعتبر است", MSG_EXP = "این کد منقضی شده", MSG_NOCRYPTO = "مرورگرت از فعال‌سازی پشتیبانی نمی‌کند؛ با کروم باز کن";
+function expIso(exp) { return exp.slice(0, 4) + "-" + exp.slice(4, 6) + "-" + exp.slice(6, 8); }
+function gSlash(s) { return s.replace(/-/g, "/"); }
+function proUntil() { return PRO_OK && SUB.pro ? expIso(SUB.pro.exp) : null; }
+function b64u(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  var bin = atob(s), out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+var keyP = null;
+/* resolves {ok, plan, exp, code, msg} */
+function verifyCode(raw) {
+  var code = String(raw == null ? "" : raw).replace(/\s+/g, "");
+  if (!window.crypto || !crypto.subtle) return Promise.resolve({ ok: false, msg: MSG_NOCRYPTO });
+  var p = code.split(".");
+  if (p.length !== 5 || p[0] !== "TZ1" || !/^[A-Za-z0-9_-]{1,32}$/.test(p[1]) || !/^\d{8}$/.test(p[2]) || !/^[A-Za-z0-9_-]+$/.test(p[3]) || !/^[A-Za-z0-9_-]+$/.test(p[4])) return Promise.resolve({ ok: false, msg: MSG_BAD });
+  var sig, data;
+  try { sig = b64u(p[4]); b64u(p[3]); data = new TextEncoder().encode(p[1] + "." + p[2] + "." + p[3]); } catch (e) { return Promise.resolve({ ok: false, msg: MSG_BAD }); }
+  if (sig.length !== 64) return Promise.resolve({ ok: false, msg: MSG_BAD });
+  var iso8 = expIso(p[2]), dt = parseIso(iso8);
+  if (iso(dt) !== iso8) return Promise.resolve({ ok: false, msg: MSG_BAD });
+  if (!keyP) keyP = crypto.subtle.importKey("jwk", PUBKEY, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  return keyP.then(function (key) { return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, sig, data); })
+    .then(function (good) {
+      if (!good) return { ok: false, msg: MSG_BAD };
+      if (today() > iso8) return { ok: false, msg: MSG_EXP };
+      return { ok: true, code: code, plan: p[1], exp: p[2] };
+    }, function () { keyP = null; return { ok: false, msg: MSG_BAD }; });
+}
+/* verify, then grant Pro; resolves [ok, message] */
+function activate(raw) {
+  if (!String(raw || "").trim()) return Promise.resolve([false, "کد فعال‌سازی را وارد کن."]);
+  return verifyCode(raw).then(function (r) {
+    if (!r.ok) return [false, r.msg];
+    var cur = proUntil();
+    if (!cur || expIso(r.exp) >= cur) { SUB.pro = { code: r.code, plan: r.plan, exp: r.exp }; PRO_OK = true; }
+    save();
+    var u = expIso(r.exp);
+    return [true, "🎉 اشتراک پرو تا " + jSlash(u) + " (" + gSlash(u) + ") فعال شد"];
+  });
+}
 function planNow() {
-  var t = today();
-  if ((SUB.plan === "pro" || SUB.plan === "pro_advisor") && SUB.until && SUB.until >= t) return SUB.plan;
+  var t = today(), u = proUntil();
+  if (u && u >= t) return SUB.pro.plan === "advisor" ? "pro_advisor" : "pro";
   if (SUB.trialEnd && SUB.trialEnd > t) return "trial";
   return "free";
 }
@@ -1410,7 +1615,7 @@ function toman(n) { return fa(n) + " تومان"; }
 function subLine() {
   var p = planNow(), t = today();
   if (p === "trial") return fa(diffDays(t, SUB.trialEnd)) + " روز از دوره رایگان مانده · تا " + jLong(SUB.trialEnd);
-  if (p !== "free") return "فعال تا " + jLong(SUB.until) + " · " + fa(diffDays(t, SUB.until)) + " روز مانده";
+  if (p !== "free") { var u = proUntil(); return "فعال تا " + jLong(u) + " (" + gSlash(u) + ") · " + fa(diffDays(t, u) + 1) + " روز مانده"; }
   return SUB.trialUsed ? "دوره ۷ روزه رایگان تمام شده؛ ابزارهای رایگان همچنان باز است." : "ابزارهای رایگان همیشه باز است؛ ۷ روز پرو رایگان هم در انتظارت است.";
 }
 var LOCK = '<svg class="x-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -1436,33 +1641,38 @@ function openLock(k, view) {
   var html = sheetTop(f[0] + ' <span class="x-pro">پرو</span>') + "<p>" + f[1] + '</p><p class="x-muted">ابزارهای رایگان همیشه رایگان می‌مانند.</p><div class="x-row"><button class="x-b x-b--primary" type="button" data-act="trial">شروع ۷ روز رایگان</button><button class="x-b" type="button" data-act="plans">دیدن پلن‌ها</button></div>';
   var keep = UI.pending; openSheet(html); UI.pending = keep;
 }
-function openPay(k) {
-  var p = PRICES[k];
-  openSheet(sheetTop("خرید اشتراک") +
-    '<div class="x-paysum"><span><b>' + p.name + "</b><small>" + p.note + "</small></span><b>" + (p.was ? "<s>" + fa(p.was) + "</s> " : "") + toman(p.price) + "</b></div>" +
-    '<p class="x-tag x-tag--amber">پرداخت آنلاین به‌زودی فعال می‌شود</p>' +
-    '<form class="x-form" data-form="code" style="grid-template-columns:1fr auto"><label class="x-field"><span>کد فعال‌سازی</span><input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TARAZ-…" /></label><button class="x-b x-b--primary" type="submit">فعال‌سازی</button></form>' +
-    '<p id="code-msg" role="status" aria-live="polite"></p>');
+function exportJson() {
+  var o = {}; Object.keys(S).forEach(function (k) { o[k] = S[k]; });
+  if (SUB.pro) o.proSub = { code: SUB.pro.code, plan: SUB.pro.plan, exp: SUB.pro.exp };
+  return JSON.stringify(o);
 }
-function applyCode(raw) {
-  var c = en(raw).trim().toUpperCase().replace(/\s+/g, "").replace(/[_–—ـ]/g, "-"), t = today();
-  if (!c) return [false, "کد فعال‌سازی را وارد کن."];
-  if (c === "TARAZ-PRO") { SUB.plan = "pro"; SUB.until = addDays(t, 30); }
-  else if (c === "TARAZ-KONKUR") { var e = examIso(); SUB.plan = "pro"; SUB.until = e > t ? e : addDays(t, 30); }
-  else if (c === "TARAZ-MOSHAVER") { SUB.plan = "pro_advisor"; SUB.until = addDays(t, 30); }
-  else return [false, "این کد معتبر نیست؛ حروف و خط تیره را دوباره بررسی کن."];
-  return [true, "اشتراک " + PLAN_NAME[SUB.plan] + " تا " + jLong(SUB.until) + " فعال شد. خوش آمدی!"];
+function showCodeMsg(r) {
+  var m = $("#code-msg");
+  if (m) { m.className = r[0] ? "x-msg--ok" : "x-msg--bad"; m.textContent = r[1]; }
+  toast(r[1]);
+  if (r[0]) renderView();
+}
+/* "#activate=CODE" from the bot's activation link */
+function hashActivate() {
+  var h = location.hash;
+  if (h.indexOf("#activate=") !== 0) return false;
+  var code = h.slice(10);
+  try { code = decodeURIComponent(code); } catch (e) {}
+  try { history.replaceState(null, "", location.pathname + location.search + "#sub"); } catch (e) {}
+  go("sub");
+  activate(code).then(showCodeMsg);
+  return true;
 }
 function startTrial() {
   var p = planNow();
   if (p === "pro" || p === "pro_advisor") { toast("اشتراک " + PLAN_NAME[p] + " تو فعال است؛ نیازی به دوره رایگان نیست."); return false; }
   if (p === "trial") { toast("دوره رایگانت فعال است: " + subLine()); return false; }
   if (SUB.trialUsed) { toast("دوره ۷ روزه رایگان قبلاً استفاده شده؛ پلن‌ها را ببین."); return false; }
-  SUB.trialUsed = true; SUB.trialEnd = addDays(today(), 7);
+  SUB.trialUsed = true; SUB.trialStart = today(); SUB.trialEnd = addDays(SUB.trialStart, 7); save();
   toast("۷ روز پرو رایگان فعال شد؛ تا " + jLong(SUB.trialEnd) + ".");
   return true;
 }
-function inviteText() { return "سلام! من برای کنکور از ترازیار استفاده می‌کنم: برنامه هفتگی خودکار، درصدگیری با نمره منفی و تخمین رتبه، همه رایگان. با کد دعوت " + SUB.ref + " ثبت‌نام کن تا هر دومون به پرو نزدیک‌تر شویم: https://abbashabibi.github.io/tarazyar/?ref=" + SUB.ref; }
+function inviteText() { return "سلام! من برای کنکور از ترازیار استفاده می‌کنم: برنامه هفتگی خودکار، درصدگیری با نمره منفی و تخمین رتبه، همه رایگان. با کد دعوت " + SUB.ref + " ثبت‌نام کن تا هر دومون به پرو نزدیک‌تر شویم: https://tarazyar.ir/?ref=" + SUB.ref; }
 function copyText(txt, msg) {
   function fb() { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); toast(msg); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }, fb); else fb();
@@ -1486,10 +1696,11 @@ function chrome() {
   var pro = isPro(), p = planNow();
   document.body.classList.toggle("x-free", !pro);
   var b = $("#dash-pro");
-  if (b) b.innerHTML = S.demo ? "پرو · نمونه" : p === "trial" ? "پرو · " + fa(diffDays(today(), SUB.trialEnd)) + " روز" : p === "free" ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>پرو' : PLAN_NAME[p] + " فعال";
+  if (b) b.innerHTML = S.demo ? "پرو · نمونه" : p === "trial" ? "پرو · " + fa(diffDays(today(), SUB.trialEnd)) + " روز" : p === "free" ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>پرو' : "پرو تا " + jSlash(proUntil());
   var st = $("#bar-streak"), n = S.profile ? streak() : 0;
   st.classList.toggle("x-hidden", !n); st.textContent = fa(n) + " روز";
   $("#tabbar").classList.toggle("x-hidden", !S.profile);
+  revBadge();
 }
 
 /* ---------- home & settings ---------- */
@@ -1505,8 +1716,307 @@ function renderSettings() {
   $("#pref-form").innerHTML = '<label class="x-field"><span>تاریخ کنکور (۱۴۰۶/۰۲/۱۷)</span><input name="exam" value="' + jSlash(examIso()) + '" /></label><label class="x-field"><span>پومودورو (دقیقه)</span><input name="pomo" inputmode="numeric" value="' + fa(pr.pomo) + '" /></label><label class="x-field"><span>استراحت کوتاه</span><input name="brk" inputmode="numeric" value="' + fa(pr.brk) + '" /></label><label class="x-field"><span>استراحت بلند</span><input name="lng" inputmode="numeric" value="' + fa(pr.lng) + '" /></label><label class="x-check x-field--wide"><input type="checkbox" name="tips"' + (pr.breakTips ? " checked" : "") + " /> پیشنهاد کار در استراحت‌ها</label><button class=\"x-b x-b--primary\" type=\"submit\">ذخیره</button>";
 }
 
+/* ---------- XP, streak, badges ---------- */
+function addXp(n) { if (!S.xpLog) S.xpLog = []; S.xpLog.push({ d: today(), x: Math.round(n) }); }
+function xpSince(from) {
+  var x = 0;
+  S.sessions.forEach(function (s) { if (!from || s.d >= from) x += s.min; });
+  S.tests.forEach(function (t) { if (!from || t.d >= from) x += 30; });
+  (S.xpLog || []).forEach(function (e) { if (!from || e.d >= from) x += e.x; });
+  return x;
+}
+function level(xp) { var l = Math.floor(Math.sqrt(xp / 150)) + 1; return { l: l, from: 150 * (l - 1) * (l - 1), to: 150 * l * l }; }
+function bestStreak() {
+  var days = {}; S.sessions.forEach(function (s) { days[s.d] = (days[s.d] || 0) + s.min; });
+  var ks = Object.keys(days).filter(function (k) { return days[k] >= 30; }).sort(), best = 0, run = 0, prev = null;
+  ks.forEach(function (k) { run = prev && diffDays(prev, k) === 1 ? run + 1 : 1; if (run > best) best = run; prev = k; });
+  return best;
+}
+function revCount() { var n = 0; S.reviews.forEach(function (r) { if (r.done) n++; }); (S.sm2 || []).forEach(function (c) { n += c.reps || 0; }); return n; }
+var BADGES = [
+  ["first", "قدم اول", "اولین جلسه مطالعه", function () { return S.sessions.length > 0; }],
+  ["s3", "سه روز پیاپی", "زنجیره ۳ روزه", function (c) { return c.best >= 3; }],
+  ["s7", "هفته طلایی", "زنجیره ۷ روزه", function (c) { return c.best >= 7; }],
+  ["s30", "ماراتن", "زنجیره ۳۰ روزه", function (c) { return c.best >= 30; }],
+  ["goal", "هدف کامل", "یک روز کامل طبق هدف", function () { var g = goalMin(), d = {}; S.sessions.forEach(function (s) { d[s.d] = (d[s.d] || 0) + s.min; }); return Object.keys(d).some(function (k) { return d[k] >= g; }); }],
+  ["h50", "۵۰ ساعت", "۵۰ ساعت مطالعه", function () { var m = 0; S.sessions.forEach(function (s) { m += s.min; }); return m >= 3000; }],
+  ["t500", "۵۰۰ تست", "۵۰۰ تست زده‌شده", function () { var n = 0; S.sessions.forEach(function (s) { n += s.tests; }); return n >= 500; }],
+  ["quiz", "اولین آزمونک", "یک آزمونک کامل", function () { return (S.quizzes || []).length > 0; }],
+  ["perfect", "بی‌غلط", "آزمونک ۵ سؤالی بدون غلط و نزده", function () { return (S.quizzes || []).some(function (q) { return q.n >= 5 && q.c === q.n; }); }],
+  ["rev50", "استاد مرور", "۵۰ مرور انجام‌شده", function () { return revCount() >= 50; }],
+  ["err10", "شکارچی غلط", "۱۰ تست غلط دوباره درست حل شد", function () { return S.errors.filter(function (e) { return e.solved; }).length >= 10; }],
+  ["lvl5", "سطح ۵", "رسیدن به سطح ۵", function (c) { return c.lvl >= 5; }]
+];
+function renderGame() {
+  var el = $("#dash-game"); if (!el) return;
+  var xp = xpSince(null), lv = level(xp), today_ = xpSince(today()), week = xpSince(addDays(today(), -6)), ctx = { best: bestStreak(), lvl: lv.l };
+  var got = BADGES.filter(function (b) { return b[3](ctx); }).length, lp = ((xp - lv.from) / (lv.to - lv.from)) * 100;
+  el.innerHTML = '<div class="x-card__top"><h3>امتیاز و نشان‌ها</h3><span class="x-row">' + chips([["سطح " + fa(lv.l), "x-tag--brand"], [fa(got) + " از " + fa(BADGES.length) + " نشان", "x-tag--amber"]]) + "</span></div>" +
+    '<div class="x-kpis"><div class="x-kpi"><b>' + fa(xp) + '</b><span>XP کل</span></div><div class="x-kpi"><b>+' + fa(today_) + '</b><span>XP امروز · این هفته ' + fa(week) + '</span></div><div class="x-kpi x-kpi--amber"><b>' + fa(streak()) + ' روز</b><span>زنجیره فعلی</span></div><div class="x-kpi"><b>' + fa(ctx.best) + ' روز</b><span>بهترین زنجیره</span></div></div>' +
+    '<div><p class="x-muted">' + fa(lv.to - xp) + " XP تا سطح " + fa(lv.l + 1) + '</p><span class="x-meter" style="display:block;margin-top:6px"><i style="width:' + clamp(lp, 0, 100) + '%"></i></span></div>' +
+    '<div class="x-badges">' + BADGES.map(function (b) { var on = b[3](ctx); return "<div" + (on ? "" : " data-off") + "><b>" + (on ? "★ " : "") + b[1] + "</b>" + b[2] + "</div>"; }).join("") + "</div>" +
+    '<p class="x-muted">هر دقیقه مطالعه ۱ XP، هر آزمون ۳۰، هر مرور ۱۰ و هر پاسخ درست آزمونک ۵ XP. زنجیره با دست‌کم ۳۰ دقیقه در روز ادامه پیدا می‌کند.</p>' +
+    '<div class="x-row"><button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="quiz">یک آزمونک بزن</button></div>';
+}
+
+/* ---------- SM-2 spaced review ---------- */
+function ensureSm2() {
+  if (!S.sm2) S.sm2 = [];
+  var have = {}, k = 0; S.sm2.forEach(function (c) { have[c.sub + "|" + c.topic] = 1; });
+  subs().forEach(function (s) { (S.topics[s.id] || []).forEach(function (t) {
+    if (t.st < 1 || have[s.id + "|" + t.name]) return;
+    var last = null; S.sessions.forEach(function (x) { if (x.sub === s.id && x.topic === t.name && (!last || x.d > last)) last = x.d; });
+    var due = addDays(last ? addDays(last, 1) : today(), k++ % 5); if (due < today()) due = addDays(today(), (k % 3) - 1); if (due > addDays(today(), 4)) due = addDays(today(), 4);
+    S.sm2.push({ id: uid(), sub: s.id, topic: t.name, ef: 2.5, n: 0, iv: 0, reps: 0, due: due, last: null });
+    have[s.id + "|" + t.name] = 1;
+  }); });
+}
+function sm2Add(sub, topic, d) { if (!sub || !topic) return; if (!S.sm2) S.sm2 = []; if (S.sm2.some(function (c) { return c.sub === sub && c.topic === topic; })) return; S.sm2.push({ id: uid(), sub: sub, topic: topic, ef: 2.5, n: 0, iv: 0, reps: 0, due: addDays(d || today(), 1), last: null }); }
+function sm2Due() { var t = today(), ok = {}; subs().forEach(function (s) { ok[s.id] = 1; }); return (S.sm2 || []).filter(function (c) { return ok[c.sub] && c.due <= t; }).sort(function (a, b) { return a.due < b.due ? -1 : a.ef - b.ef; }); }
+function sm2Grade(id, q) {
+  var c = (S.sm2 || []).filter(function (x) { return x.id === id; })[0]; if (!c) return;
+  if (q < 3) { c.n = 0; c.iv = 1; } else { c.n++; c.iv = c.n === 1 ? 1 : c.n === 2 ? 6 : Math.max(1, Math.round(c.iv * c.ef)); }
+  c.ef = Math.max(1.3, Math.round((c.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)) * 100) / 100);
+  c.reps = (c.reps || 0) + 1; c.last = today(); c.due = addDays(today(), c.iv);
+  var t = topicObj(c.sub, c.topic); if (q >= 4 && c.n >= 3) t.st = 3; else if (q >= 3 && t.st < 2) t.st = 2;
+  addXp(10);
+  toast(q < 3 ? "فردا دوباره می‌آید." : "مرور بعدی " + fa(c.iv) + " روز دیگر.");
+}
+var SM2_Q = [[1, "یادم نبود", ""], [3, "سخت بود", ""], [4, "خوب بود", "x-b--soft"], [5, "خیلی راحت", "x-b--primary"]];
+function renderSm2() {
+  var el = $("#sm2-card"); if (!el) return;
+  ensureSm2();
+  var due = sm2Due(), t = today(), soon = (S.sm2 || []).filter(function (c) { return c.due > t && c.due <= addDays(t, 7); }).length, c = due[0];
+  el.innerHTML = '<div class="x-card__top"><h3>صف مرور هوشمند امروز</h3><span class="x-row">' + chips([[fa(due.length) + " امروز", "x-tag--brand"], [fa(soon) + " در ۷ روز آینده", ""]]) + "</span></div>" +
+    '<p class="x-muted">الگوریتم SM-2: هر مبحث خوانده‌شده بر اساس جوابی که می‌دهی دیرتر یا زودتر برمی‌گردد؛ آسان‌ها فاصله می‌گیرند، سخت‌ها زود تکرار می‌شوند.</p>' +
+    (c ? '<div class="x-flash"><span><small class="x-muted" style="display:block">' + esc(c.sub) + " · تکرار " + fa(c.n) + " · ضریب آسانی " + fa(c.ef, 2) + "</small>" + esc(c.topic) + '<small class="x-muted" style="display:block;margin-top:8px">بدون نگاه به کتاب، نکته‌های اصلی را بگو یا چند تست بزن؛ بعد بگو چطور بود.</small></span></div>' +
+      '<div class="x-row" style="justify-content:center">' + SM2_Q.map(function (g) { return '<button class="x-b ' + g[2] + '" type="button" data-act="sm2" data-id="' + c.id + '" data-q="' + g[0] + '">' + g[1] + "</button>"; }).join("") + "</div>" +
+      (due.length > 1 ? '<ul class="x-list">' + due.slice(1, 6).map(function (x) { var late = diffDays(x.due, t); return '<li><span class="x-list__main"><b>' + esc(x.topic) + "</b><small>" + esc(x.sub) + (late > 0 ? " · " + fa(late) + " روز عقب" : "") + "</small></span></li>"; }).join("") + "</ul>" : "")
+      : empty("صف امروز خالی است", "هر مبحثی که «خوانده» علامت بزنی یا با مبحث ثبت کنی، وارد صف می‌شود."));
+}
+function revBadge() {
+  var n = 0; try { if (S.profile) { ensureSm2(); n = sm2Due().length + dueReviews().length; } } catch (e) {}
+  ["#tab-rev-count", "#more-rev-count"].forEach(function (s) { var b = $(s); if (!b) return; b.textContent = n > 99 ? "۹۹+" : fa(n); b.classList.toggle("x-hidden", !n); b.setAttribute("aria-label", fa(n) + " مرور امروز"); });
+  return n;
+}
+
+/* ---------- quiz (آزمونک) ---------- */
+var MATH = ["ریاضی", "ریاضیات", "ریاضی و آمار", "ریاضی و فیزیک"], ENG = ["زبان", "زبان تخصصی"];
+var QBANK = [
+  { s: ["ادبیات", "ادبیات اختصاصی"], t: "آرایه‌های ادبی", q: "در کدام گزینه آرایه «تشخیص» (جان‌بخشی) آمده است؟", o: ["ابر می‌گرید و باغ می‌خندد", "قد او چون سرو است", "دلم مثل دریا آرام است", "لب او لعل است"] },
+  { s: ["ادبیات", "ادبیات اختصاصی"], t: "تاریخ ادبیات", q: "«شاهنامه» سروده کیست؟", o: ["فردوسی", "نظامی", "سعدی", "مولوی"] },
+  { s: ["ادبیات"], t: "دستور زبان", q: "در جمله «علی کتاب را به مریم داد»، «مریم» چه نقشی دارد؟", o: ["متمم", "نهاد", "مفعول", "مسند"] },
+  { s: ["عربی", "عربی اختصاصی"], t: "ترجمه و تعریب", q: "ترجمه درست «ذَهَبَ الطّالِبُ إلَی المَدرَسةِ» کدام است؟", o: ["دانش‌آموز به مدرسه رفت.", "دانش‌آموز به مدرسه می‌رود.", "دانش‌آموزان به مدرسه رفتند.", "دانش‌آموز از مدرسه آمد."] },
+  { s: ["عربی", "عربی اختصاصی"], t: "قواعد فعل", q: "فعل «يَكتُبُ» در چه زمانی است؟", o: ["مضارع", "ماضی", "امر", "مستقبل"] },
+  { s: ["دین"], t: "معاد و آخرت", q: "«معاد» به چه معناست؟", o: ["بازگشت انسان‌ها پس از مرگ برای حسابرسی", "یگانگی خداوند", "رهبری جامعه پس از پیامبر", "عدالت خداوند"] },
+  { s: ["دین"], t: "توحید و شرک", q: "کدام سوره به سوره «توحید» نیز شناخته می‌شود؟", o: ["اخلاص", "فاتحه", "کوثر", "ناس"] },
+  { s: ENG, t: "Grammar", q: "She ___ to school every day.", o: ["goes", "go", "going", "gone"] },
+  { s: ENG, t: "Vocabulary", q: "Which word is the opposite of \"ancient\"?", o: ["modern", "old", "huge", "rare"] },
+  { s: ["زیست‌شناسی"], t: "گوارش و جذب", q: "بیشترین جذب مواد غذایی در لوله گوارش انسان در کجا انجام می‌شود؟", o: ["روده باریک", "معده", "روده بزرگ", "مری"] },
+  { s: ["زیست‌شناسی"], t: "تنفس", q: "تبادل گازهای تنفسی در شش‌ها در کدام بخش انجام می‌شود؟", o: ["حبابک‌ها", "نای", "نایژه‌ها", "حنجره"] },
+  { s: ["شیمی"], t: "کیهان زادگاه الفبای هستی", q: "عدد اتمی کربن چند است؟", o: ["۶", "۸", "۱۲", "۱۴"] },
+  { s: ["شیمی"], t: "مولکول‌ها در خدمت تندرستی", q: "pH آب خالص در دمای ۲۵ درجه سلسیوس چند است؟", o: ["۷", "۰", "۱", "۱۴"] },
+  { s: ["فیزیک"], t: "دینامیک", q: "یکای نیرو در دستگاه SI کدام است؟", o: ["نیوتون", "ژول", "وات", "پاسکال"] },
+  { s: ["فیزیک", "ریاضی و فیزیک"], t: "حرکت‌شناسی", q: "جسمی با تندی ثابت ۲۰ متر بر ثانیه در ۵ ثانیه چند متر جابه‌جا می‌شود؟", o: ["۱۰۰", "۴", "۲۵", "۵۰"] },
+  { s: MATH, t: "مشتق", q: "مشتق تابع f(x) = x² در نقطه x = 3 چند است؟", o: ["۶", "۹", "۳", "۲"] },
+  { s: MATH, t: "مثلثات", q: "مقدار sin 30° کدام است؟", o: ["½", "√3 / 2", "۱", "۰"] },
+  { s: ["منطق"], t: "قضیه", q: "قضیه «همه انسان‌ها فانی‌اند» از چه نوعی است؟", o: ["موجبه کلیه", "سالبه کلیه", "موجبه جزئیه", "سالبه جزئیه"] },
+  { s: ["اقتصاد"], t: "بازار و قیمت", q: "با فرض ثابت بودن سایر شرایط، با افزایش قیمت یک کالا، مقدار تقاضای آن معمولاً چه می‌شود؟", o: ["کاهش می‌یابد", "افزایش می‌یابد", "تغییری نمی‌کند", "دو برابر می‌شود"] },
+  { s: ["درک عمومی هنر"], t: "معماری", q: "مسجد شیخ لطف‌الله در کدام شهر است؟", o: ["اصفهان", "شیراز", "تبریز", "مشهد"] }
+];
+var QSEC = 75;
+function qPool(sub) { var ids = subs().map(function (s) { return s.id; }); return QBANK.filter(function (q) { return q.s.some(function (x) { return sub === "mix" ? ids.indexOf(x) >= 0 : x === sub; }); }); }
+function qSub(q) { var ids = subs().map(function (s) { return s.id; }); return q.s.filter(function (x) { return ids.indexOf(x) >= 0; })[0] || q.s[0]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function quizStart() {
+  var cf = UI.qcfg || (UI.qcfg = { sub: "mix", n: 5 }), pool = shuffle(qPool(cf.sub));
+  if (!pool.length) { toast("برای این درس هنوز سؤال نمونه‌ای نداریم."); return; }
+  var items = pool.slice(0, cf.n).map(function (q) { return { q: q, ord: shuffle([0, 1, 2, 3]) }; });
+  UI.quiz = { items: items, ans: items.map(function () { return -1; }), i: 0, start: Date.now(), end: Date.now() + items.length * QSEC * 1000, res: null };
+  clearInterval(UI.qh); UI.qh = setInterval(quizTick, 500);
+  renderQuiz();
+}
+function quizTick() {
+  var z = UI.quiz; if (!z || z.res) { clearInterval(UI.qh); return; }
+  var left = Math.max(0, Math.round((z.end - Date.now()) / 1000)), el = $("#quiz-time");
+  if (el) el.textContent = tFmt(left);
+  if (left <= 0) { quizSubmit(true); }
+}
+function quizSubmit(auto) {
+  var z = UI.quiz; if (!z || z.res) return; clearInterval(UI.qh);
+  var n = z.items.length, c = 0, w = 0, sec = Math.min(n * QSEC, Math.round((Date.now() - z.start) / 1000)), subsUsed = {};
+  z.items.forEach(function (it, i) {
+    var a = z.ans[i], sub = qSub(it.q); subsUsed[sub] = 1;
+    if (a < 0) return;
+    if (it.ord[a] === 0) c++;
+    else { w++; S.errors.push({ id: uid(), d: today(), sub: sub, topic: it.q.t, src: "آزمونک ترازیار", type: "مفهومی", note: it.q.q + " ← پاسخ درست: " + it.q.o[0], stage: 0, due: addDays(today(), 3), solved: false }); }
+  });
+  var pct = pctOf(n, c, w), keys = Object.keys(subsUsed);
+  z.res = { n: n, c: c, w: w, b: n - c - w, pct: pct, sec: sec, auto: !!auto };
+  if (!S.quizzes) S.quizzes = [];
+  S.quizzes.push({ id: uid(), d: today(), sub: keys.length === 1 ? keys[0] : "ترکیبی", n: n, c: c, w: w, pct: Math.round(pct * 10) / 10, sec: sec });
+  addSession({ sub: keys.length === 1 ? keys[0] : "", min: Math.max(1, Math.round(sec / 60)), kind: "test", tests: n, correct: c, src: "quiz" });
+  addXp(c * 5 + 10);
+  toast(auto ? "وقت تمام شد؛ کارنامه آماده است." : "کارنامه آماده است" + (w ? "؛ " + fa(w) + " غلط به دفتر غلط رفت." : "."));
+  renderQuiz();
+}
+function renderQuiz() {
+  var el = $("#quiz-card"); if (!el) return;
+  var z = UI.quiz, cf = UI.qcfg || (UI.qcfg = { sub: "mix", n: 5 }), L = ["الف", "ب", "ج", "د"];
+  if (cf.sub !== "mix" && !subById(cf.sub)) cf.sub = "mix";
+  if (!z) {
+    var avail = subs().filter(function (s) { return qPool(s.id).length; }), max = qPool(cf.sub).length;
+    el.innerHTML = '<div class="x-card__top"><h3>آزمونک تازه</h3><span class="x-tag">' + fa(qPool("mix").length) + " سؤال نمونه برای رشته تو</span></div>" +
+      '<div class="x-field"><span>درس</span><div class="x-choices" role="group" aria-label="درس آزمونک"><button type="button" data-act="q-sub" data-s="mix" aria-pressed="' + (cf.sub === "mix") + '">ترکیبی</button>' + avail.map(function (s) { return '<button type="button" data-act="q-sub" data-s="' + esc(s.id) + '" aria-pressed="' + (cf.sub === s.id) + '">' + esc(s.id) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="x-field"><span>تعداد سؤال</span><div class="x-choices" role="group" aria-label="تعداد سؤال">' + [3, 5, 10].map(function (k) { return '<button type="button" data-act="q-n" data-n="' + k + '" aria-pressed="' + (cf.n === k) + '">' + fa(k) + " سؤال</button>"; }).join("") + "</div></div>" +
+      '<p class="x-muted">زمان: ' + fa(QSEC) + " ثانیه برای هر سؤال، " + hm(Math.min(cf.n, max) * QSEC / 60) + " در کل · هر سه غلط یک درست را از بین می‌برد · نزدن نمره منفی ندارد.</p>" +
+      '<div class="x-row"><button class="x-b x-b--primary" type="button" data-act="q-start">شروع آزمونک</button></div>';
+  } else if (!z.res) {
+    var it = z.items[z.i], answered = z.ans.filter(function (a) { return a >= 0; }).length;
+    el.innerHTML = '<div class="x-card__top"><h3>سؤال ' + fa(z.i + 1) + " از " + fa(z.items.length) + '</h3><span class="x-row"><span class="x-tag">' + esc(qSub(it.q)) + '</span><span class="x-tag x-tag--amber" aria-live="off">⏱ <span id="quiz-time">' + tFmt(Math.max(0, (z.end - Date.now()) / 1000)) + "</span></span></span></div>" +
+      '<span class="x-meter" style="display:block"><i style="width:' + (answered / z.items.length) * 100 + '%"></i></span>' +
+      '<p class="x-q"' + (ENG.indexOf(it.q.s[0]) >= 0 ? ' dir="ltr" style="text-align:left"' : "") + ">" + esc(it.q.q) + "</p>" +
+      '<div class="x-qopts" role="group" aria-label="گزینه‌ها">' + it.ord.map(function (oi, k) { return '<button type="button" data-act="q-pick" data-k="' + k + '" aria-pressed="' + (z.ans[z.i] === k) + '"><b>' + L[k] + ")</b> " + esc(it.q.o[oi]) + "</button>"; }).join("") + "</div>" +
+      '<div class="x-row">' + (z.i > 0 ? '<button class="x-b" type="button" data-act="q-go" data-d="-1">قبلی</button>' : "") + (z.ans[z.i] >= 0 ? '<button class="x-b" type="button" data-act="q-clear">پاک کردن پاسخ</button>' : "") + (z.i < z.items.length - 1 ? '<button class="x-b x-b--soft" type="button" data-act="q-go" data-d="1">' + (z.ans[z.i] >= 0 ? "بعدی" : "نزدن و بعدی") + "</button>" : "") + '<button class="x-b x-b--primary" type="button" data-act="q-submit">پایان و کارنامه</button></div>';
+  } else {
+    var r = z.res;
+    el.innerHTML = '<div class="x-card__top"><h3>کارنامه آزمونک</h3><span class="x-tag ' + (r.pct >= 60 ? "x-tag--good" : r.pct < 30 ? "x-tag--bad" : "x-tag--amber") + '">' + pctTxt(r.pct) + "</span></div>" +
+      '<div class="x-kpis"><div class="x-kpi"><b>' + pctTxt(r.pct) + '</b><span>درصد با نمره منفی</span></div><div class="x-kpi"><b>' + fa(r.c) + " / " + fa(r.w) + " / " + fa(r.b) + '</b><span>درست / غلط / نزده</span></div><div class="x-kpi"><b>' + tFmt(r.sec) + '</b><span>زمان' + (r.auto ? " (تمام شد)" : "") + '</span></div><div class="x-kpi"><b>+' + fa(r.c * 5 + 10) + '</b><span>XP</span></div></div>' +
+      '<p class="x-muted">درصد = (۳×' + fa(r.c) + " − " + fa(r.w) + ") ÷ (۳×" + fa(r.n) + ") × ۱۰۰" + (r.w ? " · " + fa(r.w) + " تست غلط با پاسخ درست در دفتر غلط ثبت شد و ۳ روز دیگر برای حل دوباره برمی‌گردد." : "") + "</p>" +
+      '<ul class="x-list">' + z.items.map(function (it, i) { var a = z.ans[i], ok = a >= 0 && it.ord[a] === 0; return '<li style="align-items:flex-start"><span class="x-tag ' + (a < 0 ? "" : ok ? "x-tag--good" : "x-tag--bad") + '">' + (a < 0 ? "نزده" : ok ? "درست" : "غلط") + '</span><span class="x-list__main"><b>' + esc(it.q.q) + "</b><small>پاسخ درست: " + esc(it.q.o[0]) + (a >= 0 && !ok ? " · پاسخ تو: " + esc(it.q.o[it.ord[a]]) : "") + "</small></span></li>"; }).join("") + "</ul>" +
+      '<div class="x-row"><button class="x-b x-b--primary" type="button" data-act="q-new">آزمونک جدید</button>' + (r.w ? '<button class="x-b" type="button" data-act="go" data-v="errors">دفتر غلط</button>' : "") + "</div>";
+  }
+  var h = $("#quiz-hist"), qs = (S.quizzes || []).slice().reverse();
+  if (h) h.innerHTML = "<h3>آزمونک‌های اخیر</h3>" + (qs.length ? '<ul class="x-list">' + qs.slice(0, 8).map(function (q) { return '<li><span class="x-list__main"><b>' + esc(q.sub) + "</b><small>" + jShort(q.d) + " · " + fa(q.n) + " سؤال · " + fa(q.c) + " درست، " + fa(q.w) + " غلط · " + tFmt(q.sec) + "</small></span><b>" + pctTxt(q.pct) + "</b></li>"; }).join("") + "</ul>" : empty("هنوز آزمونکی نزدی", "یک آزمونک ۵ سؤالی فقط حدود ۶ دقیقه طول می‌کشد."));
+}
+
+/* ---------- smart advisor ---------- */
+function prevTest() { var t = testsSorted(); return t[t.length - 2] || null; }
+function lateNights() { return S.sessions.filter(function (s) { return s.d >= addDays(today(), -6) && s.h >= 23; }).length; }
+function health() {
+  var w = weekData(), g = goalMin() * 7, back = dueReviews().length + sm2Due().length, ng = neglected().length, all = subs().length, sv = S.survey || {};
+  var lt = lastTest(), pt = prevTest(), tr = lt && pt ? testAvg(lt) - testAvg(pt) : null, ln = lateNights();
+  var parts = [
+    ["ساعت مطالعه نسبت به هدف", 30, clamp(w.min / (g || 1), 0, 1)],
+    ["اجرای برنامه هفتگی", 20, w.plan === null ? 0.5 : clamp(w.plan / 100, 0, 1)],
+    ["مرورهای عقب‌افتاده", 15, clamp(1 - back / 15, 0, 1)],
+    ["پوشش همه درس‌ها", 15, all ? clamp(1 - ng / all, 0, 1) : 1],
+    ["خواب و ساعت مطالعه", 10, clamp((ln >= 3 ? 0.3 : ln ? 0.7 : 1) - (sv.sleep === "5" ? 0.4 : sv.sleep === "6" ? 0.2 : 0), 0, 1)],
+    ["روند آزمون‌ها", 10, tr === null ? 0.5 : tr >= 2 ? 1 : tr > -2 ? 0.65 : 0.25]
+  ];
+  var score = Math.round(parts.reduce(function (a, p) { return a + p[1] * p[2]; }, 0));
+  return { score: score, parts: parts, w: w, back: back, tr: tr, ln: ln };
+}
+function weakTopics() {
+  var lt = lastTest(), since = addDays(today(), -45), out = [];
+  subs().forEach(function (s) {
+    var p = lt ? testPct(lt, s.id) : null, sw = p === null ? 0.5 : clamp((50 - p) / 50, 0, 1);
+    (S.topics[s.id] || []).forEach(function (t) {
+      var errs = S.errors.filter(function (e) { return e.sub === s.id && e.topic === t.name && !e.solved && e.d >= since; }).length;
+      var sm = (S.sm2 || []).filter(function (c) { return c.sub === s.id && c.topic === t.name; })[0];
+      var hard = sm && sm.ef < 2.2 ? 1 : 0;
+      var sc = errs * 2 + (3 - t.st) * 0.8 + hard * 1.5 + sw * 2 * (s.coef / 4) * (s.sp ? 1.3 : 1);
+      var why = [];
+      if (errs) why.push(fa(errs) + " غلط حل‌نشده");
+      if (t.st === 0) why.push("هنوز نخوانده"); else if (t.st === 1) why.push("فقط یک بار خوانده");
+      if (hard) why.push("در مرور هوشمند سخت بوده");
+      if (p !== null && p < 35) why.push("درصد " + s.id + " در آخرین آزمون " + pctTxt(p));
+      if (why.length) out.push({ s: s, t: t, sc: sc, why: why });
+    });
+  });
+  return out.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 6);
+}
+function warnings(h) {
+  var out = [], lt = lastTest(), pt = prevTest(), w = h.w, g = goalMin() * 7;
+  if (w.min < g * 0.6) out.push(["bad", "این هفته فقط " + hrs(w.min) + " ساعت از هدف " + hrs(g) + " ساعت خواندی."]);
+  if (w.plan !== null && w.plan < 60) out.push(["bad", "اجرای برنامه " + fa(Math.round(w.plan)) + "٪ است؛ برنامه را بازچینی کن یا سبک‌تر بچین."]);
+  if (h.back > 8) out.push(["amber", fa(h.back) + " مرور عقب افتاده؛ یک بلوک یک‌ساعته فقط برای مرور بگذار."]);
+  neglected().slice(0, 3).forEach(function (x) { out.push(["amber", x.days === null ? x.s.id + " هنوز هیچ جلسه‌ای ندارد." : x.s.id + " " + fa(x.days) + " روز است خوانده نشده."]); });
+  if (lt && pt) subs().forEach(function (s) { var a = testPct(lt, s.id), b = testPct(pt, s.id); if (a !== null && b !== null && b - a >= 8) out.push(["bad", "افت " + s.id + ": از " + pctTxt(b) + " به " + pctTxt(a) + " در آخرین آزمون."]); });
+  if (h.ln >= 2) out.push(["amber", fa(h.ln) + " جلسه بعد از ساعت ۲۳ در هفته اخیر؛ خواب دیر حافظه را ضعیف می‌کند."]);
+  var open = S.errors.filter(function (e) { return !e.solved; }).length; if (open > 15) out.push(["amber", fa(open) + " تست غلط هنوز دوباره حل نشده."]);
+  if (daysLeft() <= 60 && daysLeft() >= 0) out.push(["amber", "کمتر از دو ماه مانده؛ هفته‌ای دو آزمون جامع با زمان واقعی بزن."]);
+  return out;
+}
+function estimate() {
+  var k = konkurTaraz(lastPmap()); if (!k) return null;
+  var g = gpaCalc(), sT = g.all !== null ? g.t : S.tools.sT, w = (S.tools.w || 60) / 100, reg = +(S.profile.region || 2), T = Math.round(k * (1 - w) + sT * w);
+  return { k: k, sT: sT, gpa: g.all !== null, w: w, T: T, reg: reg, r: rankFrom(T, reg) };
+}
+function rebalance() {
+  if (!S.plan || S.plan.week !== weekStart(today())) ensurePlan();
+  if (lateBlocks().length) catchUp();
+  var t = dayIdx(today()), slots = [];
+  for (var d = t; d < 7; d++) S.plan.days[d].forEach(function (b) { if (!b.done && b.sub && (b.kind === "study" || b.kind === "test")) slots.push(b); });
+  if (!slots.length) { toast("بلوک درسی انجام‌نشده‌ای برای بازچینی نمانده."); return; }
+  var lt = lastTest(), ng = neglected().map(function (x) { return x.s.id; }), wt = {}, list = subs();
+  weakTopics().forEach(function (x) { wt[x.s.id] = (wt[x.s.id] || 0) + 1; });
+  var weight = list.map(function (s) { var p = lt ? testPct(lt, s.id) : null, w = s.coef * (s.sp ? 1.4 : 1) * (1.4 - (p === null ? 35 : clamp(p, 0, 100)) / 100); if (ng.indexOf(s.id) >= 0) w *= 1.5; w *= 1 + 0.15 * (wt[s.id] || 0); return w; });
+  var tot = weight.reduce(function (a, b) { return a + b; }, 0), cnt = weight.map(function (w) { return (w / tot) * slots.length; }), ints = cnt.map(Math.floor), left = slots.length - ints.reduce(function (a, b) { return a + b; }, 0);
+  cnt.map(function (c, i) { return [c - Math.floor(c), i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).forEach(function (x) { ints[x[1]]++; });
+  var bag = []; while (bag.length < slots.length) { var any = false; ints.forEach(function (c, i) { if (c > 0) { bag.push(i); ints[i]--; any = true; } }); if (!any) break; }
+  var changed = 0;
+  slots.forEach(function (b, i) { var ns = list[bag[i] !== undefined ? bag[i] : 0].id; if (b.sub !== ns) changed++; b.sub = ns; });
+  toast(changed ? fa(changed) + " بلوک باقی‌مانده هفته برای درس‌های ضعیف و رهاشده بازچینی شد." : "برنامه همین حالا با نقاط ضعفت جور است.");
+}
+function renderSmart() {
+  var el = $("#adv-smart"); if (!el) return;
+  ensureSm2();
+  var h = health(), pro = isPro(), wk = weakTopics(), wn = warnings(h), est = estimate();
+  var tone = h.score >= 75 ? ["عالی", "x-tag--good"] : h.score >= 50 ? ["قابل قبول", "x-tag--amber"] : ["نیاز به توجه", "x-tag--bad"];
+  el.innerHTML = '<div class="x-card__top"><h3>مشاور هوشمند</h3><span class="x-tag ' + tone[1] + '">' + tone[0] + "</span></div>" +
+    '<div class="x-row" style="gap:18px;align-items:center">' + ring(h.score, 112, fa(h.score), "نمره سلامت مطالعه") + '<ul class="x-list" style="flex:1;min-width:220px">' + h.parts.map(function (p) { return '<li><span class="x-list__main"><b style="font:var(--type-label)">' + p[0] + '</b><span class="x-meter' + (p[2] < 0.5 ? " x-meter--weak" : "") + '" style="display:block;margin-top:6px"><i style="width:' + Math.round(p[2] * 100) + '%"></i></span></span><b>' + fa(Math.round(p[1] * p[2])) + "/" + fa(p[1]) + "</b></li>"; }).join("") + "</ul></div>" +
+    "<h3>هشدارها</h3>" + (wn.length ? '<ul class="x-list">' + wn.map(function (x) { return '<li><span class="x-tag ' + (x[0] === "bad" ? "x-tag--bad" : "x-tag--amber") + '">' + (x[0] === "bad" ? "فوری" : "توجه") + '</span><span class="x-list__main">' + esc(x[1]) + "</span></li>"; }).join("") + "</ul>" : empty("هشداری نداری", "همه‌چیز طبق برنامه است؛ همین ریتم را نگه دار.")) +
+    "<h3>مباحث ضعیف</h3>" + (pro ? (wk.length ? '<ul class="x-list">' + wk.map(function (x, i) { return '<li><span class="x-list__main"><b>' + fa(i + 1) + ". " + esc(x.t.name) + ' <small class="x-muted" style="display:inline">' + esc(x.s.id) + "</small></b><small>" + esc(x.why.join(" · ")) + "</small></span></li>"; }).join("") + "</ul>" : empty("مبحث ضعیفی پیدا نشد", "با ثبت آزمون، غلط‌ها و وضعیت مباحث، تحلیل دقیق‌تر می‌شود.")) : locked("recs")) +
+    '<div class="x-row"><button class="x-b x-b--primary" type="button" data-act="rebalance">' + (pro ? "" : LOCK + " ") + "بازچینی هوشمند برنامه</button><span class=\"x-muted\">بلوک‌های انجام‌نشده امروز تا آخر هفته را به سمت درس‌های ضعیف و رهاشده می‌چیند.</span></div>" +
+    "<h3>تراز و رتبه تخمینی</h3>" + (est ? '<div class="x-kpis"><div class="x-kpi"><b>' + fa(est.k) + '</b><span>تراز آخرین آزمون</span></div><div class="x-kpi"><b>' + fa(est.T) + '</b><span>نمره کل با ' + fa(Math.round(est.w * 100)) + "٪ سوابق" + (est.gpa ? "" : " (سوابق فرضی " + fa(est.sT) + ")") + '</span></div><div class="x-kpi"><b style="font-size:20px">' + rangeTxt(est.r.reg) + '</b><span>رتبه در سهمیه منطقه ' + fa(est.reg) + '</span></div><div class="x-kpi"><b style="font-size:20px">' + rangeTxt(est.r.nat) + '</b><span>رتبه کشوری</span></div></div><p class="x-muted">تقریبی و فقط برای هدف‌گذاری؛ عدد رسمی را سازمان سنجش اعلام می‌کند.</p><div class="x-row"><button class="x-b x-b--sm" type="button" data-act="go" data-v="tools">جزئیات در ابزارها</button></div>' : empty("هنوز آزمونی ثبت نشده", "با ثبت اولین آزمون، تراز و رتبه تقریبی‌ات را می‌گویم.", '<button class="x-b x-b--soft" type="button" data-act="go" data-v="tests">ثبت آزمون</button>'));
+}
+function renderWeek() {
+  var el = $("#adv-week"); if (!el) return;
+  el.innerHTML = '<div class="x-card__top"><h3>کارنامه هفتگی</h3><span class="x-muted">' + jShort(addDays(today(), -6)) + " تا " + jShort(today()) + "</span></div>" +
+    '<p class="x-muted">متن آماده برای والدین یا مشاورت؛ کپی کن و در تلگرام بفرست.</p>' +
+    '<textarea class="x-report" id="week-text" readonly aria-label="متن کارنامه هفتگی">' + esc(reportText()) + "</textarea>" +
+    '<div class="x-row"><button class="x-b x-b--primary" type="button" data-act="report-copy">' + (isPro() ? "" : LOCK + " ") + "کپی کارنامه</button></div>";
+}
+
+/* ---------- backup code ---------- */
+function hash32(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function b64uEnc(bin) { return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64uDec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return atob(s); }
+function bytesToBin(u8) { var out = "", i; for (i = 0; i < u8.length; i += 8192) out += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return out; }
+function binToBytes(bin) { var u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
+function pipeBytes(u8, stream) { return new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+var CAN_ZIP = (function () { try { return typeof CompressionStream === "function" && typeof DecompressionStream === "function" && typeof Response === "function" && typeof Blob === "function" && typeof TextEncoder === "function"; } catch (e) { return false; } })();
+/* TZB2 = deflate-compressed (modern browsers); TZB1 = plain, for old Telegram WebViews */
+function makeBackup() {
+  var j = exportJson();
+  var plain = function () { var b = b64uEnc(unescape(encodeURIComponent(j))); return "TZB1." + hash32(b) + "." + b; };
+  if (!CAN_ZIP) return Promise.resolve(plain());
+  try { return pipeBytes(new TextEncoder().encode(j), new CompressionStream("deflate-raw")).then(function (z) { var b = b64uEnc(bytesToBin(z)); return "TZB2." + hash32(b) + "." + b; }, plain); } catch (e) { return Promise.resolve(plain()); }
+}
+function readBackup(code) {
+  code = String(code || "").replace(/\s+/g, "");
+  var m = /^TZB([12])\.([0-9a-z]+)\.([A-Za-z0-9_-]+)$/.exec(code);
+  if (!m || hash32(m[3]) !== m[2]) return Promise.resolve(null);
+  try {
+    if (m[1] === "1") return Promise.resolve(JSON.parse(decodeURIComponent(escape(b64uDec(m[3])))));
+    if (!CAN_ZIP) return Promise.resolve("nozip");
+    return pipeBytes(binToBytes(b64uDec(m[3])), new DecompressionStream("deflate-raw")).then(function (u8) { return JSON.parse(new TextDecoder().decode(u8)); }, function () { return null; });
+  } catch (e) { return Promise.resolve(null); }
+}
+function backupMsg(ok, t) { var m = $("#backup-msg"); if (m) { m.className = ok ? "x-msg--ok" : "x-msg--bad"; m.textContent = t; } }
+function applyData(o) {
+  if (!o || !o.profile || !GROUPS[o.profile.group]) return false;
+  var nS = blank(), ps = o.proSub; delete o.proSub;
+  Object.keys(o).forEach(function (k) { nS[k] = o[k]; });
+  S = nS;
+  if (ps && ps.code) activate(ps.code).then(function (r) { if (r[0]) { toast(r[1]); renderView(); } });
+  ensureTopics(); ensurePlan(); UI.trend = null; UI.topicSub = null; UI.quiz = null;
+  return true;
+}
+
 /* ---------- router ---------- */
-var VIEWS = ["home", "dash", "plan", "study", "tests", "topics", "review", "errors", "tools", "stats", "advisor", "settings", "sub"];
+var VIEWS = ["home", "dash", "plan", "study", "tests", "topics", "review", "errors", "tools", "stats", "advisor", "settings", "sub", "quiz"];
 var GATED_VIEW = { review: "review", errors: "errors" };
 var MAIN_TABS = ["dash", "plan", "study", "tests"];
 function go(v) {
@@ -1525,7 +2035,8 @@ function renderView() {
   chrome();
   var v = UI.view, pro = isPro();
   if (v === "home") renderHome();
-  else if (v === "dash") renderDash();
+  else if (v === "dash") { renderDash(); renderGame(); }
+  else if (v === "quiz") renderQuiz();
   else if (v === "plan") renderPlan();
   else if (v === "study") renderStudy();
   else if (v === "tests") {
@@ -1542,7 +2053,7 @@ function renderView() {
       $("#topic-note").innerHTML = "در پلن رایگان چک‌لیست ۲ درس باز است" + (UI.freeSubs.length ? ": " + UI.freeSubs.map(esc).join(" و ") : "") + '. <button class="x-b x-b--sm" type="button" data-act="lock" data-k="topics">همه درس‌ها با پرو</button>';
     } else $("#topic-note").textContent = "";
   }
-  else if (v === "review") renderReview();
+  else if (v === "review") { renderSm2(); renderReview(); }
   else if (v === "errors") renderErrors();
   else if (v === "tools") renderTools();
   else if (v === "stats") {
@@ -1551,7 +2062,9 @@ function renderView() {
     if (!pro) $("#heat-locked").innerHTML = locked("heat");
   }
   else if (v === "advisor") {
+    renderSmart();
     renderAdvisor();
+    renderWeek();
     $("#adv-report").insertAdjacentHTML("beforeend", '<div class="x-row"><button class="x-b x-b--sm" type="button" data-act="share-report">' + (pro ? "" : LOCK + " ") + "ارسال گزارش برای والدین/مشاور</button></div>");
     if (!pro) $("#adv-recs").innerHTML = locked("recs");
   }
@@ -1559,8 +2072,23 @@ function renderView() {
   else if (v === "sub") renderSub();
 }
 function reportText() {
-  var w = weekData();
-  return "گزارش هفتگی ترازیار · " + S.profile.name + "\n" + jShort(addDays(today(), -6)) + " تا " + jShort(today()) + "\nساعت مطالعه: " + hrs(w.min) + "\nاجرای برنامه: " + (w.plan === null ? "—" : fa(Math.round(w.plan)) + "٪") + "\nتست: " + fa(w.tests) + (w.acc !== null ? " (" + fa(Math.round(w.acc)) + "٪ درست)" : "") + (w.best ? "\nقوی‌ترین درس: " + w.best.id + "\nضعیف‌ترین درس: " + w.worst.id : "") + (w.topErr ? "\nاشتباه غالب: " + w.topErr : "");
+  var w = weekData(), from = addDays(today(), -6), h = null, est = null;
+  try { ensureSm2(); h = health(); est = estimate(); } catch (e) {}
+  var per = Object.keys(w.per).filter(function (k) { return k && w.per[k] >= 30; }).sort(function (a, b) { return w.per[b] - w.per[a]; });
+  var qz = (S.quizzes || []).filter(function (q) { return q.d >= from; }), qn = 0, qc = 0, qw = 0; qz.forEach(function (q) { qn += q.n; qc += q.c; qw += q.w; });
+  var ts = S.tests.filter(function (t) { return t.d >= from; });
+  return "کارنامه هفتگی ترازیار · " + S.profile.name + " (" + GROUPS[S.profile.group].name + ")\n" + jShort(from) + " تا " + jShort(today()) + " · " + fa(Math.max(daysLeft(), 0)) + " روز تا کنکور" +
+    (h ? "\n\nنمره سلامت مطالعه: " + fa(h.score) + " از ۱۰۰" : "") +
+    "\nساعت مطالعه: " + hrs(w.min) + " از هدف " + hrs(goalMin() * 7) +
+    "\nاجرای برنامه: " + (w.plan === null ? "—" : fa(Math.round(w.plan)) + "٪") +
+    "\nتست: " + fa(w.tests) + (w.acc !== null ? " (" + fa(Math.round(w.acc)) + "٪ درست)" : "") +
+    (per.length ? "\nبیشترین مطالعه: " + per.slice(0, 4).map(function (k) { return k + " " + hrs(w.per[k]) + " ساعت"; }).join("، ") : "") +
+    (ts.length ? "\nآزمون‌ها: " + ts.map(function (t) { return t.name + " " + pctTxt(testAvg(t)); }).join("، ") : "") +
+    (qz.length ? "\nآزمونک: " + fa(qz.length) + " بار، " + fa(qc) + " درست و " + fa(qw) + " غلط از " + fa(qn) + " سؤال (" + pctTxt(pctOf(qn, qc, qw)) + ")" : "") +
+    (w.best ? "\nقوی‌ترین درس: " + w.best.id + " (" + pctTxt(w.best.p) + ")\nضعیف‌ترین درس: " + w.worst.id + " (" + pctTxt(w.worst.p) + ")" : "") +
+    (w.topErr ? "\nاشتباه غالب: " + w.topErr : "") +
+    (est ? "\nتراز تخمینی: " + fa(est.k) + " · رتبه تقریبی منطقه " + fa(est.reg) + ": " + rangeTxt(est.r.reg) : "") +
+    "\nXP این هفته: " + fa(xpSince(from)) + " · زنجیره: " + fa(streak()) + " روز";
 }
 function closeFocus() { $("#focus").hidden = true; document.body.style.overflow = ""; if (UI.view !== "home") renderView(); }
 
@@ -1581,7 +2109,6 @@ document.addEventListener("click", function (e) {
     case "lock": openLock(el.getAttribute("data-k")); break;
     case "plans": closeSheet(); go("sub"); break;
     case "trial": var pend = UI.pending; if (startTrial()) { closeSheet(); if (pend) go(pend); else renderView(); } break;
-    case "buy": openPay(el.getAttribute("data-p")); break;
     case "copy-invite": copyText(inviteText(), "متن دعوت کپی شد."); break;
     case "share-report": if (!gate("share")) break; x = reportText(); if (navigator.share) navigator.share({ title: "گزارش هفتگی ترازیار", text: x }).catch(function () {}); else copyText(x, "گزارش هفتگی کپی شد؛ برای والدین یا مشاورت بفرست."); break;
     case "focus-open": $("#more").hidden = true; openFocus(); break;
@@ -1595,7 +2122,25 @@ document.addEventListener("click", function (e) {
     case "regen": genPlan(); UI.sel = null; toast("برنامه هفته دوباره ساخته شد."); renderPlan(); break;
     case "catchup": catchUp(); renderPlan(); break;
     case "late-today": x = findBlock(id); if (x) { x.b.late = DAYS[x.d]; moveBlock(id, dayIdx(today()), null); toast("به امروز منتقل شد."); } renderPlan(); break;
-    case "rev-done": S.reviews.forEach(function (r) { if (r.id === id) { r.done = true; var t = topicObj(r.sub, r.topic); if (t.st < 2) t.st = 2; } }); toast("مرور ثبت شد."); renderView(); break;
+    case "rev-done": S.reviews.forEach(function (r) { if (r.id === id && !r.done) { r.done = true; r.dd = today(); addXp(10); var t = topicObj(r.sub, r.topic); if (t.st < 2) t.st = 2; } }); toast("مرور ثبت شد؛ +۱۰ XP"); renderView(); break;
+    case "sm2": sm2Grade(id, +el.getAttribute("data-q")); renderView(); break;
+    case "q-sub": UI.qcfg.sub = el.getAttribute("data-s"); renderQuiz(); break;
+    case "q-n": UI.qcfg.n = +el.getAttribute("data-n"); renderQuiz(); break;
+    case "q-start": quizStart(); break;
+    case "q-pick": if (UI.quiz && !UI.quiz.res) { UI.quiz.ans[UI.quiz.i] = +el.getAttribute("data-k"); renderQuiz(); } break;
+    case "q-clear": if (UI.quiz && !UI.quiz.res) { UI.quiz.ans[UI.quiz.i] = -1; renderQuiz(); } break;
+    case "q-go": if (UI.quiz && !UI.quiz.res) { UI.quiz.i = clamp(UI.quiz.i + +el.getAttribute("data-d"), 0, UI.quiz.items.length - 1); renderQuiz(); } break;
+    case "q-submit": if (UI.quiz && UI.quiz.ans.indexOf(-1) >= 0 && !confirm("چند سؤال را نزده‌ای؛ کارنامه ساخته شود؟")) break; quizSubmit(false); break;
+    case "q-new": clearInterval(UI.qh); UI.quiz = null; renderQuiz(); break;
+    case "rebalance": if (!gate("recs")) break; rebalance(); renderView(); break;
+    case "report-copy": if (!gate("share")) break; copyText(reportText(), "کارنامه هفتگی کپی شد."); break;
+    case "backup-make": if (!gate("data")) break; makeBackup().then(function (code) { var bx = $("#backup-box"); if (bx) bx.value = code; copyText(code, "کد پشتیبان کپی شد؛ جایی امن نگه‌دار."); backupMsg(true, "کد پشتیبان ساخته و کپی شد (" + fa(code.length) + " نویسه)" + (code.length > 4000 ? "؛ اگر تلگرام آن را چند تکه کرد، به‌صورت فایل متنی بفرست." : ".")); }); break;
+    case "backup-restore": if (!gate("data")) break; readBackup($("#backup-box").value).then(function (o) {
+        if (o === "nozip") { backupMsg(false, "این مرورگر کد فشرده را باز نمی‌کند؛ با کروم به‌روز باز کن."); return; }
+        if (!o) { backupMsg(false, "کد پشتیبان نامعتبر یا ناقص است؛ کامل کپی‌اش کن."); return; }
+        if (!confirm("داده‌های فعلی با این پشتیبان جایگزین شود؟")) return;
+        if (applyData(o)) { save(); toast("پشتیبان بازگردانی شد."); go("dash"); } else backupMsg(false, "این کد پروفایل معتبری ندارد.");
+      }); break;
     case "rev-later": S.reviews.forEach(function (r) { if (r.id === id) r.due = addDays(today(), 1); }); renderView(); break;
     case "t-toggle": if (T.run) tPause(); else tStart(); break;
     case "t-stop": if (T.run) tPause(); if (T.mode === "work" && T.left < tLen()) tFinish(false); else { T.mode = "work"; tReset(); tPaint(); } break;
@@ -1610,16 +2155,16 @@ document.addEventListener("click", function (e) {
     case "flip": UI.flip = !UI.flip; renderReview(); break;
     case "card-yes": case "card-no": S.cards.forEach(function (c) { if (c.id === UI.flash) { c.box = a === "card-yes" ? Math.min(5, c.box + 1) : 1; c.due = addDays(today(), a === "card-yes" ? LEIT[c.box - 1] : 1); } }); UI.flash = null; UI.flip = false; renderReview(); break;
     case "toggle-err-form": $("#err-form-card").classList.toggle("x-hidden"); break;
-    case "err-ok": S.errors.forEach(function (er) { if (er.id === id) { er.stage++; if (er.stage >= 3) er.solved = true; else er.due = addDays(today(), ERR_GAP[er.stage]); } }); toast("آفرین!"); renderErrors(); break;
+    case "err-ok": S.errors.forEach(function (er) { if (er.id === id) { er.stage++; addXp(15); if (er.stage >= 3) { er.solved = true; er.sd = today(); } else er.due = addDays(today(), ERR_GAP[er.stage]); } }); toast("آفرین!"); renderErrors(); break;
     case "err-again": S.errors.forEach(function (er) { if (er.id === id) { er.stage = 0; er.due = addDays(today(), 3); } }); renderErrors(); break;
     case "err-del": S.errors = S.errors.filter(function (er) { return er.id !== id; }); renderErrors(); break;
     case "tool": UI.tool = el.getAttribute("data-t"); renderTools(); break;
     case "use-taraz": S.tools.kT = +el.getAttribute("data-v"); UI.tool = "rank"; renderTools(); break;
     case "use-gpa": S.tools.sT = +el.getAttribute("data-v"); UI.tool = "rank"; renderTools(); break;
     case "survey": S.survey[el.getAttribute("data-k")] = el.getAttribute("data-v"); renderView(); break;
-    case "export": if (!gate("data")) break; $("#export-box").value = JSON.stringify(S); toast("خروجی ساخته شد؛ کپی و نگه‌دار."); break;
-    case "copy-export": if (!gate("data")) break; if (!$("#export-box").value) $("#export-box").value = JSON.stringify(S); copyText($("#export-box").value, "متن خروجی کپی شد."); break;
-    case "import": if (!gate("data")) break; try { var o = JSON.parse($("#import-box").value); if (!o || !o.profile || !GROUPS[o.profile.group]) throw 0; var nS = blank(); Object.keys(o).forEach(function (k) { nS[k] = o[k]; }); S = nS; ensureTopics(); UI.trend = null; UI.topicSub = null; toast("داده‌ها بارگذاری شد."); go("dash"); } catch (er) { toast("متن ورودی معتبر نیست."); } break;
+    case "export": if (!gate("data")) break; $("#export-box").value = exportJson(); toast("خروجی ساخته شد؛ کپی و نگه‌دار."); break;
+    case "copy-export": if (!gate("data")) break; if (!$("#export-box").value) $("#export-box").value = exportJson(); copyText($("#export-box").value, "متن خروجی کپی شد."); break;
+    case "import": if (!gate("data")) break; try { var o = JSON.parse($("#import-box").value); if (!applyData(o)) throw 0; toast("داده‌ها بارگذاری شد."); go("dash"); } catch (er) { toast("متن ورودی معتبر نیست."); } break;
     case "demo-on": loadDemo(true); UI.trend = null; UI.topicSub = null; toast("داده نمونه بارگذاری شد؛ همه امکانات پرو برای دیدن باز است."); renderView(); break;
     case "demo-off": x = { p: S.profile, pr: S.prefs }; S = blank(); S.profile = x.p; S.prefs = x.pr; ensureTopics(); genPlan(); UI.trend = null; UI.topicSub = null; UI.freeSubs = []; toast("داده‌ها پاک شد؛ پروفایل ماند."); renderView(); break;
     case "reset": if (!confirm("همه داده‌ها و پروفایل پاک شود؟")) break; S = blank(); UI.trend = null; UI.topicSub = null; UI.freeSubs = []; $("#onb").reset(); toast("همه‌چیز بازنشانی شد."); go("home"); break;
@@ -1653,9 +2198,8 @@ document.addEventListener("submit", function (e) {
     UI.trend = null; UI.topicSub = null; UI.freeSubs = []; go("dash"); return;
   }
   if (k === "code") {
-    var r = applyCode(f.code.value), m = $("#code-msg");
-    m.className = r[0] ? "x-msg--ok" : "x-msg--bad"; m.textContent = r[1];
-    if (r[0]) { toast(r[1]); renderView(); setTimeout(function () { if (!$("#sheet").hidden) closeSheet(); }, 1600); }
+    var btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
+    activate(f.code.value.trim()).then(function (r) { if (btn) btn.disabled = false; showCodeMsg(r); if (r[0]) f.reset(); });
     return;
   }
   if (k === "log") {
@@ -1692,7 +2236,7 @@ document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape") return;
   if (!$("#sheet").hidden) closeSheet(); else if (!$("#more").hidden) $("#more").hidden = true; else if (!$("#focus").hidden) closeFocus();
 });
-window.addEventListener("hashchange", function () { var v = location.hash.slice(1); if (v && v !== UI.view) go(v); });
+window.addEventListener("hashchange", function () { if (hashActivate()) return; var v = location.hash.slice(1); if (v && v !== UI.view) go(v); });
 
 /* ---------- persistence (localStorage, in-memory fallback) ---------- */
 var STORE_KEY = "tarazyar_v1";
@@ -1711,7 +2255,9 @@ function load() {
   try {
     var raw = LS.getItem(STORE_KEY); if (!raw) return false;
     var o = JSON.parse(raw); if (!o || typeof o !== "object") return false;
-    if (o.SUB && typeof o.SUB === "object") Object.keys(o.SUB).forEach(function (k) { SUB[k] = o.SUB[k]; });
+    if (o.SUB && typeof o.SUB === "object") ["pro", "trialStart", "trialEnd", "trialUsed", "ref"].forEach(function (k) { if (k in o.SUB) SUB[k] = o.SUB[k]; });
+    if (SUB.trialEnd && !SUB.trialStart) SUB.trialStart = addDays(SUB.trialEnd, -7);
+    if (SUB.trialStart || SUB.trialEnd) SUB.trialUsed = true;
     if (o.S && typeof o.S === "object") {
       var nS = blank(), bp = nS.prefs;
       Object.keys(o.S).forEach(function (k) { nS[k] = o.S[k]; });
@@ -1747,13 +2293,32 @@ document.addEventListener("click", function (e) {
 });
 
 /* ---------- start ---------- */
-var restored = load();
-if (LS) $("#store-note").textContent = "اطلاعاتت خودکار در مرورگر همین دستگاه ذخیره می‌شود. برای انتقال به دستگاه دیگر، متن خروجی را کپی و آنجا وارد کن.";
-tReset();
-var startV = location.hash.slice(1);
-if (restored && S.profile) go(VIEWS.indexOf(startV) >= 0 ? startV : "dash");
-else go(startV === "sub" ? "sub" : "home");
-save();
+try {
+  var restored = load();
+  if (LS) $("#store-note").textContent = "اطلاعاتت خودکار در مرورگر همین دستگاه ذخیره می‌شود. برای انتقال به دستگاه دیگر، متن خروجی را کپی و آنجا وارد کن.";
+  tReset();
+  var startV = location.hash.slice(1);
+  if (!hashActivate()) {
+    if (restored && S.profile) go(VIEWS.indexOf(startV) >= 0 ? startV : "dash");
+    else go(startV === "sub" ? "sub" : "home");
+  }
+} catch (e) {
+  tzSafeShow(true);
+}
+tzSafeShow(false);
+/* a stored code grants Pro only after its signature and expiry check out again */
+try {
+  if (SUB.pro && SUB.pro.code) {
+    var storedPro = SUB.pro;
+    verifyCode(storedPro.code).then(function (r) {
+      if (SUB.pro !== storedPro) return;
+      if (r.ok) { SUB.pro = { code: r.code, plan: r.plan, exp: r.exp }; PRO_OK = true; }
+      else if (r.msg !== MSG_NOCRYPTO) SUB.pro = null;
+      save(); try { renderView(); } catch (er) { tzSafeShow(false); }
+    }, function () {});
+  } else SUB.pro = null;
+  save();
+} catch (e) { tzSafeShow(false); }
 })();
     </script>
   </body>
