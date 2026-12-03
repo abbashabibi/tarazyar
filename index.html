@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>ترازیار | مشاور هوشمند کنکور ۱۴۰۶؛ برنامه‌ریزی، تخمین رتبه و درصدگیری</title>
     <meta name="description" content="ترازیار، مشاوره کنکور با ابزارهای رایگان کنکور و اشتراک پرو مقرون‌به‌صرفه: برنامه ریزی کنکور ۱۴۰۶، تخمین رتبه، محاسبه درصد با نمره منفی، تراز و معدل نهایی برای رشته تجربی، ریاضی، انسانی، هنر و زبان." />
@@ -700,6 +701,8 @@
                 <button class="x-b x-b--primary" type="submit">فعال‌سازی</button>
               </form>
               <p id="code-msg" role="status" aria-live="polite"></p>
+              <div class="x-row"><button class="x-b" type="button" data-act="bot-dev">فعال‌سازی / تمدید روی این دستگاه</button></div>
+              <p class="x-muted">شناسه این دستگاه: <code dir="ltr" id="dev-id">…</code></p>
             </article>
           </div>
 
@@ -871,6 +874,8 @@ function fa(x, dec) {
 function en(s) { return String(s == null ? "" : s).replace(/[۰-۹]/g, function (d) { return FD.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[٫,]/g, "."); }
 function num(v, def) { var n = parseFloat(en(v)); return isFinite(n) ? n : (def === undefined ? 0 : def); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function safeParse(text) { return JSON.parse(text, function (k, v) { return (k === "__proto__" || k === "constructor" || k === "prototype") ? undefined : v; }); }
+function cssEsc(s) { s = String(s == null ? "" : s); try { if (window.CSS && typeof CSS.escape === "function") return CSS.escape(s); } catch (e) {} return s.replace(/[\0-\x1f\x7f]/g, "").replace(/[^\w\u00a0-\uffff-]/g, "\\$&"); }
 var uidN = 0; function uid() { return "i" + Date.now().toString(36) + (uidN++).toString(36); }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -1006,6 +1011,107 @@ var BREAKS = ["چند دقیقه کش‌وقوس و حرکت گردن", "یک ل
 var S = blank();
 function blank() {
   return { v: 1, profile: null, prefs: { examJ: [1406, 2, 17], pomo: 25, brk: 5, lng: 15, breakTips: true }, sessions: [], plan: null, planHist: [], tests: [], topics: {}, reviews: [], errors: [], cards: [], survey: {}, gpa: { w12: 60, g: {} }, tools: { w: 60, region: 2, kT: 6500, sT: 6000, rank: 2000 }, tipShift: 0, sm2: [], quizzes: [], xpLog: [] };
+}
+/* ---------- sanitising stored / imported data ---------- */
+var ID_RE = /^[A-Za-z0-9_-]{1,40}$/, ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+function badKey(k) { return k === "__proto__" || k === "constructor" || k === "prototype"; }
+function isObj(v) { return !!v && typeof v === "object" && Object.prototype.toString.call(v) === "[object Object]"; }
+function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function okKeys(o) { return Object.keys(o).filter(function (k) { return !badKey(k); }); }
+function cleanVal(v, dep) {
+  dep = dep || 0;
+  if (typeof v === "string") return v.slice(0, 500);
+  if (typeof v === "number") return isFinite(v) ? v : undefined;
+  if (typeof v === "boolean" || v === null) return v;
+  if (dep > 8) return undefined;
+  if (Array.isArray(v)) { var a = []; v.forEach(function (x) { var c = cleanVal(x, dep + 1); if (c !== undefined) a.push(c); }); return a; }
+  if (isObj(v)) { var o = {}; okKeys(v).forEach(function (k) { var c = cleanVal(v[k], dep + 1); if (c !== undefined) o[k] = c; }); return o; }
+  return undefined;
+}
+function sameType(a, b) { return Array.isArray(a) ? Array.isArray(b) : isObj(a) ? isObj(b) : typeof a === typeof b; }
+function mergeObj(def, src) {
+  if (!isObj(src)) return def;
+  okKeys(src).forEach(function (k) {
+    var c = cleanVal(src[k], 1); if (c === undefined) return;
+    if (hasOwn(def, k)) { if (sameType(def[k], c)) def[k] = c; }
+    else if (c === null || typeof c !== "object") def[k] = c;
+  });
+  return def;
+}
+function fixDates(r, req, opt) {
+  (req || []).forEach(function (k) { if (!ISO_RE.test(r[k])) r[k] = today(); });
+  (opt || []).forEach(function (k) { if (hasOwn(r, k) && r[k] !== null && !ISO_RE.test(r[k])) r[k] = null; });
+}
+function cleanRec(o, tpl, fix) {
+  if (!isObj(o)) return null;
+  if (hasOwn(o, "id") && !(typeof o.id === "string" && ID_RE.test(o.id))) return null;
+  var r = cleanVal(o, 1);
+  Object.keys(tpl).forEach(function (k) {
+    var d = tpl[k];
+    if (d === null) { if (r[k] !== null && typeof r[k] !== "string") r[k] = null; }
+    else if (!sameType(d, r[k])) r[k] = cleanVal(d);
+  });
+  if (fix) fix(r);
+  return r;
+}
+function cleanList(a, tpl, fix) { var out = []; if (Array.isArray(a)) a.forEach(function (x) { var r = cleanRec(x, tpl, fix); if (r) out.push(r); }); return out; }
+function intIn(v, lo, hi) { return clamp(Math.round(v), lo, hi); }
+var REC = {
+  sessions: [{ d: "", h: 0, sub: "", topic: "", min: 0, kind: "study", tests: 0, correct: 0, src: "" }, function (r) { fixDates(r, ["d"]); r.h = intIn(r.h, 0, 23); }],
+  reviews: [{ sub: "", topic: "", k: 1, due: "", done: false }, function (r) { fixDates(r, ["due"], ["dd"]); }],
+  errors: [{ d: "", sub: "", topic: "", src: "", type: ERR_TYPES[0], note: "", stage: 0, due: "", solved: false }, function (r) { fixDates(r, ["d", "due"], ["sd"]); if (ERR_TYPES.indexOf(r.type) < 0) r.type = ERR_TYPES[0]; r.stage = intIn(r.stage, 0, 3); }],
+  cards: [{ sub: "", f: "", b: "", box: 1, due: "" }, function (r) { fixDates(r, ["due"]); r.box = intIn(r.box, 1, 5); }],
+  tests: [{ name: "", d: "", subs: {} }, function (r) { fixDates(r, ["d"]); var m = {}; okKeys(r.subs).forEach(function (k) { var x = r.subs[k]; if (isObj(x) && typeof x.n === "number" && typeof x.c === "number" && typeof x.w === "number") m[k] = { n: x.n, c: x.c, w: x.w }; }); r.subs = m; }],
+  sm2: [{ sub: "", topic: "", ef: 2.5, n: 0, iv: 0, reps: 0, due: "", last: null }, function (r) { fixDates(r, ["due"], ["last"]); if (r.ef < 1.3) r.ef = 1.3; }],
+  quizzes: [{ d: "", sub: "", n: 0, c: 0, w: 0, pct: 0, sec: 0 }, function (r) { fixDates(r, ["d"]); }],
+  xpLog: [{ d: "", x: 0 }, function (r) { fixDates(r, ["d"]); }],
+  planHist: [{ w: "", pct: 0 }, function (r) { fixDates(r, ["w"]); }]
+};
+var TOPIC_TPL = { name: "", st: 0 }, BLK_TPL = { sub: "", kind: "study", min: 0, done: false, sid: null };
+function cleanPlan(p) {
+  if (!isObj(p) || typeof p.week !== "string" || !ISO_RE.test(p.week) || !Array.isArray(p.days) || p.days.length !== 7) return null;
+  return { week: p.week, phase: typeof p.phase === "string" ? p.phase.slice(0, 500) : "", days: p.days.map(function (d) {
+    return cleanList(d, BLK_TPL, function (b) { if (!hasOwn(KIND, b.kind)) b.kind = "study"; if (hasOwn(b, "late") && typeof b.late !== "string") delete b.late; });
+  }) };
+}
+function cleanProfile(p) {
+  if (!isObj(p) || typeof p.group !== "string" || !hasOwn(GROUPS, p.group)) return null;
+  var r = cleanVal(p, 1);
+  if (typeof r.name !== "string") r.name = "";
+  if (typeof r.target !== "string") r.target = "";
+  if (typeof r.grade !== "string" || !hasOwn(GRADES, r.grade)) r.grade = "12";
+  if (typeof r.hours !== "number") r.hours = clamp(num(r.hours, 7), 1, 16);
+  r.region = [1, 2, 3].indexOf(+r.region) >= 0 ? +r.region : 2;
+  return r;
+}
+function sanitizeData(o) {
+  if (!isObj(o)) return null;
+  var b = blank(), n = blank();
+  okKeys(o).forEach(function (k) {
+    if (!hasOwn(b, k) || k === "demo" || k === "demoAt" || k === "proSub") return;
+    var v = o[k], m;
+    if (REC[k]) { n[k] = cleanList(v, REC[k][0], REC[k][1]); return; }
+    switch (k) {
+      case "profile": n.profile = cleanProfile(v); break;
+      case "plan": n.plan = cleanPlan(v); break;
+      case "prefs":
+        n.prefs = mergeObj(n.prefs, v); m = n.prefs.examJ;
+        if (!(Array.isArray(m) && m.length === 3 && m.every(function (x) { return typeof x === "number"; }))) n.prefs.examJ = b.prefs.examJ;
+        break;
+      case "gpa":
+        n.gpa = mergeObj(n.gpa, v); m = {};
+        okKeys(n.gpa.g).forEach(function (g) { if (typeof n.gpa.g[g] === "number") m[g] = n.gpa.g[g]; }); n.gpa.g = m;
+        break;
+      case "tools": n.tools = mergeObj(n.tools, v); break;
+      case "survey": m = {}; if (isObj(v)) okKeys(v).forEach(function (s) { if (typeof v[s] === "string") m[s] = v[s].slice(0, 500); }); n.survey = m; break;
+      case "topics":
+        m = {}; if (isObj(v)) okKeys(v).forEach(function (s) { m[s.slice(0, 500)] = cleanList(v[s], TOPIC_TPL, function (t) { t.st = intIn(t.st, 0, 3); }); }); n.topics = m;
+        break;
+      case "tipShift": if (typeof v === "number" && isFinite(v)) n.tipShift = Math.max(0, Math.floor(v)); break;
+      default: if (typeof v === "number" && isFinite(v) && typeof b[k] === "number") n[k] = v;
+    }
+  });
+  return n;
 }
 var UI = { view: "home", topicSub: null, trend: null, tool: "pct", addDay: -1, sel: null, flash: null, flip: false };
 function examIso() { var e = S.prefs.examJ; return jToIso(e[0], e[1], e[2]); }
@@ -1178,7 +1284,7 @@ function loadDemo(keepProfile) {
   S.tools = { w: 60, region: 2, kT: 0, sT: 0, rank: 1500 };
   genPlan();
   var tdx = dayIdx(t0); for (var pd = 0; pd < tdx; pd++) S.plan.days[pd].forEach(function (b) { if (R() < 0.75) b.done = true; });
-  S.demo = true;
+  S.demo = true; S.demoAt = Date.now();
 }
 
 /* ---------- shared UI bits ---------- */
@@ -1214,7 +1320,7 @@ function renderDash() {
   var tp = Math.round((done / planned) * 100);
   $("#dash-today").innerHTML = '<div class="x-card__top"><h3>برنامه امروز</h3><button class="x-b x-b--primary x-b--sm" type="button" data-act="focus-open">شروع تمرکز</button></div>' +
     '<div class="x-row" style="gap:16px;align-items:center">' + ring(tp, 104, fa(tp) + "٪", "از هدف امروز") + '<div class="x-list__main"><b>' + hm(done) + " خواندی</b><small>هدف امروز " + hm(planned) + " · فاز " + phase() + "</small></div></div>" +
-    (tb.length ? '<ul class="x-list">' + tb.map(function (b) { return '<li><label class="x-check" style="flex:1"><input type="checkbox" data-act="blk-done" data-id="' + b.id + '"' + (b.done ? " checked" : "") + ' /> <span><b>' + esc(blkTitle(b)) + "</b> <small class=\"x-muted\">" + KIND[b.kind] + " · " + fa(b.min) + " دقیقه</small></span></label></li>"; }).join("") + "</ul>" : empty("امروز برنامه‌ای نداری", "از تب برنامه یک برنامه هفتگی بساز."));
+    (tb.length ? '<ul class="x-list">' + tb.map(function (b) { return '<li><label class="x-check" style="flex:1"><input type="checkbox" data-act="blk-done" data-id="' + esc(b.id) + '"' + (b.done ? " checked" : "") + ' /> <span><b>' + esc(blkTitle(b)) + "</b> <small class=\"x-muted\">" + esc(KIND[b.kind]) + " · " + fa(b.min) + " دقیقه</small></span></label></li>"; }).join("") + "</ul>" : empty("امروز برنامه‌ای نداری", "از تب برنامه یک برنامه هفتگی بساز."));
   var i = (Math.floor(Date.now() / 864e5) + S.tipShift) % TIPS.length;
   $("#dash-tip").innerHTML = '<p class="x-muted">نکته روز · ' + fa(i + 1) + " از " + fa(TIPS.length) + '</p><p style="font:var(--type-heading);line-height:1.6">' + TIPS[i] + '</p><button class="x-b x-b--sm" type="button" data-act="tip">نکته بعدی</button>';
   var labels = [], data = [], wk = 0;
@@ -1233,7 +1339,7 @@ function renderDash() {
 }
 function reviewList(rv) {
   var t = today();
-  return '<ul class="x-list">' + rv.map(function (r) { var late = diffDays(r.due, t); return '<li><span class="x-list__main"><b>' + esc(r.topic) + '</b><small>' + esc(r.sub) + " · مرور روز " + fa(r.k) + (late > 0 ? " · " + fa(late) + " روز عقب" : "") + '</small></span><button class="x-b x-b--sm" type="button" data-act="rev-later" data-id="' + r.id + '">فردا</button><button class="x-b x-b--soft x-b--sm" type="button" data-act="rev-done" data-id="' + r.id + '">مرور شد</button></li>'; }).join("") + "</ul>";
+  return '<ul class="x-list">' + rv.map(function (r) { var late = diffDays(r.due, t); return '<li><span class="x-list__main"><b>' + esc(r.topic) + '</b><small>' + esc(r.sub) + " · مرور روز " + fa(r.k) + (late > 0 ? " · " + fa(late) + " روز عقب" : "") + '</small></span><button class="x-b x-b--sm" type="button" data-act="rev-later" data-id="' + esc(r.id) + '">فردا</button><button class="x-b x-b--soft x-b--sm" type="button" data-act="rev-done" data-id="' + esc(r.id) + '">مرور شد</button></li>'; }).join("") + "</ul>";
 }
 
 /* ---------- planner ---------- */
@@ -1242,15 +1348,15 @@ function renderPlan() {
   var tot = 0; p.days.forEach(function (d) { d.forEach(function (b) { tot += b.min; }); });
   $("#plan-sub").textContent = "هفته " + jShort(p.week) + " تا " + jShort(addDays(p.week, 6)) + " · " + hrs(tot) + " ساعت · اجرا تا امروز " + fa(Math.round(planPct(p, t))) + "٪";
   $("#plan-phase").innerHTML = '<div class="x-card"><div class="x-card__top"><h3>فاز ' + ph + '</h3><span class="x-tag x-tag--brand">' + fa(Math.max(0, daysLeft())) + " روز مانده</span></div><p class=\"x-muted\">" + PHASE_TXT[ph] + " اختصاصی‌ها وزن بیشتری دارند، پنجشنبه سبک‌تر است و جمعه آزمون جامع و تحلیل.</p>" + (p.phase !== ph ? '<p><span class="x-tag x-tag--amber">فاز عوض شده؛ برنامه را دوباره بساز</span></p>' : "") + "</div>";
-  $("#plan-late").innerHTML = late.length ? '<div class="x-card"><div class="x-card__top"><h3>عقب‌افتاده‌ها <span class="x-tag x-tag--bad">' + fa(late.length) + '</span></h3><button class="x-b x-b--primary x-b--sm" type="button" data-act="catchup">پخش در روزهای باقی‌مانده</button></div><ul class="x-list">' + late.map(function (x) { return '<li><span class="x-list__main"><b>' + esc(blkTitle(x.b)) + "</b><small>" + DAYS[x.d] + " · " + KIND[x.b.kind] + " · " + fa(x.b.min) + ' دقیقه</small></span><button class="x-b x-b--sm" type="button" data-act="late-today" data-id="' + x.b.id + '">به امروز</button></li>'; }).join("") + "</ul></div>" : "";
+  $("#plan-late").innerHTML = late.length ? '<div class="x-card"><div class="x-card__top"><h3>عقب‌افتاده‌ها <span class="x-tag x-tag--bad">' + fa(late.length) + '</span></h3><button class="x-b x-b--primary x-b--sm" type="button" data-act="catchup">پخش در روزهای باقی‌مانده</button></div><ul class="x-list">' + late.map(function (x) { return '<li><span class="x-list__main"><b>' + esc(blkTitle(x.b)) + "</b><small>" + DAYS[x.d] + " · " + esc(KIND[x.b.kind]) + " · " + fa(x.b.min) + ' دقیقه</small></span><button class="x-b x-b--sm" type="button" data-act="late-today" data-id="' + esc(x.b.id) + '">به امروز</button></li>'; }).join("") + "</ul></div>" : "";
   $("#plan-week").innerHTML = p.days.map(function (day, d) {
     var start = 8 * 60, sum = 0;
     var blocks = day.map(function (b) {
       var from = start; start += b.min + 10; sum += b.min;
       var s = subById(b.sub);
-      return '<div class="x-blk' + (b.done ? " is-done" : "") + (UI.sel === b.id ? " is-sel" : "") + '" data-k="' + b.kind + '" data-id="' + b.id + '"><button class="x-handle" type="button" data-drag="' + b.id + '" aria-label="جابه‌جایی ' + esc(blkTitle(b)) + '">⠿</button><span class="x-blk__t"><b>' + esc(blkTitle(b)) + "</b><small>" + fa(pad(Math.floor(from / 60))) + ":" + fa(pad(from % 60)) + " · " + fa(b.min) + "′ · " + KIND[b.kind] + (b.late ? " · از " + b.late : "") + (s && s.sp && b.kind === "study" ? " · اختصاصی" : "") + '</small></span><span class="x-row" style="gap:2px"><input type="checkbox" data-act="blk-done" data-id="' + b.id + '"' + (b.done ? " checked" : "") + ' aria-label="انجام شد" /><button class="x-handle" type="button" data-act="blk-del" data-id="' + b.id + '" aria-label="حذف بلوک" style="width:30px">✕</button></span></div>';
+      return '<div class="x-blk' + (b.done ? " is-done" : "") + (UI.sel === b.id ? " is-sel" : "") + '" data-k="' + esc(b.kind) + '" data-id="' + esc(b.id) + '"><button class="x-handle" type="button" data-drag="' + esc(b.id) + '" aria-label="جابه‌جایی ' + esc(blkTitle(b)) + '">⠿</button><span class="x-blk__t"><b>' + esc(blkTitle(b)) + "</b><small>" + fa(pad(Math.floor(from / 60))) + ":" + fa(pad(from % 60)) + " · " + fa(b.min) + "′ · " + esc(KIND[b.kind]) + (b.late ? " · از " + esc(b.late) : "") + (s && s.sp && b.kind === "study" ? " · اختصاصی" : "") + '</small></span><span class="x-row" style="gap:2px"><input type="checkbox" data-act="blk-done" data-id="' + esc(b.id) + '"' + (b.done ? " checked" : "") + ' aria-label="انجام شد" /><button class="x-handle" type="button" data-act="blk-del" data-id="' + esc(b.id) + '" aria-label="حذف بلوک" style="width:30px">✕</button></span></div>';
     }).join("");
-    var add = UI.addDay === d ? '<form class="x-form" data-form="addblk" data-day="' + d + '" style="grid-template-columns:1fr 1fr"><label class="x-field x-field--wide"><span>درس</span><select name="sub"><option value="">بدون درس</option>' + subOptions() + '</select></label><label class="x-field"><span>نوع</span><select name="kind">' + Object.keys(KIND).map(function (k) { return '<option value="' + k + '">' + KIND[k] + "</option>"; }).join("") + '</select></label><label class="x-field"><span>دقیقه</span><input name="min" inputmode="numeric" value="60" /></label><button class="x-b x-b--primary x-b--sm" type="submit">افزودن</button><button class="x-b x-b--sm" type="button" data-act="add-blk" data-day="-1">انصراف</button></form>' : '<button class="x-b x-b--sm" type="button" data-act="add-blk" data-day="' + d + '">+ بلوک</button>';
+    var add = UI.addDay === d ? '<form class="x-form" data-form="addblk" data-day="' + d + '" style="grid-template-columns:1fr 1fr"><label class="x-field x-field--wide"><span>درس</span><select name="sub"><option value="">بدون درس</option>' + subOptions() + '</select></label><label class="x-field"><span>نوع</span><select name="kind">' + Object.keys(KIND).map(function (k) { return '<option value="' + esc(k) + '">' + esc(KIND[k]) + "</option>"; }).join("") + '</select></label><label class="x-field"><span>دقیقه</span><input name="min" inputmode="numeric" value="60" /></label><button class="x-b x-b--primary x-b--sm" type="submit">افزودن</button><button class="x-b x-b--sm" type="button" data-act="add-blk" data-day="-1">انصراف</button></form>' : '<button class="x-b x-b--sm" type="button" data-act="add-blk" data-day="' + d + '">+ بلوک</button>';
     return '<div class="x-day' + (d === t ? " is-today" : "") + '" data-day="' + d + '" ' + (UI.sel ? 'data-act="drop-day" data-d="' + d + '"' : "") + '><div class="x-day__head"><b>' + DAYS[d] + (d === t ? ' <span class="x-tag x-tag--brand">امروز</span>' : "") + (d === 5 ? ' <span class="x-tag">سبک</span>' : "") + '</b><span class="x-muted">' + jShort(addDays(p.week, d)) + " · " + hrs(sum) + "س</span></div>" + (blocks || '<p class="x-muted">روز خالی؛ بلوک را اینجا رها کن.</p>') + add + "</div>";
   }).join("");
   var wk = $("#plan-week"), cur = wk.querySelector(".is-today"); if (cur && !renderPlan.did) { renderPlan.did = 1; wk.scrollLeft = cur.offsetLeft - wk.offsetLeft - (wk.clientWidth - cur.offsetWidth) + 16; cur.scrollIntoView({ inline: "start", block: "nearest" }); window.scrollTo(0, 0); }
@@ -1361,7 +1467,7 @@ function renderStudy() {
 function renderSessions() {
   var l = S.sessions.slice().sort(function (a, b) { return a.d === b.d ? b.h - a.h : a.d < b.d ? 1 : -1; }).slice(0, 15);
   var el = $("#sess-list"); if (!el) return;
-  el.innerHTML = l.length ? l.map(function (s) { return '<li><span class="x-list__main"><b>' + esc(s.sub || "بدون درس") + (s.topic ? " · " + esc(s.topic) : "") + "</b><small>" + jShort(s.d) + " · ساعت " + fa(s.h) + " · " + (s.tests ? fa(s.tests) + " تست، " + fa(s.correct) + " درست · " : "") + ({ timer: "تایمر", plan: "برنامه", manual: "دستی", demo: "نمونه", quiz: "آزمونک" }[s.src] || "") + '</small></span><b>' + fa(s.min) + '′</b><button class="x-handle" type="button" data-act="sess-del" data-id="' + s.id + '" aria-label="حذف جلسه">✕</button></li>'; }).join("") : '<li style="display:block">' + empty("هنوز جلسه‌ای ثبت نشده", "تایمر را روشن کن یا یک جلسه دستی ثبت کن.") + "</li>";
+  el.innerHTML = l.length ? l.map(function (s) { return '<li><span class="x-list__main"><b>' + esc(s.sub || "بدون درس") + (s.topic ? " · " + esc(s.topic) : "") + "</b><small>" + jShort(s.d) + " · ساعت " + fa(s.h) + " · " + (s.tests ? fa(s.tests) + " تست، " + fa(s.correct) + " درست · " : "") + ({ timer: "تایمر", plan: "برنامه", manual: "دستی", demo: "نمونه", quiz: "آزمونک" }[s.src] || "") + '</small></span><b>' + fa(s.min) + '′</b><button class="x-handle" type="button" data-act="sess-del" data-id="' + esc(s.id) + '" aria-label="حذف جلسه">✕</button></li>'; }).join("") : '<li style="display:block">' + empty("هنوز جلسه‌ای ثبت نشده", "تایمر را روشن کن یا یک جلسه دستی ثبت کن.") + "</li>";
 }
 
 /* ---------- tests ---------- */
@@ -1399,12 +1505,12 @@ function testAnalysis() {
 function renderTests() {
   renderTestForm(); var ts = testsSorted();
   var an = testAnalysis();
-  $("#test-analysis").innerHTML = '<h3>تحلیل خودکار</h3>' + (an.length ? '<ul class="x-list">' + an.map(function (a) { return '<li><span class="x-tag ' + (a[0] === "bad" ? "x-tag--bad" : a[0] === "good" ? "x-tag--good" : "x-tag--brand") + '">' + (a[0] === "bad" ? "هشدار" : a[0] === "good" ? "رشد" : "خلاصه") + '</span><span class="x-list__main">' + a[1] + "</span></li>"; }).join("") + "</ul>" : empty("هنوز آزمونی ثبت نشده", "با ثبت دو آزمون، روند و افت و رشد هر درس را تحلیل می‌کنم."));
+  $("#test-analysis").innerHTML = '<h3>تحلیل خودکار</h3>' + (an.length ? '<ul class="x-list">' + an.map(function (a) { return '<li><span class="x-tag ' + (a[0] === "bad" ? "x-tag--bad" : a[0] === "good" ? "x-tag--good" : "x-tag--brand") + '">' + (a[0] === "bad" ? "هشدار" : a[0] === "good" ? "رشد" : "خلاصه") + '</span><span class="x-list__main">' + esc(a[1]) + "</span></li>"; }).join("") + "</ul>" : empty("هنوز آزمونی ثبت نشده", "با ثبت دو آزمون، روند و افت و رشد هر درس را تحلیل می‌کنم."));
   if (!UI.trend) { var lt = lastTest(); UI.trend = lt ? subs().map(function (s) { return { id: s.id, p: testPct(lt, s.id) }; }).filter(function (x) { return x.p !== null; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 3).map(function (x) { return x.id; }) : []; }
   $("#trend-subs").innerHTML = subs().map(function (s) { return '<button type="button" data-act="trend" data-s="' + esc(s.id) + '" aria-pressed="' + (UI.trend.indexOf(s.id) >= 0) + '">' + esc(s.id) + "</button>"; }).join("");
   chart("ch-trend", { type: "line", data: { labels: ts.map(function (t) { return t.name; }), datasets: UI.trend.map(function (id) { return { label: id, data: ts.map(function (t) { var p = testPct(t, id); return p === null ? null : Math.round(p * 10) / 10; }), borderColor: subColor(id), backgroundColor: subColor(id), pointRadius: 3, spanGaps: true }; }) }, options: { scales: { y: { ticks: { callback: function (v) { return fa(v) + "٪"; } } } }, plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ": " + pctTxt(c.raw); } } } } } });
   $("#test-list").innerHTML = ts.length ? ts.slice().reverse().map(function (t) {
-    return '<details class="x-acc"><summary><span>' + esc(t.name) + ' <small class="x-muted">' + jShort(t.d) + " · میانگین " + pctTxt(testAvg(t)) + "</small></span></summary><div>" + subs().map(function (s) { var r = t.subs[s.id]; if (!r) return ""; var p = pctOf(r.n, r.c, r.w); return '<p style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--stroke-secondary)"><span>' + esc(s.id) + ' <small>' + fa(r.n) + " سؤال · " + fa(r.c) + " درست · " + fa(r.w) + " غلط · " + fa(r.n - r.c - r.w) + ' نزده</small></span><b style="color:var(--text-primary)">' + pctTxt(p) + "</b></p>"; }).join("") + '<div class="x-row" style="margin-top:10px"><button class="x-b x-b--danger x-b--sm" type="button" data-act="test-del" data-id="' + t.id + '">حذف این آزمون</button></div></div></details>';
+    return '<details class="x-acc"><summary><span>' + esc(t.name) + ' <small class="x-muted">' + jShort(t.d) + " · میانگین " + pctTxt(testAvg(t)) + "</small></span></summary><div>" + subs().map(function (s) { var r = t.subs[s.id]; if (!r) return ""; var p = pctOf(r.n, r.c, r.w); return '<p style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--stroke-secondary)"><span>' + esc(s.id) + ' <small>' + fa(r.n) + " سؤال · " + fa(r.c) + " درست · " + fa(r.w) + " غلط · " + fa(r.n - r.c - r.w) + ' نزده</small></span><b style="color:var(--text-primary)">' + pctTxt(p) + "</b></p>"; }).join("") + '<div class="x-row" style="margin-top:10px"><button class="x-b x-b--danger x-b--sm" type="button" data-act="test-del" data-id="' + esc(t.id) + '">حذف این آزمون</button></div></div></details>';
   }).join("") : empty("کارنامه‌ای نداری", "دکمه «ثبت آزمون جدید» را بزن.");
 }
 
@@ -1415,7 +1521,7 @@ function renderTopics() {
   $("#topic-rings").innerHTML = list.map(function (s) { var p = topicPct(s.id); return '<button type="button" class="x-card" data-act="topic-sub" data-s="' + esc(s.id) + '" style="border:0;cursor:pointer;display:grid;justify-items:center;gap:8px;color:inherit;font:inherit;' + (UI.topicSub === s.id ? "box-shadow:inset 0 0 0 2px var(--x-indigo-fill)" : "") + '" aria-pressed="' + (UI.topicSub === s.id) + '">' + ring(p, 84, fa(Math.round(p)) + "٪", "", !s.sp) + '<b style="font:var(--type-label)">' + esc(s.id) + "</b></button>"; }).join("");
   var s = subById(UI.topicSub), ts = S.topics[s.id] || [], counts = [0, 0, 0, 0]; ts.forEach(function (t) { counts[t.st]++; });
   $("#topic-detail").innerHTML = '<div class="x-card__top"><h3>' + esc(s.name) + '</h3><span class="x-row">' + chips(STATUS.map(function (n, i) { return [n + " " + fa(counts[i]), i === 0 ? "x-tag--bad" : i === 3 ? "x-tag--good" : ""]; })) + "</span></div>" +
-    (ts.length ? '<ul class="x-list">' + ts.map(function (t) { return '<li style="flex-wrap:wrap"><span class="x-list__main"><b>' + esc(t.name) + '</b></span><span class="x-seg" role="group" aria-label="وضعیت ' + esc(t.name) + '">' + STATUS.map(function (n, i) { return '<button type="button" data-act="topic-st" data-id="' + t.id + '" data-st="' + i + '" aria-pressed="' + (t.st === i) + '">' + n + "</button>"; }).join("") + '</span><button class="x-handle" type="button" data-act="topic-del" data-id="' + t.id + '" aria-label="حذف مبحث">✕</button></li>'; }).join("") + "</ul>" : empty("مبحثی نداری", "اسم فصل‌ها یا مبحث‌ها را اضافه کن.")) +
+    (ts.length ? '<ul class="x-list">' + ts.map(function (t) { return '<li style="flex-wrap:wrap"><span class="x-list__main"><b>' + esc(t.name) + '</b></span><span class="x-seg" role="group" aria-label="وضعیت ' + esc(t.name) + '">' + STATUS.map(function (n, i) { return '<button type="button" data-act="topic-st" data-id="' + esc(t.id) + '" data-st="' + i + '" aria-pressed="' + (t.st === i) + '">' + n + "</button>"; }).join("") + '</span><button class="x-handle" type="button" data-act="topic-del" data-id="' + esc(t.id) + '" aria-label="حذف مبحث">✕</button></li>'; }).join("") + "</ul>" : empty("مبحثی نداری", "اسم فصل‌ها یا مبحث‌ها را اضافه کن.")) +
     '<form class="x-row" data-form="topic"><input class="x-in" name="name" placeholder="مبحث جدید، مثلاً «الکتروشیمی»" style="flex:1;min-width:180px" required aria-label="نام مبحث جدید" /><button class="x-b x-b--primary" type="submit">افزودن</button></form>';
 }
 
@@ -1438,11 +1544,11 @@ function renderErrors() {
   $("#err-form").innerHTML = '<label class="x-field"><span>درس</span><select name="sub" data-act-change="err-sub">' + subOptions() + '</select></label><label class="x-field"><span>مبحث</span><input name="topic" list="dl-err" /></label>' + topicList("err") + '<label class="x-field"><span>منبع</span><input name="src" list="dl-src" placeholder="مثلاً قلم‌چی ۵، سؤال ۱۲" /></label><datalist id="dl-src"><option value="قلم‌چی"><option value="گزینه‌دو"><option value="سنجش"><option value="خیلی سبز"><option value="مهروماه"><option value="کنکور سال قبل"></datalist><label class="x-field"><span>نوع اشتباه</span><select name="type">' + ERR_TYPES.map(function (t) { return "<option>" + t + "</option>"; }).join("") + '</select></label><label class="x-field x-field--wide"><span>نکته‌ای که باید یادت بماند</span><input name="note" /></label><button class="x-b x-b--primary" type="submit">ثبت</button>';
   fillTopicDl($("#dl-err"), subs()[0].id);
   var due = dueErrors();
-  $("#err-due").innerHTML = '<div class="x-card__top"><h3>حل دوباره امروز</h3><span class="x-tag x-tag--amber">' + fa(due.length) + "</span></div>" + (due.length ? '<ul class="x-list">' + due.map(function (e) { return '<li style="flex-wrap:wrap"><span class="x-list__main"><b>' + esc(e.sub) + (e.topic ? " · " + esc(e.topic) : "") + "</b><small>" + esc(e.src || "") + " · " + e.type + " · نوبت " + fa(e.stage + 1) + " از ۳" + (e.note ? " · " + esc(e.note) : "") + '</small></span><button class="x-b x-b--sm" type="button" data-act="err-again" data-id="' + e.id + '">باز غلط زدم</button><button class="x-b x-b--soft x-b--sm" type="button" data-act="err-ok" data-id="' + e.id + '">درست حل کردم</button></li>'; }).join("") + "</ul>" : empty("امروز تستی برای حل دوباره نداری", "تست‌های غلط ثبت‌شده در روز ۳، ۱۰ و ۳۰ برمی‌گردند."));
+  $("#err-due").innerHTML = '<div class="x-card__top"><h3>حل دوباره امروز</h3><span class="x-tag x-tag--amber">' + fa(due.length) + "</span></div>" + (due.length ? '<ul class="x-list">' + due.map(function (e) { return '<li style="flex-wrap:wrap"><span class="x-list__main"><b>' + esc(e.sub) + (e.topic ? " · " + esc(e.topic) : "") + "</b><small>" + esc(e.src || "") + " · " + esc(e.type) + " · نوبت " + fa(e.stage + 1) + " از ۳" + (e.note ? " · " + esc(e.note) : "") + '</small></span><button class="x-b x-b--sm" type="button" data-act="err-again" data-id="' + esc(e.id) + '">باز غلط زدم</button><button class="x-b x-b--soft x-b--sm" type="button" data-act="err-ok" data-id="' + esc(e.id) + '">درست حل کردم</button></li>'; }).join("") + "</ul>" : empty("امروز تستی برای حل دوباره نداری", "تست‌های غلط ثبت‌شده در روز ۳، ۱۰ و ۳۰ برمی‌گردند."));
   var list = subs().filter(function (s) { return S.errors.some(function (e) { return e.sub === s.id; }); });
   chart("ch-err", { type: "bar", data: { labels: list.map(function (s) { return s.id; }), datasets: ERR_TYPES.map(function (t, i) { return { label: t, data: list.map(function (s) { return S.errors.filter(function (e) { return e.sub === s.id && e.type === t; }).length; }), backgroundColor: "var(--chart-" + (i + 1) + ")" }; }) }, options: { indexAxis: "y", scales: { x: { stacked: true, ticks: { stepSize: 1 } }, y: { stacked: true } } } });
   var all = S.errors.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
-  $("#err-list").innerHTML = all.length ? '<ul class="x-list">' + all.slice(0, 40).map(function (e) { return '<li><span class="x-list__main"><b>' + esc(e.sub) + (e.topic ? " · " + esc(e.topic) : "") + "</b><small>" + jShort(e.d) + " · " + esc(e.src || "") + " · " + (e.solved ? "حل شد" : "حل دوباره " + jShort(e.due)) + (e.note ? " · " + esc(e.note) : "") + '</small></span><span class="x-tag' + (e.type === "بی‌دقتی" ? " x-tag--amber" : e.type === "مفهومی" ? " x-tag--bad" : "") + '">' + e.type + '</span><button class="x-handle" type="button" data-act="err-del" data-id="' + e.id + '" aria-label="حذف">✕</button></li>'; }).join("") + "</ul>" : empty("دفتر اشتباهاتت خالی است", "بعد از هر آزمون، تست‌های غلط و نزده را اینجا ثبت کن.");
+  $("#err-list").innerHTML = all.length ? '<ul class="x-list">' + all.slice(0, 40).map(function (e) { return '<li><span class="x-list__main"><b>' + esc(e.sub) + (e.topic ? " · " + esc(e.topic) : "") + "</b><small>" + jShort(e.d) + " · " + esc(e.src || "") + " · " + (e.solved ? "حل شد" : "حل دوباره " + jShort(e.due)) + (e.note ? " · " + esc(e.note) : "") + '</small></span><span class="x-tag' + (e.type === "بی‌دقتی" ? " x-tag--amber" : e.type === "مفهومی" ? " x-tag--bad" : "") + '">' + esc(e.type) + '</span><button class="x-handle" type="button" data-act="err-del" data-id="' + esc(e.id) + '" aria-label="حذف">✕</button></li>'; }).join("") + "</ul>" : empty("دفتر اشتباهاتت خالی است", "بعد از هر آزمون، تست‌های غلط و نزده را اینجا ثبت کن.");
 }
 
 /* ---------- tools ---------- */
@@ -1469,19 +1575,19 @@ function renderTools() {
     calcTaraz();
   } else if (UI.tool === "rank") {
     var kT = tl.kT || konkurTaraz(pm) || 5000, sT = tl.sT || g.t || 6000;
-    P.innerHTML = '<h3>تخمین رتبه <span class="x-tag x-tag--amber">تقریبی</span></h3><form id="rank-form" class="x-form"><label class="x-field"><span>گروه</span><input value="' + GROUPS[S.profile.group].name + '" disabled /></label><label class="x-field"><span>سهمیه</span><select name="region"><option value="1">منطقه ۱</option><option value="2">منطقه ۲</option><option value="3">منطقه ۳</option></select></label><label class="x-field"><span>تراز کل آزمون</span><input name="kT" inputmode="numeric" value="' + kT + '" /></label><label class="x-field"><span>تراز سوابق تحصیلی</span><input name="sT" inputmode="numeric" value="' + sT + '" /></label><label class="x-field x-field--wide"><span>سهم سوابق تحصیلی: <b id="w-out">' + fa(tl.w) + '٪</b></span><input type="range" name="w" min="0" max="100" step="5" value="' + tl.w + '" /></label></form><div id="rank-out"></div><p class="x-muted">تراز آزمون از آخرین کارنامه و تراز سوابق از ابزار «معدل نهایی» پر شده است.</p>' + DISC;
+    P.innerHTML = '<h3>تخمین رتبه <span class="x-tag x-tag--amber">تقریبی</span></h3><form id="rank-form" class="x-form"><label class="x-field"><span>گروه</span><input value="' + GROUPS[S.profile.group].name + '" disabled /></label><label class="x-field"><span>سهمیه</span><select name="region"><option value="1">منطقه ۱</option><option value="2">منطقه ۲</option><option value="3">منطقه ۳</option></select></label><label class="x-field"><span>تراز کل آزمون</span><input name="kT" inputmode="numeric" value="' + esc(kT) + '" /></label><label class="x-field"><span>تراز سوابق تحصیلی</span><input name="sT" inputmode="numeric" value="' + esc(sT) + '" /></label><label class="x-field x-field--wide"><span>سهم سوابق تحصیلی: <b id="w-out">' + esc(fa(tl.w)) + '٪</b></span><input type="range" name="w" min="0" max="100" step="5" value="' + esc(tl.w) + '" /></label></form><div id="rank-out"></div><p class="x-muted">تراز آزمون از آخرین کارنامه و تراز سوابق از ابزار «معدل نهایی» پر شده است.</p>' + DISC;
     $("#rank-form").region.value = String(tl.region || S.profile.region || 2); calcRank();
   } else if (UI.tool === "gpa") {
-    P.innerHTML = '<h3>معدل نهایی و تراز سوابق</h3><p class="x-muted">نمره امتحان نهایی هر درس (از ۲۰). واحدها تقریبی‌اند: اختصاصی ۳، عمومی ۲.</p><form id="gpa-form"><label class="x-field"><span>وزن پایه دوازدهم: <b id="w12-out">' + fa(S.gpa.w12) + '٪</b> (یازدهم ' + fa(100 - S.gpa.w12) + '٪)</span><input type="range" name="w12" min="0" max="100" step="5" value="' + S.gpa.w12 + '" /></label><div class="x-grid" style="margin-top:12px">' + ["11", "12"].map(function (gr) { return '<div><b style="font:var(--type-label)">پایه ' + GRADES[gr] + '</b><div class="x-subrows" style="margin-top:8px">' + finals().filter(function (f) { return f.g === gr; }).map(function (f) { var v = S.gpa.g[f.id]; return '<div class="x-subrow" style="grid-template-columns:1fr 90px"><span>' + esc(f.sub.id) + ' <small class="x-muted">' + fa(f.u) + ' واحد</small></span><input class="x-in" name="' + esc(f.id) + '" inputmode="decimal" value="' + (v === undefined ? "" : v) + '" aria-label="نمره ' + esc(f.sub.id) + " پایه " + GRADES[gr] + '" /></div>'; }).join("") + "</div></div>"; }).join("") + '</div></form><div id="gpa-out" style="margin-top:14px"></div>' + DISC;
+    P.innerHTML = '<h3>معدل نهایی و تراز سوابق</h3><p class="x-muted">نمره امتحان نهایی هر درس (از ۲۰). واحدها تقریبی‌اند: اختصاصی ۳، عمومی ۲.</p><form id="gpa-form"><label class="x-field"><span>وزن پایه دوازدهم: <b id="w12-out">' + fa(S.gpa.w12) + '٪</b> (یازدهم ' + fa(100 - S.gpa.w12) + '٪)</span><input type="range" name="w12" min="0" max="100" step="5" value="' + S.gpa.w12 + '" /></label><div class="x-grid" style="margin-top:12px">' + ["11", "12"].map(function (gr) { return '<div><b style="font:var(--type-label)">پایه ' + GRADES[gr] + '</b><div class="x-subrows" style="margin-top:8px">' + finals().filter(function (f) { return f.g === gr; }).map(function (f) { var v = S.gpa.g[f.id]; return '<div class="x-subrow" style="grid-template-columns:1fr 90px"><span>' + esc(f.sub.id) + ' <small class="x-muted">' + fa(f.u) + ' واحد</small></span><input class="x-in" name="' + esc(f.id) + '" inputmode="decimal" value="' + (v === undefined ? "" : esc(v)) + '" aria-label="نمره ' + esc(f.sub.id) + " پایه " + GRADES[gr] + '" /></div>'; }).join("") + "</div></div>"; }).join("") + '</div></form><div id="gpa-out" style="margin-top:14px"></div>' + DISC;
     calcGpa();
   } else {
-    P.innerHTML = '<h3>هدف‌گذاری معکوس</h3><p class="x-muted">رتبه هدفت را بگو؛ می‌گویم هر درس به چند درصد برسد. سهم بیشتر رشد را به درس‌های پرضریب و ضعیف‌تر می‌دهم.</p><form id="goal-form" class="x-form"><label class="x-field"><span>رتبه هدف در سهمیه</span><input name="rank" inputmode="numeric" value="' + (tl.rank || 1500) + '" /></label><label class="x-field"><span>سهمیه</span><select name="region"><option value="1">منطقه ۱</option><option value="2">منطقه ۲</option><option value="3">منطقه ۳</option></select></label><label class="x-field"><span>یا تراز هدف آزمون</span><input name="tt" inputmode="numeric" placeholder="اختیاری" /></label></form><div id="goal-out"></div>' + DISC;
+    P.innerHTML = '<h3>هدف‌گذاری معکوس</h3><p class="x-muted">رتبه هدفت را بگو؛ می‌گویم هر درس به چند درصد برسد. سهم بیشتر رشد را به درس‌های پرضریب و ضعیف‌تر می‌دهم.</p><form id="goal-form" class="x-form"><label class="x-field"><span>رتبه هدف در سهمیه</span><input name="rank" inputmode="numeric" value="' + esc(tl.rank || 1500) + '" /></label><label class="x-field"><span>سهمیه</span><select name="region"><option value="1">منطقه ۱</option><option value="2">منطقه ۲</option><option value="3">منطقه ۳</option></select></label><label class="x-field"><span>یا تراز هدف آزمون</span><input name="tt" inputmode="numeric" placeholder="اختیاری" /></label></form><div id="goal-out"></div>' + DISC;
     $("#goal-form").region.value = String(tl.region || 2); calcGoal();
   }
 }
 function calcPct() { var f = $("#pct-form"); if (!f) return; var n = num(f.n.value), c = num(f.c.value), w = num(f.w.value); var o = $("#pct-out"); if (c + w > n || n <= 0) { o.innerHTML = empty("عددها را چک کن", "درست + غلط نمی‌تواند از کل سؤال‌ها بیشتر باشد."); return; } var p = pctOf(n, c, w), raw = (c / n) * 100; o.innerHTML = '<div class="x-kpis"><div class="x-kpi"><b>' + pctTxt(p) + '</b><span>درصد با نمره منفی</span></div><div class="x-kpi"><b>' + pctTxt(raw) + '</b><span>بدون نمره منفی</span></div><div class="x-kpi"><b>' + fa(n - c - w) + '</b><span>نزده</span></div><div class="x-kpi"><b>−' + pctTxt(raw - p) + '</b><span>هزینه غلط‌ها</span></div></div><p class="x-muted">' + (w >= 3 ? "هر سه غلط یعنی یک درست از دست رفته؛ اگر " + fa(w) + " غلط را نزده بودی، " + pctTxt(raw) + " می‌گرفتی." : "غلط‌هایت کم است؛ اگر روی چند سؤال دیگر مطمئن‌تر باشی، می‌توانی ریسک کنی.") + "</p>"; }
 function readMap(form) { var m = {}; subs().forEach(function (s) { var el = form.elements[s.id]; if (el && el.value !== "") m[s.id] = clamp(num(el.value), -33.4, 100); }); return m; }
-function calcTaraz() { var f = $("#taraz-form"); if (!f) return; var m = readMap(f); subs().forEach(function (s) { var o = f.querySelector('[data-tz="' + s.id + '"]'); if (o) o.textContent = m[s.id] === undefined ? "—" : fa(Math.round(taraz(s, m[s.id]))); }); var k = konkurTaraz(m); $("#taraz-out").innerHTML = k ? '<div class="x-kpis" style="margin-top:14px"><div class="x-kpi"><b>' + fa(k) + '</b><span>تراز کل تقریبی (وزنی با ضرایب)</span></div></div><div class="x-row" style="margin-top:10px"><button class="x-b x-b--soft" type="button" data-act="use-taraz" data-v="' + k + '">استفاده در تخمین رتبه</button></div>' : ""; }
+function calcTaraz() { var f = $("#taraz-form"); if (!f) return; var m = readMap(f); subs().forEach(function (s) { var o = f.querySelector('[data-tz="' + cssEsc(s.id) + '"]'); if (o) o.textContent = m[s.id] === undefined ? "—" : fa(Math.round(taraz(s, m[s.id]))); }); var k = konkurTaraz(m); $("#taraz-out").innerHTML = k ? '<div class="x-kpis" style="margin-top:14px"><div class="x-kpi"><b>' + fa(k) + '</b><span>تراز کل تقریبی (وزنی با ضرایب)</span></div></div><div class="x-row" style="margin-top:10px"><button class="x-b x-b--soft" type="button" data-act="use-taraz" data-v="' + k + '">استفاده در تخمین رتبه</button></div>' : ""; }
 function calcRank() { var f = $("#rank-form"); if (!f) return; var w = num(f.w.value) / 100, kT = num(f.kT.value, 5000), sT = num(f.sT.value, 5000), reg = +f.region.value; S.tools.w = Math.round(w * 100); S.tools.region = reg; S.tools.kT = kT; S.tools.sT = sT; $("#w-out").textContent = fa(Math.round(w * 100)) + "٪"; var T = Math.round(kT * (1 - w) + sT * w), r = rankFrom(T, reg); $("#rank-out").innerHTML = '<div class="x-kpis" style="margin-top:6px"><div class="x-kpi"><b>' + fa(T) + '</b><span>نمره کل ترکیبی</span></div><div class="x-kpi"><b style="font-size:22px">' + rangeTxt(r.reg) + '</b><span>رتبه تقریبی در سهمیه منطقه ' + fa(reg) + '</span></div><div class="x-kpi"><b style="font-size:22px">' + rangeTxt(r.nat) + '</b><span>رتبه کشوری تقریبی از حدود ' + fa(GROUPS[S.profile.group].n) + ' داوطلب</span></div></div>'; }
 function calcGpa() { var f = $("#gpa-form"); if (!f) return; S.gpa.w12 = num(f.w12.value); $("#w12-out").textContent = fa(S.gpa.w12) + "٪"; finals().forEach(function (x) { var el = f.elements[x.id]; if (el) { if (el.value === "") delete S.gpa.g[x.id]; else S.gpa.g[x.id] = clamp(num(el.value), 0, 20); } }); var g = gpaCalc(); $("#gpa-out").innerHTML = g.all === null ? empty("نمره‌ای وارد نشده", "نمرات نهایی را وارد کن تا معدل وزنی محاسبه شود.") : '<div class="x-kpis"><div class="x-kpi"><b>' + (g.a11 === null ? "—" : fa(g.a11, 2)) + '</b><span>معدل وزنی یازدهم</span></div><div class="x-kpi"><b>' + (g.a12 === null ? "—" : fa(g.a12, 2)) + '</b><span>معدل وزنی دوازدهم</span></div><div class="x-kpi"><b>' + fa(g.all, 2) + '</b><span>معدل نهایی ترکیبی</span></div><div class="x-kpi"><b>' + fa(g.t) + '</b><span>تراز سوابق تقریبی</span></div></div><div class="x-row" style="margin-top:10px"><button class="x-b x-b--soft" type="button" data-act="use-gpa" data-v="' + g.t + '">استفاده در تخمین رتبه</button></div>'; }
 function calcGoal() {
@@ -1569,13 +1675,13 @@ function renderAdvisor() {
   if (acts.length < 3) acts.push("آخر هفته یک آزمون جامع با زمان واقعی بزن و فردایش کامل تحلیل کن.");
   if (acts.length < 3) acts.push("هر شب ۱۰ دقیقه مرورهای ۱-۷-۳۰ و کارت‌های لایتنر را تمام کن.");
   $("#adv-report").innerHTML = '<div class="x-card__top"><h3>گزارش مشاور این هفته</h3><span class="x-muted">' + jShort(addDays(today(), -6)) + " تا " + jShort(today()) + "</span></div>" +
-    '<div class="x-kpis"><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + hrs(w.min) + '</b><span style="color:inherit;opacity:.85">ساعت مطالعه</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + (w.plan === null ? "—" : fa(Math.round(w.plan)) + "٪") + '</b><span style="color:inherit;opacity:.85">اجرای برنامه</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + fa(w.tests) + '</b><span style="color:inherit;opacity:.85">تست' + (w.acc !== null ? " · " + fa(Math.round(w.acc)) + "٪ درست" : "") + '</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b style="font-size:20px">' + (w.topErr || "—") + '</b><span style="color:inherit;opacity:.85">اشتباه غالب</span></div></div>' +
+    '<div class="x-kpis"><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + hrs(w.min) + '</b><span style="color:inherit;opacity:.85">ساعت مطالعه</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + (w.plan === null ? "—" : fa(Math.round(w.plan)) + "٪") + '</b><span style="color:inherit;opacity:.85">اجرای برنامه</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b>' + fa(w.tests) + '</b><span style="color:inherit;opacity:.85">تست' + (w.acc !== null ? " · " + fa(Math.round(w.acc)) + "٪ درست" : "") + '</span></div><div class="x-kpi" style="background:rgb(255 255 255 / 0.14)"><b style="font-size:20px">' + esc(w.topErr || "—") + '</b><span style="color:inherit;opacity:.85">اشتباه غالب</span></div></div>' +
     '<p>' + (w.best ? "قوی‌ترین درس: <b>" + esc(w.best.id) + "</b> (" + pctTxt(w.best.p) + ") · ضعیف‌ترین: <b>" + esc(w.worst.id) + "</b> (" + pctTxt(w.worst.p) + ")" : "با ثبت آزمون، قوی‌ترین و ضعیف‌ترین درس را هم می‌گویم.") + "</p>" +
-    '<p style="font:var(--type-body-strong)">سه کار برای هفته بعد</p><ol style="margin:0;padding-inline-start:20px;line-height:1.8">' + acts.slice(0, 3).map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ol>";
+    '<p style="font:var(--type-body-strong)">سه کار برای هفته بعد</p><ol style="margin:0;padding-inline-start:20px;line-height:1.8">' + acts.slice(0, 3).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ol>";
   var recs = advice();
   $("#adv-recs").innerHTML = "<h3>پیشنهادهای شخصی</h3>" + '<ul class="x-list">' + recs.map(function (r) { var tag = { good: ["خوب", "x-tag--good"], neg: ["رهاشده", "x-tag--amber"], weak: ["ضعف", "x-tag--bad"], err: ["اشتباه", "x-tag--bad"], rest: ["سلامت", "x-tag--brand"], mot: ["انگیزه", "x-tag--amber"], phone: ["تمرکز", "x-tag--amber"], hours: ["زمان", "x-tag--brand"] }[r[0]]; return '<li style="align-items:flex-start"><span class="x-tag ' + tag[1] + '">' + tag[0] + '</span><span class="x-list__main"><b>' + esc(r[1]) + "</b><small style=\"font:var(--type-small);line-height:1.7\">" + esc(r[2]) + "</small></span></li>"; }).join("") + "</ul>";
   var sv = S.survey || {};
-  function q(key, label, opts) { return '<div class="x-field"><span>' + label + '</span><div class="x-choices" role="group" aria-label="' + esc(label) + '">' + opts.map(function (o) { return '<button type="button" data-act="survey" data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (sv[key] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>"; }
+  function q(key, label, opts) { return '<div class="x-field"><span>' + label + '</span><div class="x-choices" role="group" aria-label="' + esc(label) + '">' + opts.map(function (o) { return '<button type="button" data-act="survey" data-k="' + esc(key) + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (sv[key] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>"; }
   $("#adv-survey").innerHTML = "<h3>خودارزیابی هفتگی</h3><p class=\"x-muted\">چهار سؤال کوتاه؛ پیشنهادهای بالا با جواب‌هایت عوض می‌شوند.</p>" +
     q("sleep", "شب‌ها چند ساعت می‌خوابی؟", [["5", "کمتر از ۶"], ["6", "۶ تا ۷"], ["8", "۷ تا ۸"], ["9", "بیشتر از ۸"]]) +
     q("stress", "استرست چقدر است؟", [["1", "کم"], ["2", "معمولی"], ["3", "زیاد"], ["4", "خیلی زیاد"], ["5", "فلج‌کننده"]]) +
@@ -1586,8 +1692,71 @@ function renderAdvisor() {
 
 /* ---------- subscription ---------- */
 /* SUB.pro = {code, plan, exp}; exp is "YYYYMMDD". PRO_OK is set only after the code's signature is verified in this session. */
-var SUB = { pro: null, trialStart: null, trialEnd: null, trialUsed: false, ref: "TZ" + Math.random().toString(36).slice(2, 6).toUpperCase() };
+var SUB = { pro: null, hw: null, ref: "TZ" + Math.random().toString(36).slice(2, 6).toUpperCase() };
 var PRO_OK = false;
+var BOT_TG = "https://t.me/TarazyarBot?start=";
+var BOT_RB = "https://rubika.ir/TarazyarBot?start=";
+var PLAN_OK = { trial: "trial", m1: "pro", m3: "pro", kn: "pro", advisor: "pro_advisor" };
+var MSG_DEV = "این کد برای دستگاه دیگری صادر شده؛ «فعال‌سازی روی این دستگاه» را بزن.";
+/* device key: a non-extractable ECDSA pair in IndexedDB; DID = first 22 chars of base64url(SHA-256(raw public key)) */
+var DEV = { id: null, ready: null };
+function idbOpen() {
+  return new Promise(function (res, rej) {
+    if (!window.indexedDB) { rej(new Error("no idb")); return; }
+    var rq = indexedDB.open("tz_dev", 1);
+    rq.onupgradeneeded = function () { try { rq.result.createObjectStore("k"); } catch (e) {} };
+    rq.onsuccess = function () { res(rq.result); };
+    rq.onerror = function () { rej(rq.error); };
+  });
+}
+function idbGet(key) {
+  return idbOpen().then(function (db) {
+    return new Promise(function (res, rej) {
+      var rq = db.transaction("k", "readonly").objectStore("k").get(key);
+      rq.onsuccess = function () { res(rq.result); };
+      rq.onerror = function () { rej(rq.error); };
+    });
+  });
+}
+function idbPut(key, val) {
+  try {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res) {
+        try { var tx = db.transaction("k", "readwrite"); tx.objectStore("k").put(val, key); tx.oncomplete = function () { res(true); }; tx.onerror = tx.onabort = function () { res(false); }; } catch (e) { res(false); }
+      });
+    }).catch(function () { return false; });
+  } catch (e) { return Promise.resolve(false); }
+}
+function b64uBytes(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function deviceInit() {
+  try {
+    if (!window.crypto || !crypto.subtle || !window.indexedDB) return Promise.resolve();
+    var kp;
+    return idbGet("kp").then(function (v) {
+      if (v && v.privateKey && v.publicKey) return v;
+      return crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]).then(function (pair) {
+        return idbPut("kp", pair).then(function () { return pair; });
+      });
+    }).then(function (pair) {
+      kp = pair;
+      var nonce = crypto.getRandomValues(new Uint8Array(16)), alg = { name: "ECDSA", hash: "SHA-256" };
+      return crypto.subtle.sign(alg, kp.privateKey, nonce).then(function (sig) { return crypto.subtle.verify(alg, kp.publicKey, sig, nonce); });
+    }).then(function (ok) {
+      if (!ok) throw new Error("key check failed");
+      return crypto.subtle.exportKey("raw", kp.publicKey);
+    }).then(function (raw) { return crypto.subtle.digest("SHA-256", raw); })
+      .then(function (h) {
+        DEV.id = b64uBytes(h).slice(0, 22);
+        return idbGet("hw").then(function (hw) { bumpHw(hw); }, function () {});
+      })
+      .catch(function () { DEV.id = null; });
+  } catch (e) { DEV.id = null; return Promise.resolve(); }
+}
+/* clock high-water mark: subscription dates never move backwards */
+function tehranIso(d) { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); } catch (e) { return iso(d); } }
+function bumpHw(d) { if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && (!SUB.hw || d > SUB.hw)) { SUB.hw = d; idbPut("hw", d); save(); } }
+function effToday() { var t = today(); if (!SUB.hw || t > SUB.hw) { bumpHw(t); return t; } return SUB.hw; }
+function syncServerDate() { if (!navigator.onLine || !window.fetch || location.protocol !== "https:" || /(^|\.)(amazonaws\.com|cloudfront\.net)$/i.test(location.hostname)) return; fetch(location.pathname + "?t=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) { var h = r.headers.get("Date"); var d = h ? new Date(h) : null; if (d && !isNaN(d)) { var s = tehranIso(d); bumpHw(s); SUB.clockBehind = today() < s; try { chrome(); } catch (e) {} } }, function () {}); }
 var PLAN_NAME = { free: "رایگان", trial: "پرو آزمایشی", pro: "پرو", pro_advisor: "پرو + مشاور" };
 var PUBKEY = { kty: "EC", crv: "P-256", x: "hiTniEDQ1z1U-_RrNYvKu9VDtJgUajxB-FzlQc4QUzQ", y: "kjG9QJFQen-uLT_n4nVlw-feZBBpWzYyI8lfW8Vc_VQ", ext: true };
 var MSG_BAD = "کد نامعتبر است", MSG_EXP = "این کد منقضی شده", MSG_NOCRYPTO = "مرورگرت از فعال‌سازی پشتیبانی نمی‌کند؛ با کروم باز کن";
@@ -1606,8 +1775,9 @@ var keyP = null;
 function verifyCode(raw) {
   var code = String(raw == null ? "" : raw).replace(/\s+/g, "");
   if (!window.crypto || !crypto.subtle) return Promise.resolve({ ok: false, msg: MSG_NOCRYPTO });
+  if (code.indexOf("TZ2.") === 0) return verifyCode2(code);
   var p = code.split(".");
-  if (p.length !== 5 || p[0] !== "TZ1" || !/^[A-Za-z0-9_-]{1,32}$/.test(p[1]) || !/^\d{8}$/.test(p[2]) || !/^[A-Za-z0-9_-]+$/.test(p[3]) || !/^[A-Za-z0-9_-]+$/.test(p[4])) return Promise.resolve({ ok: false, msg: MSG_BAD });
+  if (p.length !== 5 || p[0] !== "TZ1" || ["m1", "m3", "kn", "advisor"].indexOf(p[1]) < 0 || !/^\d{8}$/.test(p[2]) || !/^[A-Za-z0-9_-]+$/.test(p[3]) || !/^[A-Za-z0-9_-]+$/.test(p[4])) return Promise.resolve({ ok: false, msg: MSG_BAD });
   var sig, data;
   try { sig = b64u(p[4]); b64u(p[3]); data = new TextEncoder().encode(p[1] + "." + p[2] + "." + p[3]); } catch (e) { return Promise.resolve({ ok: false, msg: MSG_BAD }); }
   if (sig.length !== 64) return Promise.resolve({ ok: false, msg: MSG_BAD });
@@ -1617,35 +1787,60 @@ function verifyCode(raw) {
   return keyP.then(function (key) { return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, sig, data); })
     .then(function (good) {
       if (!good) return { ok: false, msg: MSG_BAD };
-      if (today() > iso8) return { ok: false, msg: MSG_EXP };
-      return { ok: true, code: code, plan: p[1], exp: p[2] };
+      if (effToday() > iso8) return { ok: false, msg: MSG_EXP, exp: true, v: 1 };
+      return { ok: true, v: 1, code: code, plan: p[1], exp: p[2] };
     }, function () { keyP = null; return { ok: false, msg: MSG_BAD }; });
 }
-/* verify, then grant Pro; resolves [ok, message] */
+function realDate8(s) { if (!/^\d{8}$/.test(s)) return false; var i8 = expIso(s); return iso(parseIso(i8)) === i8; }
+/* TZ2.plan.iat.exp.did.uid.nonce.sig, bound to this device */
+function verifyCode2(code) {
+  var bad = { ok: false, msg: MSG_BAD };
+  var p = code.split(".");
+  if (p.length !== 8 || p[0] !== "TZ2" || !PLAN_OK.hasOwnProperty(p[1]) || !/^\d{8}$/.test(p[2]) || !/^\d{8}$/.test(p[3]) ||
+    !/^[A-Za-z0-9_-]{22}$/.test(p[4]) || !/^(\d{1,15}|r[A-Za-z0-9]{8,40})$/.test(p[5]) || !/^[A-Za-z0-9_-]{8}$/.test(p[6]) || !/^[A-Za-z0-9_-]+$/.test(p[7])) return Promise.resolve(bad);
+  if (!realDate8(p[2]) || !realDate8(p[3]) || p[3] < p[2]) return Promise.resolve(bad);
+  var sig, data;
+  try { sig = b64u(p[7]); data = new TextEncoder().encode("TZ2|" + p.slice(1, 7).join("|")); } catch (e) { return Promise.resolve(bad); }
+  if (sig.length !== 64) return Promise.resolve(bad);
+  if (!keyP) keyP = crypto.subtle.importKey("jwk", PUBKEY, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+  return keyP.then(function (key) { return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, sig, data); })
+    .then(function (good) {
+      if (!good) return bad;
+      return (DEV.ready || Promise.resolve()).then(function () {
+        if (!DEV.id) return { ok: false, msg: MSG_NOCRYPTO };
+        if (p[4] !== DEV.id) return { ok: false, msg: MSG_DEV, dev: true };
+        bumpHw(expIso(p[2]));
+        if (effToday() > expIso(p[3])) return { ok: false, msg: MSG_EXP, exp: true };
+        return { ok: true, v: 2, code: code, plan: p[1], exp: p[3], uid: p[5] };
+      });
+    }, function () { keyP = null; return bad; });
+}
+/* verify, then grant Pro; resolves [ok, message, result] */
 function activate(raw) {
   if (!String(raw || "").trim()) return Promise.resolve([false, "کد فعال‌سازی را وارد کن."]);
   return verifyCode(raw).then(function (r) {
-    if (!r.ok) return [false, r.msg];
-    var cur = proUntil();
-    if (!cur || expIso(r.exp) >= cur) { SUB.pro = { code: r.code, plan: r.plan, exp: r.exp }; PRO_OK = true; }
-    save();
-    var u = expIso(r.exp);
-    return [true, "🎉 اشتراک پرو تا " + jSlash(u) + " (" + gSlash(u) + ") فعال شد"];
+    if (!r.ok) return [false, r.msg, r];
+    var cur = proUntil(), curTrial = !!(SUB.pro && SUB.pro.plan === "trial");
+    if (!cur || expIso(r.exp) >= cur || (curTrial && r.plan !== "trial")) {
+      SUB.pro = { code: r.code, plan: r.plan, exp: r.exp, v: r.v }; PRO_OK = true; save();
+      var u = expIso(r.exp);
+      return [true, (r.plan === "trial" ? "🎁 دوره رایگان" : "🎉 اشتراک پرو") + " تا " + jSlash(u) + " (" + gSlash(u) + ") فعال شد", r];
+    }
+    return [false, "اشتراک فعلی‌ات تا " + jSlash(cur) + " طولانی‌تر است؛ این کد اعمال نشد.", r];
   });
 }
 function planNow() {
-  var t = today(), u = proUntil();
-  if (u && u >= t) return SUB.pro.plan === "advisor" ? "pro_advisor" : "pro";
-  if (SUB.trialEnd && SUB.trialEnd > t) return "trial";
+  var t = effToday(), u = proUntil();
+  if (u && u >= t) return PLAN_OK[SUB.pro.plan] || "free";
   return "free";
 }
-function isPro() { return !!S.demo || planNow() !== "free"; }
+function isPro() { return planNow() !== "free"; }
 function toman(n) { return fa(n) + " تومان"; }
 function subLine() {
-  var p = planNow(), t = today();
-  if (p === "trial") return fa(diffDays(t, SUB.trialEnd)) + " روز از دوره رایگان مانده · تا " + jLong(SUB.trialEnd);
-  if (p !== "free") { var u = proUntil(); return "فعال تا " + jLong(u) + " (" + gSlash(u) + ") · " + fa(diffDays(t, u) + 1) + " روز مانده"; }
-  return SUB.trialUsed ? "دوره ۷ روزه رایگان تمام شده؛ ابزارهای رایگان همچنان باز است." : "ابزارهای رایگان همیشه باز است؛ ۷ روز پرو رایگان هم در انتظارت است.";
+  var p = planNow(), t = effToday(), u = proUntil();
+  if (p === "trial") return fa(diffDays(t, u) + 1) + " روز از دوره رایگان مانده · تا " + jLong(u);
+  if (p !== "free") return "فعال تا " + jLong(u) + " (" + gSlash(u) + ") · " + fa(diffDays(t, u) + 1) + " روز مانده";
+  return "ابزارهای رایگان همیشه باز است؛ ۷ روز پرو رایگان را از ربات ترازیار بگیر.";
 }
 var LOCK = '<svg class="x-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var FEAT = {
@@ -1659,7 +1854,7 @@ var FEAT = {
   share: ["گزارش هفتگی برای والدین و مشاور", "خلاصه هفته را با یک دکمه برای خانواده یا مشاورت بفرست."],
   data: ["خروجی و ورودی داده", "از داده‌هایت نسخه بگیر و روی دستگاه دیگر برگردان."]
 };
-function locked(k, extra) { var f = FEAT[k]; return '<div class="x-locked">' + LOCK + "<b>" + f[0] + ' <span class="x-pro">پرو</span></b><p class="x-muted">' + f[1] + "</p>" + (extra || "") + '<button class="x-b x-b--soft x-b--sm" type="button" data-act="lock" data-k="' + k + '">باز کردن با پرو</button></div>'; }
+function locked(k, extra) { var f = FEAT[k]; return '<div class="x-locked">' + LOCK + "<b>" + f[0] + ' <span class="x-pro">پرو</span></b><p class="x-muted">' + f[1] + "</p>" + (extra || "") + '<button class="x-b x-b--soft x-b--sm" type="button" data-act="lock" data-k="' + esc(k) + '">باز کردن با پرو</button></div>'; }
 function gate(k) { if (isPro()) return true; openLock(k); return false; }
 var lastFocus = null;
 function openSheet(html) { lastFocus = document.activeElement; $("#sheet-in").innerHTML = html; $("#sheet").hidden = false; var b = $("#sheet-in button:not([data-act=close-sheet]), #sheet-in input"); if (b) b.focus(); }
@@ -1672,7 +1867,6 @@ function openLock(k, view) {
 }
 function exportJson() {
   var o = {}; Object.keys(S).forEach(function (k) { o[k] = S[k]; });
-  if (SUB.pro) o.proSub = { code: SUB.pro.code, plan: SUB.pro.plan, exp: SUB.pro.exp };
   return JSON.stringify(o);
 }
 function showCodeMsg(r) {
@@ -1680,6 +1874,22 @@ function showCodeMsg(r) {
   if (m) { m.className = r[0] ? "x-msg--ok" : "x-msg--bad"; m.textContent = r[1]; }
   toast(r[1]);
   if (r[0]) renderView();
+  else if (r[2] && (r[2].dev || r[2].exp)) openBotSheet("dev");
+}
+/* send the device id to the bot; it replies with a code bound to this device */
+function openBotSheet(kind) {
+  kind = kind === "trial" ? "trial" : "dev";
+  return (DEV.ready || Promise.resolve()).then(function () {
+    if (!DEV.id) { toast("مرورگرت از شناسه دستگاه پشتیبانی نمی‌کند؛ با کروم باز کن"); return; }
+    var t = kind + "_" + DEV.id;
+    openSheet(sheetTop(kind === "trial" ? "۷ روز پرو رایگان از ربات ترازیار" : "فعال‌سازی / تمدید روی این دستگاه") +
+      "<p>روی یکی از گزینه‌ها بزن؛ ربات کد مخصوص همین دستگاه را برایت می‌فرستد. بعد روی لینک فعال‌سازی که ربات فرستاد بزن.</p>" +
+      '<div class="x-row"><a class="x-b x-b--primary" target="_blank" rel="noopener" href="' + esc(BOT_TG + t) + '">باز کردن در تلگرام</a>' +
+      '<a class="x-b" target="_blank" rel="noopener" href="' + esc(BOT_RB + t) + '">باز کردن در روبیکا</a></div>' +
+      '<p class="x-muted">اگر لینک روبیکا کار نکرد، این متن را کپی کن و برای ربات ترازیار در روبیکا بفرست:</p>' +
+      '<p><code dir="ltr">' + esc(t) + '</code></p>' +
+      '<div class="x-row"><button class="x-b" type="button" data-act="bot-copy" data-t="' + esc(t) + '">کپی متن</button></div>');
+  });
 }
 /* "#activate=CODE" from the bot's activation link */
 function hashActivate() {
@@ -1692,40 +1902,35 @@ function hashActivate() {
   activate(code).then(showCodeMsg);
   return true;
 }
-function startTrial() {
-  var p = planNow();
-  if (p === "pro" || p === "pro_advisor") { toast("اشتراک " + PLAN_NAME[p] + " تو فعال است؛ نیازی به دوره رایگان نیست."); return false; }
-  if (p === "trial") { toast("دوره رایگانت فعال است: " + subLine()); return false; }
-  if (SUB.trialUsed) { toast("دوره ۷ روزه رایگان قبلاً استفاده شده؛ پلن‌ها را ببین."); return false; }
-  SUB.trialUsed = true; SUB.trialStart = today(); SUB.trialEnd = addDays(SUB.trialStart, 7); save();
-  toast("۷ روز پرو رایگان فعال شد؛ تا " + jLong(SUB.trialEnd) + ".");
-  return true;
-}
 function inviteText() { return "سلام! من برای کنکور از ترازیار استفاده می‌کنم: برنامه هفتگی خودکار، درصدگیری با نمره منفی و تخمین رتبه، همه رایگان. با کد دعوت " + SUB.ref + " ثبت‌نام کن تا هر دومون به پرو نزدیک‌تر شویم: https://tarazyar.ir/?ref=" + SUB.ref; }
 function copyText(txt, msg) {
   function fb() { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); toast(msg); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }, fb); else fb();
 }
 function statusHtml(withBtn) {
-  var p = S.demo ? "pro" : planNow();
-  var name = S.demo ? "پرو (حالت داده نمونه)" : PLAN_NAME[p];
-  var line = S.demo ? "با داده نمونه همه امکانات پرو باز است تا برنامه را کامل ببینی. با پاک کردن داده‌ها به پلن واقعی‌ات برمی‌گردی." : subLine();
-  return '<div class="x-card__top"><h3>پلن فعلی: ' + name + "</h3>" + (p === "free" ? '<span class="x-tag">رایگان</span>' : '<span class="x-pro">' + (p === "trial" ? "آزمایشی" : "فعال") + "</span>") + '</div><p class="x-muted">' + line + "</p>" +
-    (p === "pro_advisor" && !S.demo ? '<p class="x-muted">شامل ۲ تماس مشاوره در ماه، بررسی هفتگی گزارش مطالعه توسط مشاور و تنظیم برنامه اختصاصی.</p>' : "") +
+  var p = planNow();
+  var name = PLAN_NAME[p];
+  var line = subLine();
+  return '<div class="x-card__top"><h3>پلن فعلی: ' + name + "</h3>" + (p === "free" ? '<span class="x-tag">رایگان</span>' : '<span class="x-pro">' + (p === "trial" ? "آزمایشی" : "فعال") + "</span>") + '</div><p class="x-muted">' + esc(line) + "</p>" +
+    (SUB.clockBehind ? '<p class="x-msg--bad">⚠️ ساعت/تاریخ گوشی عقب است؛ آن را درست کن.</p>' : "") +
+    (S.demo ? '<p class="x-muted">داری داده نمونه را می‌بینی (فقط نمایش، حداکثر ۲۴ ساعت). برای ثبت داده واقعی، داده‌ها را پاک کن و پروفایل خودت را بساز.</p>' : "") +
+    (p === "pro_advisor" ? '<p class="x-muted">شامل ۲ تماس مشاوره در ماه، بررسی هفتگی گزارش مطالعه توسط مشاور و تنظیم برنامه اختصاصی.</p>' : "") +
     (withBtn ? '<div class="x-row"><button class="x-b x-b--primary" type="button" data-act="go" data-v="sub">' + (p === "free" ? "دیدن پلن‌ها و ۷ روز رایگان" : "مدیریت اشتراک") + "</button></div>" : "");
 }
 function renderSub() {
   $("#sub-status").innerHTML = statusHtml(false);
   var p = planNow();
-  $("#free-btn").textContent = p === "free" && !S.demo ? "پلن فعلی تو" : "ادامه با رایگان";
-  $("#trial-btn").textContent = p === "trial" ? "دوره رایگان فعال است · " + fa(diffDays(today(), SUB.trialEnd)) + " روز مانده" : "۷ روز پرو رایگان، بدون نیاز به پرداخت";
+  $("#free-btn").textContent = p === "free" ? "پلن فعلی تو" : "ادامه با رایگان";
+  $("#trial-btn").textContent = p === "trial" ? "دوره رایگان فعال است · " + fa(diffDays(effToday(), proUntil()) + 1) + " روز مانده" : "۷ روز پرو رایگان از ربات (تلگرام یا روبیکا)";
+  var did = $("#dev-id");
+  if (did) (DEV.ready || Promise.resolve()).then(function () { did.textContent = DEV.id || "—"; });
   $("#invite").value = inviteText();
 }
 function chrome() {
   var pro = isPro(), p = planNow();
   document.body.classList.toggle("x-free", !pro);
   var b = $("#dash-pro");
-  if (b) b.innerHTML = S.demo ? "پرو · نمونه" : p === "trial" ? "پرو · " + fa(diffDays(today(), SUB.trialEnd)) + " روز" : p === "free" ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>پرو' : "پرو تا " + jSlash(proUntil());
+  if (b) b.innerHTML = p === "trial" ? "پرو · " + fa(diffDays(effToday(), proUntil()) + 1) + " روز" : p === "free" ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>پرو' : "پرو تا " + jSlash(proUntil());
   var st = $("#bar-streak"), n = S.profile ? streak() : 0;
   st.classList.toggle("x-hidden", !n); st.textContent = fa(n) + " روز";
   $("#tabbar").classList.toggle("x-hidden", !S.profile);
@@ -1740,7 +1945,7 @@ function renderHome() {
 function renderSettings() {
   var p = S.profile;
   $("#set-sub").innerHTML = statusHtml(true);
-  $("#prof-form").innerHTML = '<label class="x-field"><span>اسم</span><input name="name" value="' + esc(p.name) + '" /></label><label class="x-field"><span>گروه آزمایشی</span><select name="group">' + Object.keys(GROUPS).map(function (k) { return '<option value="' + k + '"' + (p.group === k ? " selected" : "") + ">" + GROUPS[k].name + "</option>"; }).join("") + '</select></label><label class="x-field"><span>پایه</span><select name="grade">' + Object.keys(GRADES).map(function (k) { return '<option value="' + k + '"' + (p.grade === k ? " selected" : "") + ">" + GRADES[k] + "</option>"; }).join("") + '</select></label><label class="x-field"><span>ساعت مطالعه در روز</span><input name="hours" inputmode="decimal" value="' + fa(p.hours) + '" /></label><label class="x-field"><span>سهمیه</span><select name="region">' + [1, 2, 3].map(function (r) { return '<option value="' + r + '"' + (+p.region === r ? " selected" : "") + ">منطقه " + fa(r) + "</option>"; }).join("") + '</select></label><label class="x-field x-field--wide"><span>هدف</span><input name="target" value="' + esc(p.target || "") + '" /></label><button class="x-b x-b--primary" type="submit">ذخیره پروفایل</button>';
+  $("#prof-form").innerHTML = '<label class="x-field"><span>اسم</span><input name="name" value="' + esc(p.name) + '" /></label><label class="x-field"><span>گروه آزمایشی</span><select name="group">' + Object.keys(GROUPS).map(function (k) { return '<option value="' + k + '"' + (p.group === k ? " selected" : "") + ">" + GROUPS[k].name + "</option>"; }).join("") + '</select></label><label class="x-field"><span>پایه</span><select name="grade">' + Object.keys(GRADES).map(function (k) { return '<option value="' + k + '"' + (p.grade === k ? " selected" : "") + ">" + GRADES[k] + "</option>"; }).join("") + '</select></label><label class="x-field"><span>ساعت مطالعه در روز</span><input name="hours" inputmode="decimal" value="' + esc(fa(p.hours)) + '" /></label><label class="x-field"><span>سهمیه</span><select name="region">' + [1, 2, 3].map(function (r) { return '<option value="' + r + '"' + (+p.region === r ? " selected" : "") + ">منطقه " + fa(r) + "</option>"; }).join("") + '</select></label><label class="x-field x-field--wide"><span>هدف</span><input name="target" value="' + esc(p.target || "") + '" /></label><button class="x-b x-b--primary" type="submit">ذخیره پروفایل</button>';
   var pr = S.prefs;
   $("#pref-form").innerHTML = '<label class="x-field"><span>تاریخ کنکور (۱۴۰۶/۰۲/۱۷)</span><input name="exam" value="' + jSlash(examIso()) + '" /></label><label class="x-field"><span>پومودورو (دقیقه)</span><input name="pomo" inputmode="numeric" value="' + fa(pr.pomo) + '" /></label><label class="x-field"><span>استراحت کوتاه</span><input name="brk" inputmode="numeric" value="' + fa(pr.brk) + '" /></label><label class="x-field"><span>استراحت بلند</span><input name="lng" inputmode="numeric" value="' + fa(pr.lng) + '" /></label><label class="x-check x-field--wide"><input type="checkbox" name="tips"' + (pr.breakTips ? " checked" : "") + " /> پیشنهاد کار در استراحت‌ها</label><button class=\"x-b x-b--primary\" type=\"submit\">ذخیره</button>";
 }
@@ -1819,7 +2024,7 @@ function renderSm2() {
   el.innerHTML = '<div class="x-card__top"><h3>صف مرور هوشمند امروز</h3><span class="x-row">' + chips([[fa(due.length) + " امروز", "x-tag--brand"], [fa(soon) + " در ۷ روز آینده", ""]]) + "</span></div>" +
     '<p class="x-muted">الگوریتم SM-2: هر مبحث خوانده‌شده بر اساس جوابی که می‌دهی دیرتر یا زودتر برمی‌گردد؛ آسان‌ها فاصله می‌گیرند، سخت‌ها زود تکرار می‌شوند.</p>' +
     (c ? '<div class="x-flash"><span><small class="x-muted" style="display:block">' + esc(c.sub) + " · تکرار " + fa(c.n) + " · ضریب آسانی " + fa(c.ef, 2) + "</small>" + esc(c.topic) + '<small class="x-muted" style="display:block;margin-top:8px">بدون نگاه به کتاب، نکته‌های اصلی را بگو یا چند تست بزن؛ بعد بگو چطور بود.</small></span></div>' +
-      '<div class="x-row" style="justify-content:center">' + SM2_Q.map(function (g) { return '<button class="x-b ' + g[2] + '" type="button" data-act="sm2" data-id="' + c.id + '" data-q="' + g[0] + '">' + g[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="x-row" style="justify-content:center">' + SM2_Q.map(function (g) { return '<button class="x-b ' + g[2] + '" type="button" data-act="sm2" data-id="' + esc(c.id) + '" data-q="' + g[0] + '">' + g[1] + "</button>"; }).join("") + "</div>" +
       (due.length > 1 ? '<ul class="x-list">' + due.slice(1, 6).map(function (x) { var late = diffDays(x.due, t); return '<li><span class="x-list__main"><b>' + esc(x.topic) + "</b><small>" + esc(x.sub) + (late > 0 ? " · " + fa(late) + " روز عقب" : "") + "</small></span></li>"; }).join("") + "</ul>" : "")
       : empty("صف امروز خالی است", "هر مبحثی که «خوانده» علامت بزنی یا با مبحث ثبت کنی، وارد صف می‌شود."));
 }
@@ -2028,18 +2233,16 @@ function readBackup(code) {
   var m = /^TZB([12])\.([0-9a-z]+)\.([A-Za-z0-9_-]+)$/.exec(code);
   if (!m || hash32(m[3]) !== m[2]) return Promise.resolve(null);
   try {
-    if (m[1] === "1") return Promise.resolve(JSON.parse(decodeURIComponent(escape(b64uDec(m[3])))));
+    if (m[1] === "1") return Promise.resolve(safeParse(decodeURIComponent(escape(b64uDec(m[3])))));
     if (!CAN_ZIP) return Promise.resolve("nozip");
-    return pipeBytes(binToBytes(b64uDec(m[3])), new DecompressionStream("deflate-raw")).then(function (u8) { return JSON.parse(new TextDecoder().decode(u8)); }, function () { return null; });
+    return pipeBytes(binToBytes(b64uDec(m[3])), new DecompressionStream("deflate-raw")).then(function (u8) { return safeParse(new TextDecoder().decode(u8)); }, function () { return null; });
   } catch (e) { return Promise.resolve(null); }
 }
 function backupMsg(ok, t) { var m = $("#backup-msg"); if (m) { m.className = ok ? "x-msg--ok" : "x-msg--bad"; m.textContent = t; } }
 function applyData(o) {
-  if (!o || !o.profile || !GROUPS[o.profile.group]) return false;
-  var nS = blank(), ps = o.proSub; delete o.proSub;
-  Object.keys(o).forEach(function (k) { nS[k] = o[k]; });
+  var nS = sanitizeData(o);
+  if (!nS || !nS.profile) return false;
   S = nS;
-  if (ps && ps.code) activate(ps.code).then(function (r) { if (r[0]) { toast(r[1]); renderView(); } });
   ensureTopics(); ensurePlan(); UI.trend = null; UI.topicSub = null; UI.quiz = null;
   return true;
 }
@@ -2138,7 +2341,9 @@ document.addEventListener("click", function (e) {
     case "close-sheet": closeSheet(); break;
     case "lock": openLock(el.getAttribute("data-k")); break;
     case "plans": closeSheet(); go("sub"); break;
-    case "trial": var pend = UI.pending; if (startTrial()) { closeSheet(); if (pend) go(pend); else renderView(); } break;
+    case "trial": x = planNow(); if (x === "pro" || x === "pro_advisor") toast("اشتراک " + PLAN_NAME[x] + " تو فعال است؛ نیازی به دوره رایگان نیست."); else openBotSheet("trial"); break;
+    case "bot-dev": openBotSheet("dev"); break;
+    case "bot-copy": copyText(el.getAttribute("data-t") || "", "کپی شد"); break;
     case "copy-invite": copyText(inviteText(), "متن دعوت کپی شد."); break;
     case "share-report": if (!gate("share")) break; x = reportText(); if (navigator.share) navigator.share({ title: "گزارش هفتگی ترازیار", text: x }).catch(function () {}); else copyText(x, "گزارش هفتگی کپی شد؛ برای والدین یا مشاورت بفرست."); break;
     case "focus-open": $("#more").hidden = true; openFocus(); break;
@@ -2194,7 +2399,7 @@ document.addEventListener("click", function (e) {
     case "survey": S.survey[el.getAttribute("data-k")] = el.getAttribute("data-v"); renderView(); break;
     case "export": if (!gate("data")) break; $("#export-box").value = exportJson(); toast("خروجی ساخته شد؛ کپی و نگه‌دار."); break;
     case "copy-export": if (!gate("data")) break; if (!$("#export-box").value) $("#export-box").value = exportJson(); copyText($("#export-box").value, "متن خروجی کپی شد."); break;
-    case "import": if (!gate("data")) break; try { var o = JSON.parse($("#import-box").value); if (!applyData(o)) throw 0; toast("داده‌ها بارگذاری شد."); go("dash"); } catch (er) { toast("متن ورودی معتبر نیست."); } break;
+    case "import": if (!gate("data")) break; try { var o = safeParse($("#import-box").value); if (!applyData(o)) throw 0; toast("داده‌ها بارگذاری شد."); go("dash"); } catch (er) { toast("متن ورودی معتبر نیست."); } break;
     case "demo-on": loadDemo(true); UI.trend = null; UI.topicSub = null; toast("داده نمونه بارگذاری شد؛ همه امکانات پرو برای دیدن باز است."); renderView(); break;
     case "demo-off": x = { p: S.profile, pr: S.prefs }; S = blank(); S.profile = x.p; S.prefs = x.pr; ensureTopics(); genPlan(); UI.trend = null; UI.topicSub = null; UI.freeSubs = []; toast("داده‌ها پاک شد؛ پروفایل ماند."); renderView(); break;
     case "reset": if (!confirm("همه داده‌ها و پروفایل پاک شود؟")) break; S = blank(); UI.trend = null; UI.topicSub = null; UI.freeSubs = []; $("#onb").reset(); toast("همه‌چیز بازنشانی شد."); go("home"); break;
@@ -2220,6 +2425,7 @@ document.addEventListener("input", function (e) { liveCalc(e.target); });
 document.addEventListener("submit", function (e) {
   var f = e.target, k = f.getAttribute("data-form"); if (!k) return; e.preventDefault();
   if (k === "noop") return;
+  if (S.demo && ["onboard", "code", "profile", "prefs", "import", "restore"].indexOf(k) < 0) { toast("برای ثبت داده واقعی، اول داده نمونه را پاک کن."); return; }
   if (k === "onboard") {
     var prof = { name: f.elements.name.value.trim() || "داوطلب", group: f.group.value, grade: f.grade.value, hours: clamp(num(f.hours.value, 7), 1, 16), target: f.elements.target.value.trim(), region: 2 };
     if (f.demo.checked) { S.profile = prof; loadDemo(true); }
@@ -2277,25 +2483,33 @@ var lastSaved = "", saveT = null;
 function save() {
   if (!LS) return;
   clearTimeout(saveT); saveT = null;
-  try { var s = JSON.stringify({ v: 1, S: S, SUB: SUB, freeSubs: UI.freeSubs || [] }); if (s === lastSaved) return; LS.setItem(STORE_KEY, s); lastSaved = s; } catch (e) {}
+  try { var s = JSON.stringify({ v: 1, S: S, SUB: { pro: SUB.pro, hw: SUB.hw, ref: SUB.ref }, freeSubs: UI.freeSubs || [] }); if (s === lastSaved) return; LS.setItem(STORE_KEY, s); lastSaved = s; } catch (e) {}
 }
 function saveSoon() { if (!LS) return; clearTimeout(saveT); saveT = setTimeout(save, 250); }
 function load() {
   if (!LS) return false;
   try {
     var raw = LS.getItem(STORE_KEY); if (!raw) return false;
-    var o = JSON.parse(raw); if (!o || typeof o !== "object") return false;
-    if (o.SUB && typeof o.SUB === "object") ["pro", "trialStart", "trialEnd", "trialUsed", "ref"].forEach(function (k) { if (k in o.SUB) SUB[k] = o.SUB[k]; });
-    if (SUB.trialEnd && !SUB.trialStart) SUB.trialStart = addDays(SUB.trialEnd, -7);
-    if (SUB.trialStart || SUB.trialEnd) SUB.trialUsed = true;
-    if (o.S && typeof o.S === "object") {
-      var nS = blank(), bp = nS.prefs;
-      Object.keys(o.S).forEach(function (k) { nS[k] = o.S[k]; });
-      nS.prefs = bp; if (o.S.prefs) Object.keys(o.S.prefs).forEach(function (k) { bp[k] = o.S.prefs[k]; });
+    var o = safeParse(raw); if (!o || typeof o !== "object") return false;
+    if (o.SUB && typeof o.SUB === "object") {
+      var os = o.SUB;
+      if (os.pro && typeof os.pro === "object" && typeof os.pro.code === "string") SUB.pro = os.pro;
+      if (typeof os.hw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(os.hw)) SUB.hw = os.hw;
+      if (typeof os.ref === "string") SUB.ref = os.ref;
+    }
+    var nS = sanitizeData(o.S);
+    if (nS) {
+      if (o.S.demo === true) { nS.demo = true; nS.demoAt = typeof o.S.demoAt === "number" && isFinite(o.S.demoAt) ? o.S.demoAt : 0; }
       S = nS;
       if (S.profile && GROUPS[S.profile.group]) { ensureTopics(); if (!S.plan) genPlan(); } else S.profile = null;
+      if (S.demo && (!S.demoAt || Date.now() - S.demoAt > 864e5)) {
+        var keepPrefs = S.prefs, keepProf = S.profile;
+        S = blank(); S.prefs = keepPrefs; S.profile = keepProf;
+        if (S.profile) { ensureTopics(); genPlan(); }
+        S.demo = false;
+      }
     }
-    if (Array.isArray(o.freeSubs)) UI.freeSubs = o.freeSubs;
+    if (Array.isArray(o.freeSubs)) UI.freeSubs = o.freeSubs.filter(function (x) { return typeof x === "string"; }).map(function (x) { return x.slice(0, 500); });
     lastSaved = raw; return true;
   } catch (e) { return false; }
 }
@@ -2323,35 +2537,42 @@ document.addEventListener("click", function (e) {
 });
 
 /* ---------- bridge for the assistant script ---------- */
-window.TZ = function () { return { S: S, UI: UI, go: go, isPro: isPro, today: today, daysLeft: daysLeft, examIso: examIso, jLong: jLong, fa: fa, esc: esc, hm: hm, pctTxt: pctTxt, phase: phase, todayBlocks: todayBlocks, blkTitle: blkTitle, KIND: KIND, DAYS: DAYS, dayIdx: dayIdx, dueReviews: dueReviews, dueErrors: dueErrors, dueCards: dueCards, sm2Due: sm2Due, weakTopics: weakTopics, lastTest: lastTest, testPct: testPct, testAvg: testAvg, subs: subs, estimate: estimate, rangeTxt: rangeTxt, topicPct: topicPct, neglected: neglected, minsOn: minsOn, goalMin: goalMin, streak: streak, planPct: planPct, lateBlocks: lateBlocks, addDays: addDays, weekStart: weekStart, toast: toast, testsSorted: testsSorted, subById: subById, konkurTaraz: konkurTaraz, rankFrom: rankFrom, gpaCalc: gpaCalc, GROUPS: GROUPS, STATUS: STATUS, openSheet: openSheet, closeSheet: closeSheet, renderTools: renderTools }; };
+window.TZ = function () { return { S: S, UI: UI, go: go, isPro: isPro, today: today, daysLeft: daysLeft, examIso: examIso, jLong: jLong, fa: fa, esc: esc, hm: hm, pctTxt: pctTxt, phase: phase, todayBlocks: todayBlocks, blkTitle: blkTitle, KIND: KIND, DAYS: DAYS, dayIdx: dayIdx, dueReviews: dueReviews, dueErrors: dueErrors, dueCards: dueCards, sm2Due: sm2Due, weakTopics: weakTopics, lastTest: lastTest, testPct: testPct, testAvg: testAvg, subs: subs, estimate: estimate, rangeTxt: rangeTxt, topicPct: topicPct, neglected: neglected, minsOn: minsOn, goalMin: goalMin, streak: streak, planPct: planPct, lateBlocks: lateBlocks, addDays: addDays, weekStart: weekStart, toast: toast, testsSorted: testsSorted, subById: subById, konkurTaraz: konkurTaraz, rankFrom: rankFrom, gpaCalc: gpaCalc, GROUPS: GROUPS, STATUS: STATUS, openSheet: openSheet, closeSheet: closeSheet, renderTools: renderTools, VIEWS: VIEWS }; };
 
 /* ---------- start ---------- */
 try {
   var restored = load();
+  DEV.ready = deviceInit();
+  syncServerDate();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") syncServerDate(); });
   if (LS) $("#store-note").textContent = "اطلاعاتت خودکار در مرورگر همین دستگاه ذخیره می‌شود. برای انتقال به دستگاه دیگر، متن خروجی را کپی و آنجا وارد کن.";
   tReset();
   var startV = location.hash.slice(1);
+  /* L3: a gated view with a stored code waits on the dashboard for re-verification instead of flashing the lock */
+  var startGated = !!(GATED_VIEW[startV] && SUB.pro && SUB.pro.code);
   if (!hashActivate()) {
-    if (restored && S.profile) go(VIEWS.indexOf(startV) >= 0 ? startV : "dash");
+    if (restored && S.profile) go(startGated ? "dash" : VIEWS.indexOf(startV) >= 0 ? startV : "dash");
     else go(startV === "sub" ? "sub" : "home");
   }
 } catch (e) {
   tzSafeShow(true);
 }
 tzSafeShow(false);
-/* a stored code grants Pro only after its signature and expiry check out again */
+/* a stored code grants Pro only after DEV.ready, then its signature, device and expiry check out again */
 try {
   if (SUB.pro && SUB.pro.code) {
     var storedPro = SUB.pro;
-    verifyCode(storedPro.code).then(function (r) {
+    (DEV.ready || Promise.resolve()).then(function () { return verifyCode(storedPro.code); }).then(function (r) {
       if (SUB.pro !== storedPro) return;
-      if (r.ok) { SUB.pro = { code: r.code, plan: r.plan, exp: r.exp }; PRO_OK = true; }
-      else if (r.msg !== MSG_NOCRYPTO) SUB.pro = null;
-      save(); try { renderView(); } catch (er) { tzSafeShow(false); }
+      if (r.ok) { SUB.pro = { code: r.code, plan: r.plan, exp: r.exp, v: r.v }; PRO_OK = true; }
+      else if (r.dev || r.exp === true || r.msg === MSG_BAD) SUB.pro = null;
+      save();
+      try { renderView(); if (r.ok && startGated && UI.view === "dash") go(startV); } catch (er) { tzSafeShow(false); }
     }, function () {});
   } else SUB.pro = null;
   save();
 } catch (e) { tzSafeShow(false); }
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/amazonaws\.com|cloudfront\.net/.test(location.hostname)) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
 })();
     </script>
     <button class="x-fab" id="chat-fab" type="button" data-act="go" data-v="assistant" aria-label="دستیار هوشمند ترازیار" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10h-6l-4 4v-4H5z" /><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.6" /></svg></button>
@@ -2364,11 +2585,34 @@ try {
   function el(id) { return document.getElementById(id); }
   function store() { try { return window.localStorage; } catch (e) { return null; } }
   var mem = null;
+  function safeParse(text) { return JSON.parse(text, function (k, v) { return (k === "__proto__" || k === "constructor" || k === "prototype") ? undefined : v; }); }
+  /* bot HTML allowlist: unknown elements are unwrapped (text kept), only safe class attributes survive */
+  var OK_TAGS = { B: 1, STRONG: 1, I: 1, EM: 1, BR: 1, P: 1, DIV: 1, SPAN: 1, SMALL: 1, UL: 1, OL: 1, LI: 1, CODE: 1 };
+  function cleanHtml(h) {
+    h = String(h == null ? "" : h);
+    var t = document.createElement("template");
+    if (!("content" in t)) return T().esc(h.replace(/<[^>]*>/g, ""));
+    t.innerHTML = h;
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) return;
+        if (n.nodeType !== 1) { node.removeChild(n); return; }
+        walk(n);
+        if (n.namespaceURI !== "http://www.w3.org/1999/xhtml" || !OK_TAGS[String(n.nodeName).toUpperCase()]) {
+          while (n.firstChild) node.insertBefore(n.firstChild, n);
+          node.removeChild(n); return;
+        }
+        [].slice.call(n.attributes).forEach(function (a) { if (a.name !== "class" || !/^[a-z0-9 _-]*$/i.test(a.value)) n.removeAttribute(a.name); });
+      });
+    })(t.content);
+    return t.innerHTML;
+  }
   function loadC() {
     if (mem) return mem;
-    var o = null; try { var ls = store(); o = ls && JSON.parse(ls.getItem(KEY) || "null"); } catch (e) { o = null; }
-    if (!o || !Array.isArray(o.m)) o = { m: [], q: { d: "", n: 0 } };
-    if (!o.q) o.q = { d: "", n: 0 };
+    var o = null; try { var ls = store(); o = ls && safeParse(ls.getItem(KEY) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || !Array.isArray(o.m)) o = { m: [], q: { d: "", n: 0 } };
+    o.m = o.m.filter(function (m) { return m && typeof m === "object" && !Array.isArray(m); });
+    if (!o.q || typeof o.q !== "object") o.q = { d: "", n: 0 };
     return (mem = o);
   }
   function saveC() { var o = loadC(); if (o.m.length > MAX) o.m = o.m.slice(-MAX); try { var ls = store(); if (ls) ls.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
@@ -2399,7 +2643,11 @@ try {
     strategy: ["تست بزنم", "تستزنی", "تست زدن", "روش تست", "استراتژی", "چطور تست", "چجوری تست", "نمره منفی", "مدیریت زمان"]
   };
   Object.keys(INTENTS).forEach(function (k) { INTENTS[k] = INTENTS[k].map(norm); });
-  window.tzAssist = { add: function (k, words, fn, q) { INTENTS[k] = words.map(norm); R[k] = fn; if (q) QUESTIONS.push([k, q]); } };
+  window.tzAssist = { add: function (k, words, fn, q) {
+    INTENTS[k] = words.map(norm);
+    R[k] = function () { var a = fn.apply(this, arguments); if (a && typeof a === "object") a.h = cleanHtml(a.h); return a; };
+    if (q) QUESTIONS.push([k, q]);
+  } };
   function detect(text) {
     var t = " " + norm(text) + " ", best = null, bs = 0;
     Object.keys(INTENTS).forEach(function (k) {
@@ -2422,9 +2670,9 @@ try {
       var tb = z.todayBlocks(), left = tb.filter(function (b) { return !b.done; }), done = z.minsOn(z.today()), goal = z.goalMin(), out = [];
       var rv = z.dueReviews().length + z.sm2Due().length, er = z.dueErrors().length;
       var h = "<b>امروز:</b> " + z.hm(done) + " از هدف " + z.hm(goal) + " خوانده‌ای.";
-      if (left.length) out = left.slice(0, 5).map(function (b) { return "<b>" + z.esc(z.blkTitle(b)) + "</b> · " + z.KIND[b.kind] + " · " + z.fa(b.min) + " دقیقه"; });
+      if (left.length) out = left.slice(0, 5).map(function (b) { return "<b>" + z.esc(z.blkTitle(b)) + "</b> · " + z.esc(z.KIND[b.kind]) + " · " + z.fa(b.min) + " دقیقه"; });
       else if (tb.length) h += " همه بلوک‌های برنامه امروز تیک خورده‌اند؛ آفرین!";
-      else { var w = z.weakTopics().slice(0, 3); h += " برای امروز برنامه‌ای نساختی. پیشنهادم:"; out = w.map(function (x) { return "<b>" + z.esc(x.s.id) + "</b> · " + z.esc(x.t.name) + " <small>(" + x.why.join("، ") + ")</small>"; }); }
+      else { var w = z.weakTopics().slice(0, 3); h += " برای امروز برنامه‌ای نساختی. پیشنهادم:"; out = w.map(function (x) { return "<b>" + z.esc(x.s.id) + "</b> · " + z.esc(x.t.name) + " <small>(" + z.esc(x.why.join("، ")) + ")</small>"; }); }
       if (left.length) h += " بلوک‌های باقی‌مانده:";
       var extra = (rv ? z.fa(rv) + " مرور" : "") + (rv && er ? " و " : "") + (er ? z.fa(er) + " تست غلط برای حل دوباره" : "");
       return A(h + (out.length ? ul(out) : "") + (extra ? "<p>امروز " + extra + " هم منتظر توست.</p>" : ""), [["برنامه", "plan"], ["شروع مطالعه", "study"], rv ? ["مرورها", "review"] : null]);
@@ -2495,19 +2743,20 @@ try {
   /* rendering */
   function chipsHtml(z) { return QUESTIONS.map(function (q) { return '<button type="button" data-tzq="' + z.esc(q[1]) + '">' + z.esc(q[1]) + "</button>"; }).join(""); }
   function btns(z, b) {
-    b = (b || []).filter(Boolean).slice(0, 3); if (!b.length) return "";
+    var VW = z.VIEWS || [];
+    b = (Array.isArray(b) ? b : []).filter(function (x) { return Array.isArray(x) && (x[1] === "@focus" || VW.indexOf(x[1]) >= 0); }).slice(0, 3); if (!b.length) return "";
     return '<div class="x-row">' + b.map(function (x) { return x[1] === "@focus" ? '<button class="x-b x-b--primary x-b--sm" type="button" data-act="focus-open">' + z.esc(x[0]) + "</button>" : '<button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="' + z.esc(x[1]) + '">' + z.esc(x[0]) + "</button>"; }).join("") + "</div>";
   }
   function paint() {
     var z = T(), o = loadC(), log = el("chat-log"); if (!log) return;
-    log.innerHTML = o.m.map(function (m) { return m.r === "u" ? '<div class="x-bub x-bub--u">' + z.esc(m.t) + "</div>" : '<div class="x-bub x-bub--b">' + m.h + (m.c ? '<div class="x-choices">' + chipsHtml(z) + "</div>" : "") + btns(z, m.b) + "</div>"; }).join("");
+    log.innerHTML = o.m.map(function (m) { return m.r === "u" ? '<div class="x-bub x-bub--u">' + z.esc(m.t) + "</div>" : '<div class="x-bub x-bub--b">' + cleanHtml(m.h) + (m.c ? '<div class="x-choices">' + chipsHtml(z) + "</div>" : "") + btns(z, m.b) + "</div>"; }).join("");
     log.scrollTop = log.scrollHeight;
     el("chat-chips").innerHTML = chipsHtml(z);
     var q = el("chat-quota");
     if (z.isPro()) q.textContent = "پرو: پرسش نامحدود.";
     else { var used = o.q.d === z.today() ? o.q.n : 0; q.textContent = "پلن رایگان: " + z.fa(Math.max(0, FREE_Q - used)) + " از " + z.fa(FREE_Q) + " پرسش امروز باقی مانده."; }
   }
-  function push(m) { loadC().m.push(m); saveC(); }
+  function push(m) { if (m.r === "b") m.h = cleanHtml(m.h); loadC().m.push(m); saveC(); }
   function ask(text) {
     text = String(text || "").trim().slice(0, 300); if (!text) return;
     var z = T(), o = loadC(), d = z.today();
@@ -2919,7 +3168,9 @@ try {
   if (typeof window.TZ !== "function") return;
   function T() { return window.TZ(); }
   function q(s, r) { return (r || document).querySelector(s); }
-  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function safeParse(text) { return JSON.parse(text, function (k, v) { return (k === "__proto__" || k === "constructor" || k === "prototype") ? undefined : v; }); }
+  function cssEsc(s) { s = String(s == null ? "" : s); try { if (window.CSS && typeof CSS.escape === "function") return CSS.escape(s); } catch (e) {} return s.replace(/[\0-\x1f\x7f]/g, "").replace(/[^\w\u00a0-\uffff-]/g, "\\$&"); }
+  function rd(k, d) { try { var v = safeParse(localStorage.getItem(k) || "null"); if (v == null) return d; if (d && typeof d === "object" && (typeof v !== "object" || Array.isArray(v))) return d; return v; } catch (e) { return d; } }
   function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function dd(a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
   var st = document.createElement("style");
@@ -2935,7 +3186,7 @@ try {
 
   /* تراز of a test, from its subject percentages */
   function tz(z, t) { var pm = {}; z.subs().forEach(function (s) { var p = z.testPct(t, s.id); if (p !== null) pm[s.id] = p; }); return z.konkurTaraz(pm); }
-  function goal() { var g = rd("tz_goal", {}); return { major: g.major || "", uni: g.uni || "", taraz: +g.taraz || 0 }; }
+  function goal() { var g = rd("tz_goal", {}); return { major: typeof g.major === "string" ? g.major.slice(0, 500) : "", uni: typeof g.uni === "string" ? g.uni.slice(0, 500) : "", taraz: isFinite(+g.taraz) ? +g.taraz || 0 : 0 }; }
   function goalState(z) {
     var g = goal(), lt = z.lastTest(), cur = lt ? tz(z, lt) : null;
     var weak = lt ? z.subs().map(function (s) { return { n: s.id, p: z.testPct(lt, s.id) }; }).filter(function (x) { return x.p !== null; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 2) : [];
@@ -2956,7 +3207,7 @@ try {
     if (ts.length === 3 && ts[2] < ts[0] * 0.95) out.push({ id: "taraz", i: "📉", bad: 1, t: "ترازت در ۳ آزمون اخیر " + z.fa(Math.round((1 - ts[2] / ts[0]) * 100)) + "٪ افت کرده، از " + z.fa(ts[0]) + " به " + z.fa(ts[2]) + ".", b: "بررسی آزمون‌ها", v: "tests" });
     if (z.S.sessions.length) {
       var last = {}; z.S.sessions.forEach(function (s) { if (!last[s.sub] || s.d > last[s.sub]) last[s.sub] = s.d; });
-      var ng = z.subs().filter(function (s) { return !last[s.id] || dd(last[s.id], t) >= 7; }).map(function (s) { return z.esc(s.id); });
+      var ng = z.subs().filter(function (s) { return !last[s.id] || dd(last[s.id], t) >= 7; }).map(function (s) { return s.id; });
       if (ng.length) out.push({ id: "neg", i: "📚", t: "«" + ng.slice(0, 3).join("، ") + "»" + (ng.length > 3 ? " و " + z.fa(ng.length - 3) + " درس دیگر" : "") + " ۷ روز یا بیشتر است که خوانده نشده.", b: "برنامه‌ریزی", v: "plan" });
     }
     var od = z.dueReviews().filter(function (r) { return r.due < t; }).length;
@@ -2973,7 +3224,7 @@ try {
     var box = q("#x-alerts"), gb = q("#x-goal");
     if (!box) { q(".x-vh", v).insertAdjacentHTML("afterend", '<div class="x-al" id="x-alerts" aria-label="هشدارهای هوشمند"></div><article class="x-card x-gl" id="x-goal"></article>'); box = q("#x-alerts"); gb = q("#x-goal"); }
     box.innerHTML = alerts(z).map(function (a) {
-      return '<div class="x-al__c' + (a.bad ? " x-al__c--bad" : "") + '" role="status"><span class="x-al__i" aria-hidden="true">' + a.i + "</span><p>" + a.t + '</p><button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="' + a.v + '">' + a.b + '</button><button class="x-icon" type="button" data-xal="' + a.id + '" aria-label="بستن این هشدار تا فردا">✕</button></div>';
+      return '<div class="x-al__c' + (a.bad ? " x-al__c--bad" : "") + '" role="status"><span class="x-al__i" aria-hidden="true">' + z.esc(a.i) + "</span><p>" + z.esc(a.t) + '</p><button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="' + z.esc(a.v) + '">' + z.esc(a.b) + '</button><button class="x-icon" type="button" data-xal="' + z.esc(a.id) + '" aria-label="بستن این هشدار تا فردا">✕</button></div>';
     }).join("");
     var s = goalState(z), g = s.g;
     if (!g.taraz) { gb.innerHTML = '<div class="x-card__top"><h3>هدف‌گذاری</h3><button class="x-b x-b--soft x-b--sm" type="button" data-xgo="goal">ثبت هدف</button></div><p class="x-muted">رشته، دانشگاه و تراز هدفت را بنویس تا فاصله‌ات را هر روز ببینی.</p>'; return; }
@@ -3009,7 +3260,11 @@ try {
 
   /* 4) night-before checklist */
   var DEF = ["کارت ورود به جلسه، چاپ‌شده", "کارت ملی یا شناسنامه عکس‌دار", "دو مداد مشکی نرم", "پاک‌کن و مدادتراش", "ساعت مچی ساده، غیرهوشمند", "آب و خوراکی سبک", "خواب کافی، دست‌کم ۷ ساعت", "مسیر و زمان رسیدن به حوزه", "دو زنگ هشدار برای صبح", "مرور سبک فرمول‌ها و نکته‌ها", "لباس راحت و چندلایه", "دستمال کاغذی و داروی شخصی"];
-  function ck() { var c = rd("tz_checklist", null); if (!c || !Array.isArray(c.items)) c = { items: DEF.map(function (t, i) { return { id: "d" + i, t: t, c: false }; }) }; return c; }
+  function ck() {
+    var c = rd("tz_checklist", null); if (!c || typeof c !== "object" || !Array.isArray(c.items)) c = { items: DEF.map(function (t, i) { return { id: "d" + i, t: t, c: false }; }) };
+    c = { items: c.items.filter(function (x) { return x && typeof x === "object" && typeof x.id === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(x.id); }).map(function (x) { return { id: x.id, t: String(x.t == null ? "" : x.t).slice(0, 80), c: x.c === true, u: x.u ? 1 : 0 }; }) };
+    return c;
+  }
   function paintCheck(z) {
     var P = q("#tool-panel"); if (!P) return;
     var c = ck(), n = c.items.filter(function (x) { return x.c; }).length, all = c.items.length, p = all ? Math.round((n / all) * 100) : 0;
@@ -3052,7 +3307,7 @@ try {
       if (a === "reset") { if (!confirm("همه تیک‌ها برداشته شود؟")) return; c.items.forEach(function (x) { x.c = false; }); }
       else if (a === "tick") c.items.forEach(function (x) { if (x.id === id) x.c = b.checked; });
       else if (a === "del") c.items = c.items.filter(function (x) { return x.id !== id; });
-      wr("tz_checklist", c); paintCheck(z); if (a === "tick") { var nb = q('[data-xck="tick"][data-id="' + id + '"]'); if (nb) nb.focus(); }
+      wr("tz_checklist", c); paintCheck(z); if (a === "tick") { var nb = q('[data-xck="tick"][data-id="' + cssEsc(id) + '"]'); if (nb) nb.focus(); }
       return;
     }
     if (b.getAttribute("data-t") === "night") paintCheck(z);
