@@ -17,7 +17,7 @@
     <meta name="robots" content="index, follow" />
     <!-- canonical: replace with the final public address -->
     <link rel="canonical" href="https://tarazyar.ir/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233B2FC9'/%3E%3Cstop offset='1' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Crect x='6' y='40' width='36' height='4' rx='2'/%3E%3Crect x='9' y='28' width='8' height='14' rx='4'/%3E%3Crect x='20' y='20' width='8' height='22' rx='4'/%3E%3Crect x='31' y='13' width='8' height='29' rx='4'/%3E%3Cpath d='M35 1l1.4 3.6L40 6l-3.6 1.4L35 11l-1.4-3.6L30 6l3.6-1.4z'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="ترازیار" />
@@ -381,6 +381,20 @@
         .x-tabbar { left: 0; right: 0; }
         .x-sheet { top: 0; right: 0; bottom: 0; left: 0; }
       }
+      /* assistant chat */
+      .x-chat { display: grid; gap: 12px; }
+      .x-chat__log { display: flex; flex-direction: column; gap: 10px; min-height: 200px; max-height: 58vh; overflow-y: auto; padding: 4px 2px; overscroll-behavior: contain; }
+      .x-bub { max-width: 88%; padding: 10px 14px; border-radius: var(--r-m); font: var(--type-body); line-height: 1.8; overflow-wrap: anywhere; }
+      .x-bub--u { align-self: flex-end; background: var(--x-indigo-fill); color: #fff; border-end-end-radius: 4px; }
+      .x-bub--b { align-self: flex-start; background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-end-start-radius: 4px; }
+      .x-bub ul { margin: 6px 0 0; padding-inline-start: 18px; }
+      .x-bub .x-row, .x-bub .x-choices { margin-top: 10px; }
+      .x-chat__form { display: flex; gap: 8px; }
+      .x-chat__form .x-in { flex: 1; }
+      .x-chat__quota { color: var(--text-secondary); font: var(--type-caption); }
+      .x-fab { position: fixed; left: 16px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #3B2FC9; color: #fff; box-shadow: var(--hark-shadow); cursor: pointer; }
+      .x-fab svg { width: 26px; height: 26px; }
+      .x-fab[hidden] { display: none; }
     </style>
   </head>
   <body>
@@ -460,7 +474,7 @@
         </section>
 
         <section class="x-view" id="v-dash" hidden aria-labelledby="dash-title">
-          <div class="x-vh"><div><h2 id="dash-title">سلام!</h2><p id="dash-sub"></p></div><button class="x-probtn" type="button" data-act="go" data-v="sub" id="dash-pro">پرو</button></div>
+          <div class="x-vh"><div><h2 id="dash-title">سلام!</h2><p id="dash-sub"></p></div><div class="x-row"><button class="x-b x-b--soft" type="button" data-rc="open">کارنامه من</button><button class="x-probtn" type="button" data-act="go" data-v="sub" id="dash-pro">پرو</button></div></div>
           <aside class="x-card x-a2hs" id="a2hs" hidden aria-labelledby="a2hs-title">
             <div class="x-card__top"><h3 id="a2hs-title">ترازیار را به صفحه اصلی گوشی اضافه کن</h3><button class="x-icon" type="button" data-act="a2hs-close" aria-label="بستن">✕</button></div>
             <p class="x-muted">مثل یک اپ باز می‌شود، تمام‌صفحه و بدون نوار مرورگر.</p>
@@ -555,7 +569,8 @@
         </section>
 
         <section class="x-view" id="v-stats" hidden aria-labelledby="stats-title">
-          <div class="x-vh"><div><h2 id="stats-title">تحلیل عملکرد</h2><p>از روی جلسه‌ها، برنامه و تست‌های ثبت‌شده.</p></div></div>
+          <div class="x-vh"><div><h2 id="stats-title">تحلیل عملکرد</h2><p>از روی جلسه‌ها، برنامه و تست‌های ثبت‌شده.</p></div>
+            <div class="x-row"><button class="x-b x-b--soft" type="button" data-rc="open">کارنامه من</button><button class="x-b x-b--primary" type="button" data-xx="xlsx">خروجی اکسل حرفه‌ای</button><button class="x-b x-b--sm" type="button" data-xx="csv">CSV</button></div></div>
           <article class="x-card x-hidden" id="heat-locked"></article>
           <article class="x-card" id="heat-card"><div class="x-card__top"><h3>نقشه فعالیت ۱۶ هفته اخیر</h3><span class="x-legend">کم <i style="background:var(--stroke-secondary)"></i><i style="background:color-mix(in srgb,var(--x-teal) 30%,var(--fill-tertiary))"></i><i style="background:color-mix(in srgb,var(--x-teal) 60%,var(--fill-tertiary))"></i><i style="background:color-mix(in srgb,var(--x-indigo-fill) 60%,var(--x-teal))"></i><i style="background:var(--x-indigo-fill)"></i> زیاد</span></div><div class="x-heat" id="heat" role="img" aria-label="دقیقه مطالعه هر روز در ۱۶ هفته اخیر"></div><p class="x-muted" id="heat-sum"></p></article>
           <article class="x-card"><h3>بهترین ساعات بازدهی</h3><p class="x-muted" id="hours-sum"></p><div class="x-chart x-chart--tall"><canvas id="ch-hours" role="img" aria-label="دقیقه مطالعه و درصد درستی تست به تفکیک ساعت روز"></canvas></div></article>
@@ -733,7 +748,7 @@
           <article class="x-card">
             <h3>خروجی / ورودی داده <span class="x-lockmark x-pro">پرو</span></h3>
             <p class="x-muted" id="store-note">اطلاعات فقط در حافظه همین صفحه است و با بستن آن پاک می‌شود. متن خروجی را کپی و جایی نگه دار.</p>
-            <div class="x-row"><button class="x-b x-b--primary" type="button" data-act="export">ساخت خروجی</button><button class="x-b" type="button" data-act="copy-export">کپی</button></div>
+            <div class="x-row"><button class="x-b x-b--primary" type="button" data-act="export">ساخت خروجی</button><button class="x-b" type="button" data-act="copy-export">کپی</button><button class="x-b" type="button" data-xx="xlsx">خروجی اکسل حرفه‌ای</button><button class="x-b x-b--sm" type="button" data-xx="csv">CSV</button></div>
             <label class="x-field"><span>متن خروجی (JSON)</span><textarea id="export-box" readonly aria-label="متن خروجی داده"></textarea></label>
             <label class="x-field"><span>متن ورودی را اینجا بچسبان</span><textarea id="import-box" aria-label="متن ورودی داده"></textarea></label>
             <div class="x-row"><button class="x-b" type="button" data-act="import">بارگذاری ورودی</button></div>
@@ -754,6 +769,19 @@
               <button class="x-b x-b--danger" type="button" data-act="reset">بازنشانی کامل</button>
             </div>
             <div class="x-row"><button class="x-b" type="button" data-act="go" data-v="home">درباره ترازیار و پرسش‌های متداول</button><a class="x-b" href="https://t.me/TarazyarBot" target="_blank" rel="noopener">پشتیبانی در تلگرام</a></div>
+          </article>
+        </section>
+
+        <section class="x-view" id="v-assistant" hidden aria-labelledby="chat-title">
+          <div class="x-vh"><div><h2 id="chat-title">دستیار هوشمند ترازیار</h2><p>از روی آزمون‌ها، جلسه‌ها، برنامه و مرورهای خودت جواب می‌دهد؛ آفلاین و روی همین دستگاه.</p></div><button class="x-b x-b--sm" type="button" id="chat-clear">پاک کردن گفتگو</button></div>
+          <article class="x-card x-chat">
+            <div class="x-chat__log" id="chat-log" role="log" aria-live="polite" aria-label="گفتگو با دستیار"></div>
+            <div class="x-choices" id="chat-chips" role="group" aria-label="پرسش‌های آماده"></div>
+            <form class="x-chat__form" id="chat-form" autocomplete="off">
+              <input class="x-in" id="chat-in" name="q" maxlength="300" placeholder="مثلاً: امروز چی بخونم؟" aria-label="پیام به دستیار" />
+              <button class="x-b x-b--primary" type="submit">ارسال</button>
+            </form>
+            <p class="x-chat__quota" id="chat-quota"></p>
           </article>
         </section>
       </main>
@@ -783,6 +811,7 @@
           <button type="button" data-act="go" data-v="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" /><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1" /></svg>ابزارها</button>
           <button type="button" data-act="go" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9" /></svg>تحلیل</button>
           <button type="button" data-act="go" data-v="advisor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>مشاور</button>
+          <button type="button" data-act="go" data-v="assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10h-6l-4 4v-4H5z" /><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.4" /></svg>دستیار هوشمند</button>
           <button type="button" data-act="go" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></svg>تنظیمات</button>
           <button type="button" data-act="focus-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></svg>حالت تمرکز</button>
           <button type="button" data-act="go" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></svg>درباره</button>
@@ -2016,7 +2045,7 @@ function applyData(o) {
 }
 
 /* ---------- router ---------- */
-var VIEWS = ["home", "dash", "plan", "study", "tests", "topics", "review", "errors", "tools", "stats", "advisor", "settings", "sub", "quiz"];
+var VIEWS = ["home", "dash", "plan", "study", "tests", "topics", "review", "errors", "tools", "stats", "advisor", "settings", "sub", "quiz", "assistant"];
 var GATED_VIEW = { review: "review", errors: "errors" };
 var MAIN_TABS = ["dash", "plan", "study", "tests"];
 function go(v) {
@@ -2070,6 +2099,7 @@ function renderView() {
   }
   else if (v === "settings") renderSettings();
   else if (v === "sub") renderSub();
+  if (window.tzChatHook) window.tzChatHook(v);
 }
 function reportText() {
   var w = weekData(), from = addDays(today(), -6), h = null, est = null;
@@ -2292,6 +2322,9 @@ document.addEventListener("click", function (e) {
   ev.userChoice.then(function (r) { if (r && r.outcome === "accepted") { S.prefs.a2hsOff = true; save(); } deferredInstall = null; paintA2hs(); }, function () {});
 });
 
+/* ---------- bridge for the assistant script ---------- */
+window.TZ = function () { return { S: S, UI: UI, go: go, isPro: isPro, today: today, daysLeft: daysLeft, examIso: examIso, jLong: jLong, fa: fa, esc: esc, hm: hm, pctTxt: pctTxt, phase: phase, todayBlocks: todayBlocks, blkTitle: blkTitle, KIND: KIND, DAYS: DAYS, dayIdx: dayIdx, dueReviews: dueReviews, dueErrors: dueErrors, dueCards: dueCards, sm2Due: sm2Due, weakTopics: weakTopics, lastTest: lastTest, testPct: testPct, testAvg: testAvg, subs: subs, estimate: estimate, rangeTxt: rangeTxt, topicPct: topicPct, neglected: neglected, minsOn: minsOn, goalMin: goalMin, streak: streak, planPct: planPct, lateBlocks: lateBlocks, addDays: addDays, weekStart: weekStart, toast: toast, testsSorted: testsSorted, subById: subById, konkurTaraz: konkurTaraz, rankFrom: rankFrom, gpaCalc: gpaCalc, GROUPS: GROUPS, STATUS: STATUS, openSheet: openSheet, closeSheet: closeSheet, renderTools: renderTools }; };
+
 /* ---------- start ---------- */
 try {
   var restored = load();
@@ -2319,6 +2352,726 @@ try {
   } else SUB.pro = null;
   save();
 } catch (e) { tzSafeShow(false); }
+})();
+    </script>
+    <button class="x-fab" id="chat-fab" type="button" data-act="go" data-v="assistant" aria-label="دستیار هوشمند ترازیار" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10h-6l-4 4v-4H5z" /><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.6" /></svg></button>
+    <script>
+/* ---------- دستیار هوشمند ترازیار (offline, rule-based) ---------- */
+(function () {
+  if (typeof window.TZ !== "function") return;
+  var KEY = "tz_chat", FREE_Q = 5, MAX = 50;
+  function T() { return window.TZ(); }
+  function el(id) { return document.getElementById(id); }
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var mem = null;
+  function loadC() {
+    if (mem) return mem;
+    var o = null; try { var ls = store(); o = ls && JSON.parse(ls.getItem(KEY) || "null"); } catch (e) { o = null; }
+    if (!o || !Array.isArray(o.m)) o = { m: [], q: { d: "", n: 0 } };
+    if (!o.q) o.q = { d: "", n: 0 };
+    return (mem = o);
+  }
+  function saveC() { var o = loadC(); if (o.m.length > MAX) o.m = o.m.slice(-MAX); try { var ls = store(); if (ls) ls.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* normalize Persian text */
+  function norm(s) {
+    return String(s || "")
+      .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
+      .replace(/[\u200c\u200d\u200e\u200f\u00ad]/g, "").replace(/[\u064b-\u065f\u0670\u0640]/g, "")
+      .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+      .replace(/[؟?!.,،؛:]/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  var QUESTIONS = [
+    ["today", "امروز چی بخونم؟"], ["taraz", "ترازم و رتبه‌ام چنده؟"], ["weak", "ضعیف‌ترین درسم کدومه؟"], ["week", "برنامه هفته‌ام"],
+    ["days", "چند روز تا کنکور مونده؟"], ["review", "مرور امروز"], ["errors", "خطاهای پرتکرارم"], ["mood", "خسته‌ام و انگیزه ندارم"], ["strategy", "چطور تست بزنم؟"]
+  ];
+  var INTENTS = {
+    greet: ["سلام", "درود", "hello", "hi", "صبح بخیر", "شب بخیر", "خوبی"],
+    today: ["امروز چی", "امروز چه", "چی بخونم", "چه بخونم", "چی بخوانم", "چه بخوانم", "برنامه امروز", "الان چی", "کار امروز"],
+    taraz: ["تراز", "رتبه", "رتبم", "قبولی", "قبول میشم", "تخمین"],
+    weak: ["ضعیف", "ضعف", "بدترین", "کدوم درس", "کدام درس", "عقبم"],
+    week: ["هفته", "هفتگی", "برنامه"],
+    days: ["چند روز", "روز مونده", "روز مانده", "تا کنکور", "کنکور کی", "کنکور چه روزی", "وقت دارم", "زمان مونده"],
+    review: ["مرور", "لایتنر", "فلش"],
+    errors: ["خطا", "اشتباه", "غلط"],
+    mood: ["خسته", "استرس", "انگیزه", "ناامید", "کلافه", "حوصله", "میترسم", "اضطراب", "نگران", "خوابم", "بریدم", "افسرده"],
+    strategy: ["تست بزنم", "تستزنی", "تست زدن", "روش تست", "استراتژی", "چطور تست", "چجوری تست", "نمره منفی", "مدیریت زمان"]
+  };
+  Object.keys(INTENTS).forEach(function (k) { INTENTS[k] = INTENTS[k].map(norm); });
+  window.tzAssist = { add: function (k, words, fn, q) { INTENTS[k] = words.map(norm); R[k] = fn; if (q) QUESTIONS.push([k, q]); } };
+  function detect(text) {
+    var t = " " + norm(text) + " ", best = null, bs = 0;
+    Object.keys(INTENTS).forEach(function (k) {
+      var sc = 0; INTENTS[k].forEach(function (w) { if (t.indexOf(w) >= 0) sc += w.length; });
+      if (k === "greet" && sc) sc = Math.min(sc, 3);
+      if (sc > bs) { bs = sc; best = k; }
+    });
+    return best;
+  }
+
+  /* answers, from the app's stored data */
+  function ul(a) { return "<ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+  function A(h, b) { return { h: h, b: b || [] }; }
+  var R = {
+    greet: function (z) {
+      var p = z.S.profile || {}, n = z.minsOn(z.today()), st = z.streak();
+      return A("سلام" + (p.name ? " " + z.esc(p.name) : "") + "! من دستیار ترازیارم. امروز " + (n ? z.hm(n) + " مطالعه ثبت کردی" : "هنوز مطالعه‌ای ثبت نکردی") + (st ? " و زنجیره‌ات " + z.fa(st) + " روزه است" : "") + ". هر کدام از سؤال‌های پایین را بپرس.", [["داشبورد", "dash"]]);
+    },
+    today: function (z) {
+      var tb = z.todayBlocks(), left = tb.filter(function (b) { return !b.done; }), done = z.minsOn(z.today()), goal = z.goalMin(), out = [];
+      var rv = z.dueReviews().length + z.sm2Due().length, er = z.dueErrors().length;
+      var h = "<b>امروز:</b> " + z.hm(done) + " از هدف " + z.hm(goal) + " خوانده‌ای.";
+      if (left.length) out = left.slice(0, 5).map(function (b) { return "<b>" + z.esc(z.blkTitle(b)) + "</b> · " + z.KIND[b.kind] + " · " + z.fa(b.min) + " دقیقه"; });
+      else if (tb.length) h += " همه بلوک‌های برنامه امروز تیک خورده‌اند؛ آفرین!";
+      else { var w = z.weakTopics().slice(0, 3); h += " برای امروز برنامه‌ای نساختی. پیشنهادم:"; out = w.map(function (x) { return "<b>" + z.esc(x.s.id) + "</b> · " + z.esc(x.t.name) + " <small>(" + x.why.join("، ") + ")</small>"; }); }
+      if (left.length) h += " بلوک‌های باقی‌مانده:";
+      var extra = (rv ? z.fa(rv) + " مرور" : "") + (rv && er ? " و " : "") + (er ? z.fa(er) + " تست غلط برای حل دوباره" : "");
+      return A(h + (out.length ? ul(out) : "") + (extra ? "<p>امروز " + extra + " هم منتظر توست.</p>" : ""), [["برنامه", "plan"], ["شروع مطالعه", "study"], rv ? ["مرورها", "review"] : null]);
+    },
+    taraz: function (z) {
+      var e = z.estimate(), lt = z.lastTest();
+      if (!e) return A("هنوز آزمونی ثبت نکردی، پس تراز و رتبه‌ات را نمی‌توانم تخمین بزنم. کارنامه اولین آزمون آزمایشی را وارد کن، یا با ابزار تراز درصدهایت را حساب کن.", [["ثبت آزمون", "tests"], ["ابزار تراز", "tools"]]);
+      return A("از روی <b>" + z.esc(lt.name) + "</b> (میانگین " + z.pctTxt(z.testAvg(lt)) + "):" + ul(["تراز آزمون: <b>" + z.fa(e.k) + "</b>", "نمره کل با سوابق تحصیلی (" + z.fa(Math.round(e.w * 100)) + "٪): <b>" + z.fa(e.T) + "</b>", "رتبه تخمینی کشوری: <b>" + z.rangeTxt(e.r.nat) + "</b>", "رتبه تخمینی در منطقه " + z.fa(e.reg) + ": <b>" + z.rangeTxt(e.r.reg) + "</b>"]) + "<p>این عددها تقریبی‌اند؛ عدد رسمی فقط از سازمان سنجش.</p>", [["ابزار تخمین رتبه", "tools"], ["روند آزمون‌ها", "tests"], ["مشاور", "advisor"]]);
+    },
+    weak: function (z) {
+      var lt = z.lastTest(), out = [];
+      if (lt) z.subs().map(function (s) { return { s: s, p: z.testPct(lt, s.id) }; }).filter(function (x) { return x.p !== null; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 3).forEach(function (x) { out.push("<b>" + z.esc(x.s.id) + "</b>: " + z.pctTxt(x.p) + " در آخرین آزمون"); });
+      else z.subs().slice().sort(function (a, b) { return z.topicPct(a.id) - z.topicPct(b.id); }).slice(0, 3).forEach(function (s) { out.push("<b>" + z.esc(s.id) + "</b>: " + z.fa(Math.round(z.topicPct(s.id))) + "٪ مباحث پیش رفته"); });
+      var wt = z.weakTopics().slice(0, 3).map(function (x) { return z.esc(x.s.id) + " · " + z.esc(x.t.name); });
+      var ng = z.neglected().slice(0, 2).map(function (x) { return z.esc(x.s.id); });
+      return A((lt ? "ضعیف‌ترین درس‌هایت:" : "هنوز آزمونی نداری؛ از روی پیشرفت مباحث، عقب‌ترین درس‌ها:") + ul(out) + (wt.length ? "<p>مباحثی که اول سراغشان برو: " + wt.join("، ") + ".</p>" : "") + (ng.length ? "<p>" + ng.join(" و ") + " چند روز است خوانده نشده.</p>" : ""), [["مباحث", "topics"], ["آزمون‌ها", "tests"], ["تحلیل", "stats"]]);
+    },
+    week: function (z) {
+      var p = z.S.plan;
+      if (!p || p.week !== z.weekStart(z.today())) return A("برنامه این هفته هنوز ساخته نشده. از بخش برنامه یک برنامه هفتگی خودکار بساز.", [["ساخت برنامه", "plan"]]);
+      var ti = z.dayIdx(z.today()), rows = p.days.map(function (d, i) { var all = 0, dn = 0; d.forEach(function (b) { all += b.min; if (b.done) dn += b.min; }); return (i === ti ? "<b>" + z.DAYS[i] + " (امروز)</b>" : z.DAYS[i]) + ": " + (all ? z.hm(all) + (dn ? " · " + z.fa(Math.round((dn / all) * 100)) + "٪ انجام" : "") : "استراحت"); });
+      var late = z.lateBlocks().length;
+      return A("این هفته " + z.pctTxt(z.planPct(p)) + " برنامه انجام شده." + ul(rows) + (late ? "<p>" + z.fa(late) + " بلوک عقب افتاده داری؛ در صفحه برنامه می‌توانی آن‌ها را در روزهای باقی‌مانده پخش کنی.</p>" : ""), [["برنامه هفته", "plan"], ["تحلیل", "stats"]]);
+    },
+    days: function (z) {
+      var d = z.daysLeft();
+      if (d < 0) return A("تاریخ کنکوری که در تنظیمات گذاشتی (" + z.jLong(z.examIso()) + ") گذشته. تاریخ کنکور بعدی را در تنظیمات عوض کن.", [["تنظیمات", "settings"]]);
+      return A("تا کنکور (" + z.jLong(z.examIso()) + ") <b>" + z.fa(d) + " روز</b> مانده؛ حدود " + z.fa(Math.floor(d / 7)) + " هفته. الان در مرحله <b>" + z.phase() + "</b> هستی. با هدف روزانه " + z.hm(z.goalMin()) + " یعنی حدود " + z.fa(Math.round((d * z.goalMin()) / 60)) + " ساعت مطالعه دیگر.", [["برنامه", "plan"], ["داشبورد", "dash"]]);
+    },
+    review: function (z) {
+      var rv = z.dueReviews(), sm = z.sm2Due(), cd = z.dueCards();
+      if (!rv.length && !sm.length && !cd.length) return A("برای امروز مروری نمانده. هر جلسه‌ای که با مبحث ثبت کنی، مرورهای روز ۱، ۷ و ۳۰ را خودکار می‌سازد.", [["ثبت جلسه", "study"]]);
+      var items = rv.slice(0, 5).map(function (r) { return "<b>" + z.esc(r.topic) + "</b> · " + z.esc(r.sub) + " · مرور روز " + z.fa(r.k); });
+      return A("امروز " + z.fa(rv.length) + " مرور ۱-۷-۳۰" + (sm.length ? "، " + z.fa(sm.length) + " مرور هوشمند" : "") + (cd.length ? " و " + z.fa(cd.length) + " فلش‌کارت" : "") + " داری." + (items.length ? ul(items) : ""), [["رفتن به مرور", "review"], ["داشبورد", "dash"]]);
+    },
+    errors: function (z) {
+      var E = z.S.errors || [];
+      if (!E.length) return A("دفتر اشتباهاتت هنوز خالی است. هر تست غلط را با نوع خطا ثبت کن تا الگوی اشتباه‌هایت را پیدا کنم.", [["دفتر اشتباهات", "errors"]]);
+      var ty = {}, tp = {}; E.forEach(function (e) { ty[e.type] = (ty[e.type] || 0) + 1; if (!e.solved) { var k = e.sub + (e.topic ? " · " + e.topic : ""); tp[k] = (tp[k] || 0) + 1; } });
+      var tl = Object.keys(ty).sort(function (a, b) { return ty[b] - ty[a]; }).slice(0, 3).map(function (k) { return "<b>" + z.esc(k) + "</b>: " + z.fa(ty[k]) + " بار"; });
+      var pl = Object.keys(tp).sort(function (a, b) { return tp[b] - tp[a]; }).slice(0, 3).map(function (k) { return z.esc(k) + " (" + z.fa(tp[k]) + ")"; });
+      var due = z.dueErrors().length, top = Object.keys(ty).sort(function (a, b) { return ty[b] - ty[a]; })[0];
+      var tip = { "بی‌دقتی": "قبل از زدن گزینه، صورت سؤال را دوباره بخوان و زیر «نیست» و «همواره» خط بکش.", "کمبود زمان": "تست‌ها را دوری بزن و روی هر سؤال سخت بیش از یک دقیقه نمان.", "مفهومی": "برگرد سراغ درسنامه همان مبحث و بعد تست تألیفی بزن.", "فراموشی فرمول/حفظی": "فرمول‌ها را فلش‌کارت کن و در مرور ۱-۷-۳۰ بگذار.", "نخوانده": "این مباحث را در برنامه هفته بگذار." }[top] || "";
+      return A("پرتکرارترین نوع خطاهایت:" + ul(tl) + (pl.length ? "<p>بیشترین غلط حل‌نشده: " + pl.join("، ") + ".</p>" : "") + (tip ? "<p>" + tip + "</p>" : "") + (due ? "<p>امروز " + z.fa(due) + " تست غلط برای حل دوباره داری.</p>" : ""), [["دفتر اشتباهات", "errors"], ["آزمونک", "quiz"]]);
+    },
+    mood: function (z, text) {
+      var t = norm(text), st = z.streak(), h;
+      if (/استرس|اضطراب|میترسم|نگران/.test(t)) h = "استرس قبل از کنکور طبیعی است و یعنی برایت مهم است. یک تمرین کوتاه: ۴ ثانیه دم، ۴ ثانیه نگه دار، ۶ ثانیه بازدم، پنج بار. بعد فقط به جلسه بعدی فکر کن، نه کل کنکور.";
+      else if (/خسته|خوابم|بریدم/.test(t)) h = "خستگی یعنی زحمت کشیدی. ده دقیقه دور از گوشی استراحت کن، آب بخور و کمی راه برو. بعد یک پومودوروی کوتاه با درسی که دوستش داری شروع کن.";
+      else h = "انگیزه بعد از شروع می‌آید، نه قبلش. فقط ۲۵ دقیقه شروع کن؛ اغلب همین کافی است که راه بیفتی.";
+      h += st ? " تا الان " + z.fa(st) + " روز پشت هم خواندی؛ این را خراب نکن 💪" : " امروز می‌تواند روز اول زنجیره‌ات باشد.";
+      return A(h, [["شروع تایمر تمرکز", "@focus"], ["داشبورد", "dash"]]);
+    },
+    strategy: function () {
+      return A("روش تست‌زنی که بیشترین درصد را می‌دهد:" + ul([
+        "<b>سه دور:</b> دور اول فقط سؤال‌های مطمئن، دور دوم سؤال‌های وقت‌گیر، دور سوم بقیه.",
+        "<b>نمره منفی:</b> هر غلط یک‌سوم درست را کم می‌کند؛ فقط وقتی جواب بده که دست‌کم دو گزینه را رد کرده باشی.",
+        "<b>زمان:</b> برای هر درس سقف زمان بگذار و روی یک سؤال بیش از ۹۰ ثانیه نمان.",
+        "<b>تحلیل:</b> بعد از هر آزمون، هر غلط و نزده را با نوع خطا در دفتر اشتباهات ثبت کن.",
+        "<b>تمرین:</b> تست‌ها را زمان‌دار و در ساعت برگزاری کنکور بزن."
+      ]), [["آزمونک زمان‌دار", "quiz"], ["دفتر اشتباهات", "errors"], ["ثبت آزمون", "tests"]]);
+    }
+  };
+  function fallback() {
+    return { h: "این را هنوز متوجه نمی‌شوم 🙏 این سؤال‌ها را می‌فهمم:", b: [["داشبورد", "dash"]], c: true };
+  }
+
+  /* rendering */
+  function chipsHtml(z) { return QUESTIONS.map(function (q) { return '<button type="button" data-tzq="' + z.esc(q[1]) + '">' + z.esc(q[1]) + "</button>"; }).join(""); }
+  function btns(z, b) {
+    b = (b || []).filter(Boolean).slice(0, 3); if (!b.length) return "";
+    return '<div class="x-row">' + b.map(function (x) { return x[1] === "@focus" ? '<button class="x-b x-b--primary x-b--sm" type="button" data-act="focus-open">' + z.esc(x[0]) + "</button>" : '<button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="' + z.esc(x[1]) + '">' + z.esc(x[0]) + "</button>"; }).join("") + "</div>";
+  }
+  function paint() {
+    var z = T(), o = loadC(), log = el("chat-log"); if (!log) return;
+    log.innerHTML = o.m.map(function (m) { return m.r === "u" ? '<div class="x-bub x-bub--u">' + z.esc(m.t) + "</div>" : '<div class="x-bub x-bub--b">' + m.h + (m.c ? '<div class="x-choices">' + chipsHtml(z) + "</div>" : "") + btns(z, m.b) + "</div>"; }).join("");
+    log.scrollTop = log.scrollHeight;
+    el("chat-chips").innerHTML = chipsHtml(z);
+    var q = el("chat-quota");
+    if (z.isPro()) q.textContent = "پرو: پرسش نامحدود.";
+    else { var used = o.q.d === z.today() ? o.q.n : 0; q.textContent = "پلن رایگان: " + z.fa(Math.max(0, FREE_Q - used)) + " از " + z.fa(FREE_Q) + " پرسش امروز باقی مانده."; }
+  }
+  function push(m) { loadC().m.push(m); saveC(); }
+  function ask(text) {
+    text = String(text || "").trim().slice(0, 300); if (!text) return;
+    var z = T(), o = loadC(), d = z.today();
+    if (o.q.d !== d) o.q = { d: d, n: 0 };
+    push({ r: "u", t: text });
+    if (!z.isPro() && o.q.n >= FREE_Q) {
+      push({ r: "b", h: "امروز " + z.fa(FREE_Q) + " پرسش رایگانت تمام شد 🌱 فردا دوباره می‌توانی بپرسی، یا با اشتراک پرو هر چقدر خواستی از دستیار بپرس؛ همراه با برنامه هوشمند و تحلیل کامل.", b: [["دیدن اشتراک پرو", "sub"]] });
+    } else {
+      if (!z.isPro()) o.q.n++;
+      var k = detect(text), a;
+      try { a = !z.S.profile ? A("اول پروفایلت را بساز تا از روی داده‌های خودت جواب بدهم.", [["شروع", "home"]]) : k ? R[k](z, text) : fallback(); } catch (e) { a = fallback(); }
+      push({ r: "b", h: a.h, b: a.b, c: a.c });
+    }
+    saveC(); paint();
+  }
+
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "chat-form") return;
+    e.preventDefault(); var i = el("chat-in"); ask(i.value); i.value = ""; i.focus();
+  });
+  document.addEventListener("click", function (e) {
+    var q = e.target.closest && e.target.closest("[data-tzq]"); if (q) { ask(q.getAttribute("data-tzq")); return; }
+    if (e.target.closest && e.target.closest("#chat-clear")) { var o = loadC(); o.m = []; saveC(); welcome(); paint(); }
+  });
+  function welcome() {
+    var o = loadC(); if (o.m.length) return;
+    o.m.push({ r: "b", h: "سلام! من <b>دستیار هوشمند ترازیار</b>م. از روی آزمون‌ها، برنامه، مرورها و دفتر اشتباهاتت جواب می‌دهم. یکی از سؤال‌های پایین را بزن یا خودت بنویس.", b: [] });
+    saveC();
+  }
+  window.tzChatHook = function (v) {
+    var z = T(), fab = el("chat-fab");
+    if (fab) fab.hidden = !z.S.profile || v === "home" || v === "sub" || v === "assistant";
+    if (v === "assistant") { welcome(); paint(); }
+  };
+  try { window.tzChatHook(T().UI.view); } catch (e) {}
+})();
+    </script>
+    <script>
+/* ---------- خروجی اکسل حرفه‌ای (OOXML + STORE ZIP, no library) ---------- */
+(function () {
+  if (typeof window.TZ !== "function") return;
+  var enc = new TextEncoder();
+  function x(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function jd(iso) { if (!iso) return ""; try { return new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso + "T12:00:00")).replace(/[\u200e\u200f]/g, ""); } catch (e) { return iso; } }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function colL(n) { var s = ""; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+
+  /* CRC32 + STORE zip */
+  var CT = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xffffffff; for (var i = 0; i < b.length; i++) c = CT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function zip(files) {
+    var parts = [], cd = [], off = 0, d = new Date();
+    var tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = enc.encode(f[1]), crc = crc32(data);
+      var h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      cd.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + data.length;
+    });
+    var cs = cd.reduce(function (a, b) { return a + b.length; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(cd, [new Uint8Array(e.buffer)]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+
+  /* styles: 0 plain, 1 header, 2/3 body (odd/zebra), 4/5 0.0 (odd/zebra), 6 note */
+  var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts>' +
+    '<fonts count="3"><font><sz val="10"/><color rgb="FF1F1F2E"/><name val="Tahoma"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Tahoma"/><family val="2"/></font><font><i/><sz val="10"/><color rgb="FF3B2FC9"/><name val="Tahoma"/><family val="2"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF3B2FC9"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F2FC"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD4D2EC"/></left><right style="thin"><color rgb="FFD4D2EC"/></right><top style="thin"><color rgb="FFD4D2EC"/></top><bottom style="thin"><color rgb="FFD4D2EC"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' +
+    '<xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+  /* cols: [[header, width, "p" for 0.0]]; rows: arrays; notes: plain lines appended */
+  function sheetXml(cols, rows, notes) {
+    function cell(ref, v, s) {
+      if (v === null || v === undefined || v === "" || (typeof v === "number" && !isFinite(v))) return '<c r="' + ref + '" s="' + s + '"/>';
+      if (typeof v === "number") return '<c r="' + ref + '" s="' + s + '"><v>' + v + "</v></c>";
+      return '<c r="' + ref + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + x(v) + "</t></is></c>";
+    }
+    var o = '<row r="1" ht="22" customHeight="1">' + cols.map(function (c, i) { return cell(colL(i) + "1", c[0], 1); }).join("") + "</row>", n = 1;
+    rows.forEach(function (r, ri) { n++; var z = ri % 2; o += '<row r="' + n + '">' + cols.map(function (c, i) { return cell(colL(i) + n, r[i], c[2] === "p" ? 4 + z : 2 + z); }).join("") + "</row>"; });
+    if (notes) { n++; notes.forEach(function (t) { n++; o += '<row r="' + n + '">' + cell("A" + n, t, 6) + "</row>"; }); }
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="18"/><cols>' + cols.map(function (c, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + c[1] + '" customWidth="1"/>'; }).join("") + "</cols><sheetData>" + o + "</sheetData></worksheet>";
+  }
+
+  function testRow(z, t) {
+    var pm = {}, list = z.subs(); list.forEach(function (s) { pm[s.id] = z.testPct(t, s.id); });
+    var k = z.konkurTaraz(pm), g = z.gpaCalc(), sT = g.all !== null ? g.t : z.S.tools.sT, w = (z.S.tools.w || 60) / 100, T = k ? Math.round(k * (1 - w) + sT * w) : null;
+    return { pm: pm, k: k ? Math.round(k) : null, rank: T ? z.rankFrom(T, +(z.S.profile.region || 2)).nat : null };
+  }
+
+  function build(z, pro) {
+    var S = z.S, p = S.profile, list = z.subs(), tests = z.testsSorted(), sheets = [];
+    var mins = S.sessions.reduce(function (a, s) { return a + s.min; }, 0);
+    var avg = tests.length ? tests.reduce(function (a, t) { return a + z.testAvg(t); }, 0) / tests.length : null, est = z.estimate();
+    sheets.push(["خلاصه", sheetXml(
+      [["نام", 18], ["رشته", 18], ["هدف", 24], ["روز تا کنکور", 13], ["مجموع ساعت مطالعه", 17, "p"], ["تعداد آزمون", 12], ["میانگین درصد", 14, "p"], ["آخرین تخمین رتبه (کشوری)", 22]],
+      [[p.name || "", (z.GROUPS[p.group] || {}).name || "", p.target || "", Math.max(0, z.daysLeft()), r1(mins / 60), tests.length, avg === null ? null : r1(avg), est ? est.r.nat : null]],
+      pro ? null : ["نسخه رایگان: فقط برگه خلاصه. برای برگه‌های آزمون‌ها، ساعت مطالعه، مباحث، خطاها و برنامه، ترازیار پرو را فعال کن."])]);
+    if (!pro) return sheets;
+    sheets.push(["آزمون‌ها", sheetXml(
+      [["تاریخ", 13], ["نام آزمون", 22]].concat(list.map(function (s) { return [s.name + " ٪", 14, "p"]; }), [["تراز", 10], ["تخمین رتبه (کشوری)", 18]]),
+      tests.map(function (t) { var r = testRow(z, t); return [jd(t.d), t.name].concat(list.map(function (s) { var v = r.pm[s.id]; return v === null ? null : r1(v); }), [r.k, r.rank]); }))]);
+    sheets.push(["ساعت مطالعه", sheetXml([["تاریخ", 13], ["درس", 22], ["دقیقه", 10]],
+      S.sessions.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).map(function (s) { var sb = z.subById(s.sub); return [jd(s.d), sb ? sb.name : s.sub || "بدون درس", s.min]; }))]);
+    var trows = [];
+    list.forEach(function (s) {
+      (S.topics[s.id] || []).forEach(function (t) {
+        var last = "", next = "";
+        S.reviews.forEach(function (r) { if (r.sub !== s.id || r.topic !== t.name) return; if (r.done && r.dd && r.dd > last) last = r.dd; if (!r.done && (!next || r.due < next)) next = r.due; });
+        (S.sm2 || []).forEach(function (c) { if (c.sub !== s.id || c.topic !== t.name) return; if (c.last && c.last > last) last = c.last; if (!next || c.due < next) next = c.due; });
+        trows.push([s.name, t.name, z.STATUS[t.st] || "", jd(last), jd(next)]);
+      });
+    });
+    sheets.push(["مباحث", sheetXml([["درس", 22], ["مبحث", 26], ["وضعیت", 12], ["آخرین مرور", 13], ["مرور بعدی", 13]], trows)]);
+    sheets.push(["خطاها", sheetXml([["تاریخ", 13], ["درس", 20], ["مبحث", 22], ["نوع خطا", 18], ["یادداشت", 36], ["مرور شد", 14]],
+      S.errors.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).map(function (e) { var sb = z.subById(e.sub); return [jd(e.d), sb ? sb.name : e.sub, e.topic || "", e.type || "", e.note || "", e.solved ? "بله" : e.stage ? "مرحله " + e.stage + " از ۳" : "خیر"]; }))]);
+    var prows = [];
+    if (S.plan) S.plan.days.forEach(function (day, d) { day.forEach(function (b) { var sb = z.subById(b.sub); prows.push([z.DAYS[d], jd(z.addDays(S.plan.week, d)), b.sub ? (sb ? sb.name : b.sub) : z.blkTitle(b), z.KIND[b.kind] || b.kind, b.min, b.done ? "انجام شد" : "مانده"]); }); });
+    sheets.push(["برنامه", sheetXml([["روز", 11], ["تاریخ", 13], ["عنوان", 24], ["نوع", 18], ["دقیقه", 9], ["وضعیت", 11]], prows)]);
+    return sheets;
+  }
+
+  function pack(sheets) {
+    var R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var files = [
+      ["[Content_Types].xml", H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + "</Types>"],
+      ["_rels/.rels", H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", H + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + R + '"><bookViews><workbookView rightToLeft="1"/></bookViews><sheets>' +
+        sheets.map(function (s, i) { return '<sheet name="' + x(s[0]) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + "</sheets></workbook>"],
+      ["xl/_rels/workbook.xml.rels", H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + R + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+        '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + R + '/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", STYLES]
+    ];
+    sheets.forEach(function (s, i) { files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", s[1]]); });
+    return zip(files);
+  }
+
+  function save(blob, name) {
+    var a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500);
+  }
+
+  function csvTests(z) {
+    var list = z.subs(), q = function (v) { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var rows = [["تاریخ", "نام آزمون"].concat(list.map(function (s) { return s.name + " ٪"; }), ["تراز", "تخمین رتبه (کشوری)"])];
+    z.testsSorted().forEach(function (t) { var r = testRow(z, t); rows.push([jd(t.d), t.name].concat(list.map(function (s) { var v = r.pm[s.id]; return v === null ? "" : r1(v).toFixed(1); }), [r.k == null ? "" : r.k, r.rank == null ? "" : r.rank])); });
+    return new Blob(["\ufeff" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-xx]"); if (!b) return;
+    var z = window.TZ(), stamp = z.today();
+    if (!z.S.profile) { z.toast("اول پروفایلت را در تنظیمات بساز."); return; }
+    try {
+      if (b.getAttribute("data-xx") === "csv") {
+        if (!z.S.tests.length) { z.toast("هنوز آزمونی برای خروجی CSV ثبت نشده."); return; }
+        save(csvTests(z), "tarazyar-tests-" + stamp + ".csv"); z.toast("فایل CSV آزمون‌ها دانلود شد."); return;
+      }
+      var pro = z.isPro();
+      save(pack(build(z, pro)), "tarazyar-report-" + stamp + ".xlsx");
+      z.toast(pro ? "گزارش اکسل با ۶ برگه دانلود شد." : "برگه خلاصه دانلود شد. با ترازیار پرو، آزمون‌ها، ساعت مطالعه، مباحث، خطاها و برنامه هم در همین فایل می‌آیند ✨");
+    } catch (e) { z.toast("ساخت فایل ناموفق بود؛ دوباره امتحان کن."); }
+  });
+})();
+    </script>
+    <script>
+/* ---------- کارنامه من: A4 report card, print, PNG, share ---------- */
+(function () {
+  if (typeof window.TZ !== "function") return;
+  var IND = "#3B2FC9", TEAL = "#14B8A6", AMB = "#F59E0B", RED = "#DC2626", INK = "#1E1B4B", MUT = "#5B5A7A", LINE = "#E6E4F5", SOFT = "#F6F5FF", W = 794, H = 1123;
+  var LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="rcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E25B8"/><stop offset=".5" stop-color="#3A6FC0"/><stop offset="1" stop-color="#14B8A6"/></linearGradient><radialGradient id="rcr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="rcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#E8890B"/></linearGradient></defs><rect width="512" height="512" fill="url(#rcb)"/><circle cx="256" cy="256" r="230" fill="url(#rcr)"/><g fill="url(#rcg)"><path d="M256 140l9 22 22 9-22 9-9 22-9-22-22-9 22-9z"/><rect x="211" y="266" width="22" height="72" rx="11"/><rect x="245" y="232" width="22" height="114" rx="11"/><rect x="279" y="198" width="22" height="140" rx="11"/><path d="M190 346h132a12 12 0 0 1 12 12v8H178v-8a12 12 0 0 1 12-12z"/><circle cx="152" cy="186" r="11"/><circle cx="360" cy="186" r="11"/><path d="M112 276h80a40 40 0 0 1-80 0z"/><path d="M320 276h80a40 40 0 0 1-80 0z"/></g><g stroke="url(#rcg)" stroke-width="7" fill="none" stroke-linecap="round"><path d="M152 192l-36 82M152 192l36 82M360 192l-36 82M360 192l36 82"/></g></svg>';
+  var PER = { last: "آخرین آزمون", d30: "۳۰ روز اخیر", all: "کل دوره" }, per = "last", D = null, logoImg = null;
+  function T() { return window.TZ(); }
+  function jd(d, o) { try { return new Intl.DateTimeFormat("fa-IR-u-ca-persian", o || { year: "numeric", month: "long", day: "numeric" }).format(d).replace(/[\u200e\u200f]/g, ""); } catch (e) { return ""; } }
+  function jIso(s, o) { return jd(new Date(s + "T12:00:00"), o || { month: "short", day: "numeric" }); }
+  function gc(p) { return p >= 70 ? TEAL : p >= 40 ? AMB : RED; }
+  function mean(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : 0; }
+  function css() {
+    var s = document.createElement("style");
+    s.textContent =
+      ".x-rc{position:fixed;inset:0;z-index:80;overflow:auto;background:var(--fill-tertiary);padding:0 12px 40px;overscroll-behavior:contain}.x-rc[hidden]{display:none}" +
+      "body.x-rc-open{overflow:hidden}" +
+      ".x-rc__bar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:794px;margin:0 auto 12px;padding:10px 0;background:var(--fill-tertiary)}" +
+      ".x-rc__seg{display:inline-flex;padding:2px;border-radius:var(--r-pill);background:var(--fill-primary-on);border:1px solid var(--stroke-secondary)}" +
+      ".x-rc__seg button{min-height:40px;padding:0 12px;border:0;border-radius:var(--r-pill);background:none;color:var(--text-secondary);font:var(--type-small);cursor:pointer}" +
+      ".x-rc__seg button[aria-pressed=true]{background:var(--x-indigo-fill);color:#fff}.x-rc__seg button.is-lock{opacity:.6}" +
+      ".x-rc__fit{position:relative;margin:0 auto}" +
+      ".x-rc__card{position:absolute;top:0;right:0;width:794px;min-height:1123px;box-sizing:border-box;padding:40px 44px 32px;display:flex;flex-direction:column;gap:16px;transform-origin:top right;background:#fff;color:" + INK + ";font-family:var(--sans);border-radius:6px;box-shadow:var(--hark-shadow);-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+      ".x-rc__card h4{margin:0 0 8px;font-size:14px;font-weight:700;color:" + IND + "}" +
+      ".x-rc__head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:4px solid;border-image:linear-gradient(270deg," + IND + "," + TEAL + "," + AMB + ") 1}" +
+      ".x-rc__brand{display:flex;align-items:center;gap:12px}.x-rc__brand svg{width:56px;height:56px;border-radius:14px}.x-rc__brand b{display:block;font-size:24px;color:" + IND + "}.x-rc__brand span,.x-rc__ttl span{font-size:12px;color:" + MUT + "}" +
+      ".x-rc__ttl{text-align:left}.x-rc__ttl b{display:block;font-size:22px}" +
+      ".x-rc__info,.x-rc__kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.x-rc__kpis{grid-template-columns:repeat(5,1fr)}" +
+      ".x-rc__info div{background:" + SOFT + ";border-radius:10px;padding:8px 12px}.x-rc__info small,.x-rc__kpis small{display:block;font-size:11px;color:" + MUT + "}.x-rc__info b{font-size:14px}" +
+      ".x-rc__kpis div{border:1px solid " + LINE + ";border-top:3px solid " + TEAL + ";border-radius:10px;padding:10px 12px;text-align:center}.x-rc__kpis b{display:block;font-size:22px;color:" + IND + ";white-space:nowrap}" +
+      ".x-rc__two{display:grid;grid-template-columns:1fr 1fr;gap:20px}" +
+      ".x-rc__bars p{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;margin:0 0 7px;font-size:12px}.x-rc__bars i{display:block;height:10px;border-radius:5px;background:" + LINE + ";overflow:hidden}.x-rc__bars i span{display:block;height:100%;border-radius:5px}.x-rc__bars em{font-style:normal;font-weight:700;text-align:left}" +
+      ".x-rc__trend canvas{width:100%;height:190px;display:block}" +
+      ".x-rc__box{border:1px solid " + LINE + ";border-radius:10px;padding:10px 14px;font-size:12px}.x-rc__box p{margin:2px 0}" +
+      ".x-rc__tbl{width:100%;border-collapse:collapse;font-size:12px}.x-rc__tbl th,.x-rc__tbl td{text-align:right;padding:6px 8px;border-bottom:1px solid " + LINE + "}.x-rc__tbl thead th{background:" + SOFT + ";color:" + MUT + ";font-weight:500;padding-top:6px}.x-rc__tbl td:first-child,.x-rc__tbl th:first-child{padding-right:8px}.x-rc__tbl td:last-child,.x-rc__tbl th:last-child{padding-left:8px}" +
+      ".x-rc__note{background:" + SOFT + ";border-right:4px solid " + IND + ";border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.9}" +
+      ".x-rc__end{display:flex;gap:20px;align-items:center;justify-content:space-between}.x-rc__end ul{margin:0;padding-right:18px;font-size:13px;line-height:2}.x-rc__seal{flex:none;width:124px;height:124px}" +
+      ".x-rc__foot{margin-top:auto;display:flex;justify-content:space-between;font-size:11px;color:" + MUT + "}.x-rc__wm{color:" + IND + ";font-weight:700}" +
+      ".x-rc__empty{max-width:480px;margin:40px auto;padding:32px 24px;text-align:center;background:var(--fill-primary-on);border-radius:var(--r-l);display:grid;gap:12px;justify-items:center}.x-rc__empty svg{width:64px;height:64px;border-radius:16px}.x-rc__empty h3{font:var(--type-heading)}.x-rc__empty p{color:var(--text-secondary);font:var(--type-body)}" +
+      "@media print{@page{size:A4;margin:0}body.x-rc-open>*:not(#rc){display:none!important}body.x-rc-open #rc{position:static;overflow:visible;padding:0;background:#fff}#rc .x-rc__bar{display:none}#rc .x-rc__fit{width:auto!important;height:auto!important}#rc .x-rc__card{position:static;transform:none!important;width:210mm;min-height:297mm;border-radius:0;box-shadow:none}html,body{background:#fff!important}}";
+    document.head.appendChild(s);
+  }
+
+  function data() {
+    var z = T(), all = z.testsSorted(), t0 = z.today(), list = all, note = "";
+    if (per === "last") list = all.slice(-1);
+    else if (per === "d30") { var s30 = z.addDays(t0, -29); list = all.filter(function (t) { return t.d >= s30; }); if (!list.length) { list = all.slice(-1); note = "در ۳۰ روز اخیر آزمونی نبود؛ آخرین آزمون آمده است."; } }
+    function tz(t) { var m = {}; z.subs().forEach(function (s) { m[s.id] = z.testPct(t, s.id); }); return z.konkurTaraz(m) || 0; }
+    var rows = list.map(function (t) { return { t: t, tz: tz(t), avg: z.testAvg(t) }; });
+    var trend = (per === "last" ? all.slice(-6) : list).map(function (t) { return { l: jIso(t.d), v: tz(t) }; });
+    var avgT = Math.round(mean(rows.map(function (r) { return r.tz; }))), best = Math.max.apply(null, rows.map(function (r) { return r.tz; }));
+    var g = z.gpaCalc(), sT = g.all !== null ? g.t : z.S.tools.sT, w = (z.S.tools.w || 60) / 100;
+    var rank = z.rankFrom(Math.round(avgT * (1 - w) + sT * w), +(z.S.profile.region || 2)).nat;
+    var since = per === "last" ? z.addDays(t0, -6) : per === "d30" ? z.addDays(t0, -29) : "", mins = 0, first = t0;
+    z.S.sessions.forEach(function (s) { if (s.d >= since && s.d <= t0) { mins += s.min; if (s.d < first) first = s.d; } });
+    var days = per === "last" ? 7 : per === "d30" ? 30 : Math.max(1, Math.round((new Date(t0) - new Date(first)) / 864e5) + 1);
+    var sb = z.subs().map(function (s) { var v = list.map(function (t) { return z.testPct(t, s.id); }).filter(function (p) { return p !== null; }); return v.length ? { n: s.id, p: mean(v) } : null; }).filter(Boolean);
+    var srt = sb.slice().sort(function (a, b) { return b.p - a.p; }), strong = srt.slice(0, 2), weak = srt.slice(Math.max(2, srt.length - 2)).reverse();
+    if (!weak.length && srt.length) weak = [srt[srt.length - 1]];
+    var dr = z.dueReviews(), wt = z.weakTopics(), fa = z.fa, ptx = z.pctTxt;
+    var c = ["میانگین تراز تو در «" + PER[per] + "» " + fa(avgT) + " و بهترین ترازت " + fa(best) + " بوده که تخمینی حدود رتبه کشوری " + fa(rank) + " می‌دهد."];
+    if (trend.length < 2) c.push("با ثبت آزمون‌های بیشتر، روند پیشرفتت دقیق‌تر دیده می‌شود.");
+    else { var dl = trend[trend.length - 1].v - trend[0].v; c.push(dl > 150 ? "روند ترازت رو به بالاست و " + fa(dl) + " واحد رشد کرده‌ای؛ همین مسیر را ادامه بده." : dl < -150 ? "ترازت " + fa(-dl) + " واحد افت کرده؛ وقت بازبینی برنامه و تحلیل دقیق آزمون‌هاست." : "ترازت تقریباً ثابت مانده؛ برای جهش، روی درس‌های ضعیف تمرکز کن."); }
+    if (strong.length && weak.length && strong[0].n !== weak[0].n) c.push(strong[0].n + " با " + ptx(strong[0].p) + " نقطه قوت توست، اما " + weak[0].n + " با " + ptx(weak[0].p) + " بیشترین جای رشد را دارد.");
+    var dayAvg = mins / days, gm = z.goalMin();
+    c.push("میانگین مطالعه روزانه‌ات " + z.hm(dayAvg) + " است؛ " + (dayAvg >= gm ? "به هدف روزانه‌ات رسیده‌ای، آفرین." : z.hm(gm - dayAvg) + " با هدف روزانه‌ات فاصله داری."));
+    var goals = [];
+    if (weak[0]) goals.push("۶۰ تست زمان‌دار " + weak[0].n + " با تحلیل کامل هر غلط");
+    if (wt[0]) goals.push("بازخوانی مبحث «" + wt[0].t.name + "» در " + wt[0].s.id);
+    else if (weak[1]) goals.push("۴۰ تست " + weak[1].n + " و ثبت اشتباه‌ها در دفتر خطا");
+    goals.push(dr.length ? "انجام " + fa(dr.length) + " مرور عقب‌افتاده، از «" + dr[0].topic + "» در " + dr[0].sub : "یک آزمون جامع با زمان واقعی و ثبت نتیجه در ترازیار");
+    if (goals.length < 3) goals.push("دست‌کم " + z.hm(gm) + " مطالعه در هر روز هفته");
+    var p = z.S.profile;
+    return { pro: z.isPro(), name: p.name || "داوطلب", group: (z.GROUPS[p.group] || {}).name || "", target: p.target || "—", date: jd(new Date()), rows: rows.slice(-8).reverse(), trend: trend, subs: sb, strong: strong, weak: weak,
+      kpi: [[fa(avgT), "میانگین تراز"], [fa(best), "بهترین تراز"], ["≈ " + fa(rank), "تخمین رتبه کشوری"], [fa(Math.round(mins / 6) / 10), "ساعت مطالعه"], [fa(z.streak()), "روزهای پیاپی"]],
+      comment: c.slice(0, 4).join(" "), goals: goals.slice(0, 3), note: note, fa: fa, ptx: ptx };
+  }
+
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function drawTrend(ctx, x, y, w, h, pts, fa) {
+    ctx.save(); ctx.direction = "ltr";
+    var vs = pts.map(function (p) { return p.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    lo = Math.floor((lo - 200) / 500) * 500; hi = Math.ceil((hi + 200) / 500) * 500; if (hi - lo < 1000) hi = lo + 1000;
+    var L = x + 46, R = x + w - 10, Tp = y + 10, B = y + h - 26;
+    function px(i) { return pts.length < 2 ? (L + R) / 2 : L + (i * (R - L)) / (pts.length - 1); }
+    function py(v) { return B - ((v - lo) / (hi - lo)) * (B - Tp); }
+    ctx.font = "11px Tahoma"; ctx.fillStyle = MUT; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+    for (var k = 0; k <= 4; k++) { var v = lo + ((hi - lo) * k) / 4, yy = py(v); ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(R, yy); ctx.stroke(); ctx.fillText(fa(Math.round(v)), L - 6, yy); }
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    pts.forEach(function (p, i) { ctx.fillText(p.l, px(i), B + 8); });
+    if (pts.length > 1) {
+      var gr = ctx.createLinearGradient(0, Tp, 0, B); gr.addColorStop(0, "rgba(20,184,166,.28)"); gr.addColorStop(1, "rgba(20,184,166,0)");
+      ctx.beginPath(); pts.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](px(i), py(p.v)); }); ctx.lineTo(px(pts.length - 1), B); ctx.lineTo(px(0), B); ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+      ctx.beginPath(); pts.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](px(i), py(p.v)); }); ctx.strokeStyle = IND; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.stroke();
+    }
+    pts.forEach(function (p, i) { var last = i === pts.length - 1; ctx.beginPath(); ctx.arc(px(i), py(p.v), last ? 5 : 3.5, 0, 7); ctx.fillStyle = last ? AMB : IND; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke(); });
+    var lp = pts[pts.length - 1]; ctx.font = "bold 12px Tahoma"; ctx.fillStyle = INK; ctx.textBaseline = "bottom"; ctx.fillText(fa(lp.v), Math.min(px(pts.length - 1), R - 16), py(lp.v) - 8);
+    ctx.restore();
+  }
+  function sealSvg() {
+    return '<svg class="x-rc__seal" viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="58" fill="none" stroke="' + AMB + '" stroke-width="3"/><circle cx="62" cy="62" r="50" fill="' + SOFT + '" stroke="' + TEAL + '" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M62 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="' + AMB + '"/><text x="62" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="' + IND + '" font-family="Tahoma,sans-serif">تراز تو،</text><text x="62" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="' + IND + '" font-family="Tahoma,sans-serif">مسیر تو</text><text x="62" y="100" text-anchor="middle" font-size="9" fill="' + MUT + '" font-family="Tahoma,sans-serif">ترازیار</text></svg>';
+  }
+
+  function cardHtml(d) {
+    var e = T().esc, fa = d.fa, ptx = d.ptx;
+    function li(a) { return a.map(function (x) { return "<p>" + e(x.n) + ' <b style="color:' + gc(x.p) + '">' + ptx(x.p) + "</b></p>"; }).join("") || "<p>—</p>"; }
+    return '<article class="x-rc__card" id="rc-card" aria-label="کارنامه عملکرد">' +
+      '<header class="x-rc__head"><div class="x-rc__brand">' + LOGO + '<div><b>ترازیار</b><span>مشاور هوشمند کنکور</span></div></div><div class="x-rc__ttl"><b>کارنامه عملکرد</b><span>' + e(d.date) + "</span></div></header>" +
+      '<div class="x-rc__info"><div><small>نام داوطلب</small><b>' + e(d.name) + '</b></div><div><small>گروه آزمایشی</small><b>' + e(d.group) + '</b></div><div><small>هدف</small><b>' + e(d.target) + '</b></div><div><small>بازه گزارش</small><b>' + PER[per] + "</b></div></div>" +
+      '<div class="x-rc__kpis">' + d.kpi.map(function (k) { return "<div><b>" + k[0] + "</b><small>" + k[1] + "</small></div>"; }).join("") + "</div>" +
+      '<div class="x-rc__two"><section class="x-rc__bars"><h4>درصد هر درس</h4>' + d.subs.map(function (s) { return "<p><span>" + e(s.n) + '</span><i><span style="width:' + Math.max(0, Math.min(100, s.p)) + "%;background:" + gc(s.p) + '"></span></i><em style="color:' + gc(s.p) + '">' + ptx(s.p) + "</em></p>"; }).join("") + "</section>" +
+      '<section class="x-rc__trend"><h4>روند تراز</h4><canvas id="rc-trend" role="img" aria-label="روند تراز در آزمون‌ها؛ آخرین تراز ' + fa(d.trend[d.trend.length - 1].v) + '"></canvas></section></div>' +
+      '<div class="x-rc__two"><div class="x-rc__box"><h4 style="color:' + TEAL + '">نقاط قوت</h4>' + li(d.strong) + '</div><div class="x-rc__box"><h4 style="color:' + RED + '">نیاز به تقویت</h4>' + li(d.weak) + "</div></div>" +
+      '<section><h4>تاریخچه آزمون‌ها</h4><table class="x-rc__tbl"><thead><tr><th>تاریخ</th><th>آزمون</th><th>میانگین درصد</th><th>تراز</th></tr></thead><tbody>' + d.rows.map(function (r) { return "<tr><td>" + jIso(r.t.d, { year: "numeric", month: "2-digit", day: "2-digit" }) + "</td><td>" + e(r.t.name) + "</td><td>" + ptx(r.avg) + "</td><td><b>" + fa(r.tz) + "</b></td></tr>"; }).join("") + "</tbody></table>" + (d.note ? '<p style="font-size:11px;color:' + MUT + ';margin:6px 0 0">' + d.note + "</p>" : "") + "</section>" +
+      '<section class="x-rc__note"><h4>نظر مشاور</h4>' + e(d.comment) + "</section>" +
+      '<div class="x-rc__end"><section><h4>اهداف هفته آینده</h4><ul>' + d.goals.map(function (g) { return "<li>" + e(g) + "</li>"; }).join("") + "</ul></section>" + sealSvg() + "</div>" +
+      '<footer class="x-rc__foot"><span>اعداد تقریبی‌اند و فقط برای هدف‌گذاری.</span>' + (d.pro ? "" : '<span class="x-rc__wm">ساخته شده با ترازیار</span>') + "</footer></article>";
+  }
+
+  var ov;
+  function build() {
+    css(); ov = document.createElement("div"); ov.id = "rc"; ov.className = "x-rc"; ov.hidden = true;
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "کارنامه من");
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (ev) { var b = ev.target.closest("[data-rc]"); if (b) act(b.getAttribute("data-rc"), b); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) close(); });
+    window.addEventListener("resize", fit);
+  }
+  function render() {
+    var z = T(), pro = z.isPro(), has = z.S.tests.length > 0;
+    if (!pro) per = "last";
+    var bar = '<div class="x-rc__bar">' + (has ? '<div class="x-rc__seg" role="group" aria-label="بازه گزارش">' + Object.keys(PER).map(function (k) { return '<button type="button" data-rc="per" data-p="' + k + '" aria-pressed="' + (per === k) + '"' + (!pro && k !== "last" ? ' class="is-lock" title="ویژه ترازیار پرو"' : "") + ">" + (!pro && k !== "last" ? "🔒 " : "") + PER[k] + "</button>"; }).join("") + "</div>" : "<span></span>") +
+      '<div class="x-row">' + (has ? '<button class="x-b x-b--primary" type="button" data-rc="pdf">ذخیره PDF</button><button class="x-b" type="button" data-rc="png">ذخیره عکس</button><button class="x-b" type="button" data-rc="share">اشتراک‌گذاری</button>' : "") + '<button class="x-b" type="button" data-rc="close">بستن</button></div></div>';
+    if (!has) { D = null; ov.innerHTML = bar + '<div class="x-rc__empty">' + LOGO + '<h3>هنوز آزمونی ثبت نکرده‌ای</h3><p>کارنامه‌ات از روی آزمون‌ها ساخته می‌شود. اولین آزمونت را ثبت کن تا تراز، رتبه تخمینی و نظر مشاور را اینجا ببینی.</p><button class="x-b x-b--primary" type="button" data-rc="add">ثبت اولین آزمون</button></div>'; return; }
+    D = data(); ov.innerHTML = bar + '<div class="x-rc__fit">' + cardHtml(D) + "</div>";
+    fit();
+    var cv = document.getElementById("rc-trend"), r = 2, cw = cv.clientWidth || 345, ch = 190;
+    cv.width = cw * r; cv.height = ch * r; var ctx = cv.getContext("2d"); ctx.scale(r, r); drawTrend(ctx, 0, 0, cw, ch, D.trend, D.fa);
+  }
+  function fit() {
+    if (!ov || ov.hidden) return; var f = ov.querySelector(".x-rc__fit"), c = document.getElementById("rc-card"); if (!f || !c) return;
+    var k = Math.min(1, (ov.clientWidth - 24) / W); c.style.transform = "scale(" + k + ")"; f.style.width = W * k + "px"; f.style.height = c.offsetHeight * k + "px";
+  }
+  function open() {
+    var z = T(); if (!z.S.profile) { z.toast("اول پروفایلت را در تنظیمات بساز."); return; }
+    if (!ov) build(); ov.hidden = false; document.body.classList.add("x-rc-open"); render(); ov.scrollTop = 0;
+    var b = ov.querySelector("[data-rc=close]"); if (b) b.focus();
+  }
+  function close() { ov.hidden = true; document.body.classList.remove("x-rc-open"); }
+
+  /* ---- PNG: redraw the whole card with canvas APIs ---- */
+  function getLogo(cb) {
+    if (logoImg) return cb(logoImg);
+    var im = new Image(); im.onload = function () { logoImg = im; cb(im); }; im.onerror = function () { cb(null); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO);
+  }
+  function paint(d, logo) {
+    var S2 = 2, big = document.createElement("canvas"); big.width = W * S2; big.height = 2400 * S2;
+    var c = big.getContext("2d"); c.scale(S2, S2); c.direction = "rtl"; c.textBaseline = "alphabetic";
+    var P = 44, R = W - P, IW = W - 2 * P, y = 40, fa = d.fa, ptx = d.ptx;
+    function t(s, x, yy, font, col, al) { c.font = font || "12px Tahoma"; c.fillStyle = col || INK; c.textAlign = al || "right"; c.fillText(s, x, yy); }
+    function h4(s, x, yy, col) { t(s, x, yy, "bold 14px Tahoma", col || IND); }
+    function wrap(s, x, yy, w, lh, font) { c.font = font; var ws = s.split(" "), line = "", n = 0; ws.forEach(function (wd) { var tt = line ? line + " " + wd : wd; if (c.measureText(tt).width > w && line) { t(line, x, yy + n * lh, font); n++; line = wd; } else line = tt; }); if (line) { t(line, x, yy + n * lh, font); n++; } return n * lh; }
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, 2400);
+    if (logo) { c.save(); rr(c, R - 56, y, 56, 56, 14); c.clip(); c.drawImage(logo, R - 56, y, 56, 56); c.restore(); }
+    t("ترازیار", R - 68, y + 26, "bold 24px Tahoma", IND); t("مشاور هوشمند کنکور", R - 68, y + 48, "12px Tahoma", MUT);
+    t("کارنامه عملکرد", P, y + 26, "bold 22px Tahoma", INK, "left"); t(d.date, P, y + 48, "12px Tahoma", MUT, "left");
+    y += 70; var g = c.createLinearGradient(R, 0, P, 0); g.addColorStop(0, IND); g.addColorStop(0.5, TEAL); g.addColorStop(1, AMB); c.fillStyle = g; c.fillRect(P, y, IW, 4); y += 20;
+    var info = [["نام داوطلب", d.name], ["گروه آزمایشی", d.group], ["هدف", d.target], ["بازه گزارش", PER[per]]], cw = (IW - 30) / 4;
+    info.forEach(function (it, i) { var x = R - i * (cw + 10); c.fillStyle = SOFT; rr(c, x - cw, y, cw, 50, 10); c.fill(); t(it[0], x - 12, y + 19, "11px Tahoma", MUT); t(it[1], x - 12, y + 39, "bold 14px Tahoma"); });
+    y += 64; var kw = (IW - 40) / 5;
+    d.kpi.forEach(function (k, i) { var x = R - i * (kw + 10) - kw; c.strokeStyle = LINE; c.lineWidth = 1; rr(c, x, y, kw, 74, 10); c.stroke(); c.fillStyle = TEAL; c.fillRect(x + 6, y, kw - 12, 3); t(k[0], x + kw / 2, y + 38, "bold 22px Tahoma", IND, "center"); t(k[1], x + kw / 2, y + 60, "11px Tahoma", MUT, "center"); });
+    y += 92; var colW = (IW - 20) / 2, y0 = y;
+    h4("درصد هر درس", R, y + 4); var by = y + 26;
+    d.subs.forEach(function (s) { t(s.n, R, by + 4, "12px Tahoma"); var tx = R - 104, tw = colW - 156; c.fillStyle = LINE; rr(c, tx - tw, by - 6, tw, 10, 5); c.fill(); var pw = tw * Math.max(0, Math.min(100, s.p)) / 100; if (pw > 0) { c.fillStyle = gc(s.p); rr(c, tx - pw, by - 6, pw, 10, Math.min(5, pw / 2)); c.fill(); } t(ptx(s.p), R - colW, by + 4, "bold 12px Tahoma", gc(s.p), "left"); by += 25; });
+    h4("روند تراز", P + colW, y + 4); drawTrend(c, P, y + 24, colW, 190, d.trend, fa); c.direction = "rtl";
+    y = Math.max(by, y0 + 220) + 10;
+    [["نقاط قوت", d.strong, TEAL], ["نیاز به تقویت", d.weak, RED]].forEach(function (b, i) { var x = R - i * (colW + 20); c.strokeStyle = LINE; rr(c, x - colW, y, colW, 78, 10); c.stroke(); h4(b[0], x - 14, y + 24, b[2]); b[1].forEach(function (s, j) { t(s.n + "  " + ptx(s.p), x - 14, y + 46 + j * 20, "12px Tahoma"); }); });
+    y += 96; h4("تاریخچه آزمون‌ها", R, y); y += 12;
+    var cols = [R - 8, R - 130, R - 430, R - 560], hd = ["تاریخ", "آزمون", "میانگین درصد", "تراز"];
+    c.fillStyle = SOFT; c.fillRect(P, y, IW, 26); hd.forEach(function (s, i) { t(s, cols[i], y + 17, "11px Tahoma", MUT); }); y += 26;
+    d.rows.forEach(function (r) { var v = [jIso(r.t.d, { year: "numeric", month: "2-digit", day: "2-digit" }), r.t.name, ptx(r.avg), fa(r.tz)]; v.forEach(function (s, i) { t(s, cols[i], y + 18, i === 3 ? "bold 12px Tahoma" : "12px Tahoma"); }); y += 27; c.fillStyle = LINE; c.fillRect(P, y - 1, IW, 1); });
+    if (d.note) { t(d.note, R, y + 16, "11px Tahoma", MUT); y += 20; }
+    y += 16; c.font = "13px Tahoma"; var lines = [], nh = 0;
+    var tmp = y; nh = (function () { var ws = d.comment.split(" "), line = "", n = 0; ws.forEach(function (wd) { var tt = line ? line + " " + wd : wd; if (c.measureText(tt).width > IW - 40 && line) { n++; line = wd; } else line = tt; }); return (n + 1) * 24; })();
+    c.fillStyle = SOFT; rr(c, P, tmp, IW, nh + 48, 8); c.fill(); c.fillStyle = IND; c.fillRect(R - 4, tmp, 4, nh + 48);
+    h4("نظر مشاور", R - 18, tmp + 26); wrap(d.comment, R - 18, tmp + 52, IW - 40, 24, "13px Tahoma"); y = tmp + nh + 68;
+    h4("اهداف هفته آینده", R, y + 10); d.goals.forEach(function (gl, i) { c.fillStyle = TEAL; c.beginPath(); c.arc(R - 4, y + 34 + i * 26 - 4, 3, 0, 7); c.fill(); t(gl, R - 16, y + 34 + i * 26, "13px Tahoma"); });
+    var sx = P + 62, sy = y + 52; c.strokeStyle = AMB; c.lineWidth = 3; c.beginPath(); c.arc(sx, sy, 58, 0, 7); c.stroke();
+    c.fillStyle = SOFT; c.beginPath(); c.arc(sx, sy, 50, 0, 7); c.fill(); c.setLineDash([3, 4]); c.strokeStyle = TEAL; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);
+    c.fillStyle = AMB; c.beginPath(); c.moveTo(sx, sy - 38); c.lineTo(sx + 3, sy - 31); c.lineTo(sx + 10, sy - 28); c.lineTo(sx + 3, sy - 25); c.lineTo(sx, sy - 18); c.lineTo(sx - 3, sy - 25); c.lineTo(sx - 10, sy - 28); c.lineTo(sx - 3, sy - 31); c.fill();
+    t("تراز تو،", sx, sy + 2, "bold 15px Tahoma", IND, "center"); t("مسیر تو", sx, sy + 22, "bold 15px Tahoma", IND, "center"); t("ترازیار", sx, sy + 38, "9px Tahoma", MUT, "center");
+    y += 130; var Hf = Math.max(H, y + 40), fy = Hf - 28;
+    t("اعداد تقریبی‌اند و فقط برای هدف‌گذاری.", R, fy, "11px Tahoma", MUT); if (!d.pro) t("ساخته شده با ترازیار", P, fy, "bold 11px Tahoma", IND, "left");
+    var out = document.createElement("canvas"); out.width = W * S2; out.height = Hf * S2; out.getContext("2d").drawImage(big, 0, 0, W * S2, Hf * S2, 0, 0, W * S2, Hf * S2);
+    return out;
+  }
+  function png(cb) {
+    if (!D) return; getLogo(function (lg) { var cv = paint(D, lg); if (cv.toBlob) cv.toBlob(function (b) { cb(b); }, "image/png"); else cb(null); });
+  }
+  function dl(blob, name) { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
+  function fname() { return "tarazyar-karname-" + T().today() + ".png"; }
+
+  function act(a, b) {
+    var z = T();
+    if (a === "close") close();
+    else if (a === "per") { var p = b.getAttribute("data-p"); if (!z.isPro() && p !== "last") { z.toast("گزارش ۳۰ روزه و کل دوره ویژه ترازیار پرو است ✨"); return; } per = p; render(); }
+    else if (a === "pdf") { z.toast("در پنجره چاپ، «ذخیره به‌صورت PDF» را انتخاب کن."); setTimeout(function () { window.print(); }, 300); }
+    else if (a === "png") png(function (bl) { if (!bl) { z.toast("ساخت عکس ممکن نشد."); return; } dl(bl, fname()); z.toast("عکس کارنامه دانلود شد."); });
+    else if (a === "share") png(function (bl) {
+      if (!bl) { z.toast("ساخت عکس ممکن نشد."); return; }
+      var f = null; try { f = new File([bl], fname(), { type: "image/png" }); } catch (e) {}
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "کارنامه عملکرد ترازیار", text: "تراز تو، مسیر تو" }).catch(function (e) { if (e && e.name !== "AbortError") dl(bl, fname()); });
+      else { dl(bl, fname()); z.toast("اشتراک مستقیم پشتیبانی نشد؛ عکس دانلود شد."); }
+    });
+    else if (a === "add") { close(); z.go("tests"); var fc = document.getElementById("test-form-card"); if (fc && fc.classList.contains("x-hidden") && (z.isPro() || z.S.tests.length < 3)) fc.classList.remove("x-hidden"); if (fc) fc.scrollIntoView({ block: "start" }); }
+  }
+  document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest('[data-rc="open"]'); if (b && !(ov && ov.contains(b))) open(); });
+})();
+    </script>
+    <script>
+/* ---------- هشدار هوشمند، هدف‌گذاری، چک‌لیست شب آزمون، چه خبر؟ ---------- */
+(function () {
+  if (typeof window.TZ !== "function") return;
+  function T() { return window.TZ(); }
+  function q(s, r) { return (r || document).querySelector(s); }
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function dd(a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
+  var st = document.createElement("style");
+  st.textContent =
+    ".x-al{display:grid;gap:10px}.x-al:empty{display:none}" +
+    ".x-al__c{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:var(--r-m);background:var(--fill-tertiary);border-inline-start:4px solid var(--x-amber)}" +
+    ".x-al__c--bad{border-inline-start-color:var(--fill-system-red)}" +
+    ".x-al__i{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--fill-primary-on);font-size:18px}" +
+    ".x-al__c p{flex:1;min-width:180px;font:var(--type-small)}" +
+    ".x-gl p{font:var(--type-small)}.x-gl .x-meter{display:block;margin:10px 0}" +
+    ".x-ck .x-check{flex:1}.x-ck li.is-done span{text-decoration:line-through;color:var(--text-secondary)}";
+  document.head.appendChild(st);
+
+  /* تراز of a test, from its subject percentages */
+  function tz(z, t) { var pm = {}; z.subs().forEach(function (s) { var p = z.testPct(t, s.id); if (p !== null) pm[s.id] = p; }); return z.konkurTaraz(pm); }
+  function goal() { var g = rd("tz_goal", {}); return { major: g.major || "", uni: g.uni || "", taraz: +g.taraz || 0 }; }
+  function goalState(z) {
+    var g = goal(), lt = z.lastTest(), cur = lt ? tz(z, lt) : null;
+    var weak = lt ? z.subs().map(function (s) { return { n: s.id, p: z.testPct(lt, s.id) }; }).filter(function (x) { return x.p !== null; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 2) : [];
+    var rank = g.taraz && z.S.profile ? z.rankFrom(g.taraz, z.S.profile.region || 2).nat : null;
+    return { g: g, cur: cur, gap: cur && g.taraz ? g.taraz - cur : null, weak: weak, rank: rank };
+  }
+  function tip(z, s) {
+    if (s.gap !== null && s.gap <= 0) return "به هدفت رسیدی؛ حالا ثبات را حفظ کن و هدف را کمی بالاتر بگذار.";
+    var w = s.weak.map(function (x) { return "«" + z.esc(x.n) + "» (" + z.pctTxt(x.p) + ")"; }).join(" و ");
+    return (w ? "سریع‌ترین راه بستن فاصله، بالا بردن درصد " + w + " است؛ کمترین درصدهای آخرین آزمونت." : "یک آزمون آزمایشی ثبت کن تا مسیر رسیدن به هدف را دقیق بگویم.") + (s.rank ? " این تراز حدوداً رتبه کشوری " + z.rangeTxt(s.rank) + " است." : "");
+  }
+  function goalTitle(z, g) { return [g.major, g.uni].filter(Boolean).map(z.esc).join(" · ") || "هدف من"; }
+
+  /* 1) smart alerts */
+  function alerts(z) {
+    var out = [], t = z.today();
+    var ts = z.testsSorted().slice(-3).map(function (x) { return tz(z, x); }).filter(Boolean);
+    if (ts.length === 3 && ts[2] < ts[0] * 0.95) out.push({ id: "taraz", i: "📉", bad: 1, t: "ترازت در ۳ آزمون اخیر " + z.fa(Math.round((1 - ts[2] / ts[0]) * 100)) + "٪ افت کرده، از " + z.fa(ts[0]) + " به " + z.fa(ts[2]) + ".", b: "بررسی آزمون‌ها", v: "tests" });
+    if (z.S.sessions.length) {
+      var last = {}; z.S.sessions.forEach(function (s) { if (!last[s.sub] || s.d > last[s.sub]) last[s.sub] = s.d; });
+      var ng = z.subs().filter(function (s) { return !last[s.id] || dd(last[s.id], t) >= 7; }).map(function (s) { return z.esc(s.id); });
+      if (ng.length) out.push({ id: "neg", i: "📚", t: "«" + ng.slice(0, 3).join("، ") + "»" + (ng.length > 3 ? " و " + z.fa(ng.length - 3) + " درس دیگر" : "") + " ۷ روز یا بیشتر است که خوانده نشده.", b: "برنامه‌ریزی", v: "plan" });
+    }
+    var od = z.dueReviews().filter(function (r) { return r.due < t; }).length;
+    if (od) out.push({ id: "rev", i: "🔁", bad: od > 8, t: z.fa(od) + " مرور عقب افتاده داری؛ قبل از مبحث جدید اول این‌ها را ببند.", b: "مرورها", v: "review" });
+    var tw = 0, lw = 0; for (var k = 0; k < 14; k++) { var m = z.minsOn(z.addDays(t, -k)); if (k < 7) tw += m; else lw += m; }
+    if (lw >= 60 && tw <= lw * 0.75) out.push({ id: "week", i: "⏱️", t: "مطالعه ۷ روز اخیرت " + z.fa(Math.round((1 - tw / lw) * 100)) + "٪ کمتر از هفته قبل است (" + z.hm(tw) + " در برابر " + z.hm(lw) + ").", b: "تحلیل مطالعه", v: "stats" });
+    var dl = z.daysLeft();
+    if (dl >= 0 && dl < 30) out.push({ id: "exam", i: "⏳", bad: 1, t: "فقط " + z.fa(dl) + " روز تا کنکور مانده؛ وقت جمع‌بندی، مرور و آزمون‌های جامع است.", b: "برنامه جمع‌بندی", v: "plan" });
+    var D = rd("tz_alerts", {});
+    return out.filter(function (a) { return D[a.id] !== t; });
+  }
+  function paintDash(z) {
+    var v = q("#v-dash"); if (!v) return;
+    var box = q("#x-alerts"), gb = q("#x-goal");
+    if (!box) { q(".x-vh", v).insertAdjacentHTML("afterend", '<div class="x-al" id="x-alerts" aria-label="هشدارهای هوشمند"></div><article class="x-card x-gl" id="x-goal"></article>'); box = q("#x-alerts"); gb = q("#x-goal"); }
+    box.innerHTML = alerts(z).map(function (a) {
+      return '<div class="x-al__c' + (a.bad ? " x-al__c--bad" : "") + '" role="status"><span class="x-al__i" aria-hidden="true">' + a.i + "</span><p>" + a.t + '</p><button class="x-b x-b--soft x-b--sm" type="button" data-act="go" data-v="' + a.v + '">' + a.b + '</button><button class="x-icon" type="button" data-xal="' + a.id + '" aria-label="بستن این هشدار تا فردا">✕</button></div>';
+    }).join("");
+    var s = goalState(z), g = s.g;
+    if (!g.taraz) { gb.innerHTML = '<div class="x-card__top"><h3>هدف‌گذاری</h3><button class="x-b x-b--soft x-b--sm" type="button" data-xgo="goal">ثبت هدف</button></div><p class="x-muted">رشته، دانشگاه و تراز هدفت را بنویس تا فاصله‌ات را هر روز ببینی.</p>'; return; }
+    var p = s.cur ? Math.max(0, Math.min(100, Math.round((s.cur / g.taraz) * 100))) : 0;
+    gb.innerHTML = '<div class="x-card__top"><h3>' + goalTitle(z, g) + '</h3><span class="x-tag x-tag--brand">تراز هدف ' + z.fa(g.taraz) + "</span></div>" +
+      '<span class="x-meter" role="img" aria-label="' + z.fa(p) + ' درصد مسیر تا تراز هدف"><i style="width:' + p + '%"></i></span>' +
+      "<p><b>" + (s.cur ? "تراز فعلی " + z.fa(s.cur) + " · " + (s.gap > 0 ? "فاصله " + z.fa(s.gap) + " تراز" : "بالای هدف ✓") : "هنوز آزمونی ثبت نشده") + '</b></p><p class="x-muted">' + tip(z, s) + "</p>";
+  }
+
+  /* 2) goal settings */
+  function paintSettings(z) {
+    var c = q("#x-goal-set"), pf = q("#prof-form");
+    if (!c && pf) { pf.closest("article").insertAdjacentHTML("afterend", '<article class="x-card" id="x-goal-set"><h3>هدف‌گذاری</h3><form class="x-form" data-form="noop" id="x-goal-form"><label class="x-field"><span>رشته هدف</span><input name="major" placeholder="مثلاً پزشکی" /></label><label class="x-field"><span>شهر یا دانشگاه هدف</span><input name="uni" placeholder="مثلاً دانشگاه تهران" /></label><label class="x-field"><span>تراز هدف</span><input name="taraz" type="number" min="3000" max="14000" step="10" inputmode="numeric" placeholder="مثلاً ۷۵۰۰" /></label><div class="x-row x-field--wide"><button class="x-b x-b--primary" type="submit">ذخیره هدف</button></div></form><p class="fineprint">ساعت هدف روزانه از «ساعت مطالعه در روز» در پروفایل خوانده می‌شود.</p></article>'); c = q("#x-goal-set"); }
+    if (!c) return;
+    var g = goal(), f = q("#x-goal-form");
+    f.elements.major.value = g.major || (z.S.profile && z.S.profile.target) || ""; f.elements.uni.value = g.uni; f.elements.taraz.value = g.taraz || "";
+  }
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "x-goal-form") return;
+    var f = e.target, z = T(), n = Math.round(+String(f.elements.taraz.value).replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }) || 0);
+    if (n && (n < 3000 || n > 14000)) { z.toast("تراز هدف را بین ۳۰۰۰ و ۱۴۰۰۰ بنویس."); return; }
+    wr("tz_goal", { major: f.elements.major.value.trim(), uni: f.elements.uni.value.trim(), taraz: n });
+    z.toast("هدفت ذخیره شد 🎯");
+  });
+
+  /* assistant intent: مقایسه با هدف */
+  if (window.tzAssist) window.tzAssist.add("goal", ["هدفم", "مقایسه با هدف", "فاصله تا هدف", "تا هدفم", "تراز هدف", "هدف من", "هدف"], function (z) {
+    var s = goalState(z), g = s.g;
+    if (!g.taraz) return { h: "هنوز هدفی ثبت نکردی. در تنظیمات رشته، دانشگاه و تراز هدفت را بنویس تا فاصله‌ات را حساب کنم.", b: [["ثبت هدف", "settings"]] };
+    if (!s.cur) return { h: "هدفت <b>" + goalTitle(z, g) + "</b> با تراز " + z.fa(g.taraz) + " است، ولی هنوز آزمونی ثبت نکردی تا مقایسه کنم.", b: [["ثبت آزمون", "tests"]] };
+    return { h: "هدفت <b>" + goalTitle(z, g) + "</b> است. ترازت در آخرین آزمون <b>" + z.fa(s.cur) + "</b> و هدفت <b>" + z.fa(g.taraz) + "</b> است؛ " + (s.gap > 0 ? "فاصله <b>" + z.fa(s.gap) + " تراز</b>." : "از هدف جلوتری 🎉") + "<br>" + tip(z, s), b: [["هدف‌گذاری معکوس", "tools"], ["آزمون‌ها", "tests"]] };
+  }, "مقایسه با هدف");
+
+  /* 4) night-before checklist */
+  var DEF = ["کارت ورود به جلسه، چاپ‌شده", "کارت ملی یا شناسنامه عکس‌دار", "دو مداد مشکی نرم", "پاک‌کن و مدادتراش", "ساعت مچی ساده، غیرهوشمند", "آب و خوراکی سبک", "خواب کافی، دست‌کم ۷ ساعت", "مسیر و زمان رسیدن به حوزه", "دو زنگ هشدار برای صبح", "مرور سبک فرمول‌ها و نکته‌ها", "لباس راحت و چندلایه", "دستمال کاغذی و داروی شخصی"];
+  function ck() { var c = rd("tz_checklist", null); if (!c || !Array.isArray(c.items)) c = { items: DEF.map(function (t, i) { return { id: "d" + i, t: t, c: false }; }) }; return c; }
+  function paintCheck(z) {
+    var P = q("#tool-panel"); if (!P) return;
+    var c = ck(), n = c.items.filter(function (x) { return x.c; }).length, all = c.items.length, p = all ? Math.round((n / all) * 100) : 0;
+    P.innerHTML = '<div class="x-card__top"><h3>چک‌لیست شب آزمون</h3><button class="x-b x-b--sm" type="button" data-xck="reset">از نو</button></div>' +
+      '<p class="x-muted">' + z.fa(n) + " از " + z.fa(all) + ' آماده</p><span class="x-meter" style="display:block;margin:8px 0" role="img" aria-label="' + z.fa(p) + ' درصد آماده"><i style="width:' + p + '%"></i></span>' +
+      '<ul class="x-list x-ck">' + c.items.map(function (x) { return '<li' + (x.c ? ' class="is-done"' : "") + '><label class="x-check"><input type="checkbox" data-xck="tick" data-id="' + z.esc(x.id) + '"' + (x.c ? " checked" : "") + " /> <span>" + z.esc(x.t) + "</span></label>" + (x.u ? '<button class="x-icon" type="button" data-xck="del" data-id="' + z.esc(x.id) + '" aria-label="حذف ' + z.esc(x.t) + '">✕</button>' : "") + "</li>"; }).join("") + "</ul>" +
+      '<form class="x-row" data-form="noop" id="x-ck-form" style="margin-top:12px"><input class="x-in" name="t" maxlength="80" required placeholder="مورد دلخواه، مثلاً «عینک»" aria-label="مورد جدید چک‌لیست" style="flex:1;min-width:180px" /><button class="x-b x-b--soft" type="submit">افزودن</button></form>';
+  }
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "x-ck-form") return;
+    var v = e.target.elements.t.value.trim(); if (!v) return;
+    var c = ck(); c.items.push({ id: "u" + Date.now().toString(36), t: v.slice(0, 80), c: false, u: 1 }); wr("tz_checklist", c); paintCheck(T()); var i = q("#x-ck-form input"); if (i) i.focus();
+  });
+
+  /* 5) what's new */
+  var WN = [["🤖", "دستیار هوشمند", "از روی داده‌هایت جواب می‌دهد.", "assistant"], ["📊", "خروجی اکسل", "گزارش کامل در یک فایل.", "xlsx"], ["🏅", "کارنامه شیک", "کارنامه A4 برای چاپ و اشتراک.", "rc"], ["🔔", "هشدار هوشمند", "افت تراز، درس رهاشده و مرور عقب‌افتاده.", "alerts"], ["🎯", "هدف‌گذاری", "فاصله تا تراز هدف، هر روز.", "goal"], ["✅", "چک‌لیست شب آزمون", "هیچ چیز جا نمی‌ماند.", "night"]];
+  function whatsNew(z) {
+    if (rd("tz_whatsnew_v3", 0) || !z.S.profile) return;
+    wr("tz_whatsnew_v3", 1);
+    z.openSheet('<div class="x-card__top"><b id="sheet-title" style="font:var(--type-heading)">چه خبر؟</b><button class="x-icon" type="button" data-act="close-sheet" aria-label="بستن">✕</button></div><p class="x-muted">امکانات تازه ترازیار:</p><ul class="x-list">' +
+      WN.map(function (w) { return '<li><span class="x-al__i" aria-hidden="true">' + w[0] + '</span><span class="x-list__main"><b>' + w[1] + "</b><small>" + w[2] + '</small></span><button class="x-b x-b--soft x-b--sm" type="button" data-xgo="' + w[3] + '"' + (w[3] === "rc" ? ' data-rc="open"' : "") + ">باز کن</button></li>"; }).join("") + "</ul>");
+  }
+  function goTo(k) {
+    var z = T();
+    if (k === "rc") return;
+    if (k === "assistant" || k === "alerts") return z.go(k === "alerts" ? "dash" : "assistant");
+    if (k === "night") { z.UI.tool = "night"; return z.go("tools"); }
+    z.go("settings");
+    var el = q(k === "goal" ? "#x-goal-set" : '[data-xx="xlsx"]');
+    if (el) { el.scrollIntoView({ block: "center" }); var f = k === "goal" ? q("#x-goal-form input") : el; if (f) f.focus({ preventScroll: true }); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-xal],[data-xgo],[data-xck],[data-act=tool]"); if (!b) return;
+    var z = T();
+    if (b.hasAttribute("data-xal")) { var D = rd("tz_alerts", {}), t = z.today(); Object.keys(D).forEach(function (k) { if (D[k] !== t) delete D[k]; }); D[b.getAttribute("data-xal")] = t; wr("tz_alerts", D); paintDash(z); return; }
+    if (b.hasAttribute("data-xgo")) { if (!q("#sheet").hidden) z.closeSheet(); goTo(b.getAttribute("data-xgo")); return; }
+    if (b.hasAttribute("data-xck")) {
+      var a = b.getAttribute("data-xck"), c = ck(), id = b.getAttribute("data-id");
+      if (a === "reset") { if (!confirm("همه تیک‌ها برداشته شود؟")) return; c.items.forEach(function (x) { x.c = false; }); }
+      else if (a === "tick") c.items.forEach(function (x) { if (x.id === id) x.c = b.checked; });
+      else if (a === "del") c.items = c.items.filter(function (x) { return x.id !== id; });
+      wr("tz_checklist", c); paintCheck(z); if (a === "tick") { var nb = q('[data-xck="tick"][data-id="' + id + '"]'); if (nb) nb.focus(); }
+      return;
+    }
+    if (b.getAttribute("data-t") === "night") paintCheck(z);
+  });
+
+  /* tools tab + view hook */
+  var seg = q("#tool-seg");
+  if (seg) seg.insertAdjacentHTML("beforeend", '<button type="button" data-act="tool" data-t="night" aria-pressed="false">چک‌لیست شب آزمون</button>');
+  var prev = window.tzChatHook;
+  window.tzChatHook = function (v) {
+    if (prev) prev(v);
+    var z = T(); if (!z.S.profile) return;
+    try {
+      if (v === "dash") { paintDash(z); setTimeout(function () { whatsNew(T()); }, 600); }
+      else if (v === "settings") paintSettings(z);
+      else if (v === "tools" && z.UI.tool === "night") paintCheck(z);
+    } catch (e) {}
+  };
+  try { window.tzChatHook(T().UI.view); } catch (e) {}
 })();
     </script>
   </body>
